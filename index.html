@@ -155,22 +155,38 @@
       }
     }
   </style>
-</head>
+<style>
+html,body{height:100%;overflow:hidden}.page{width:min(1120px,calc(100% - 36px));height:100svh;min-height:0;padding-bottom:0}.site-header{position:relative;z-index:5;margin:0;pointer-events:none}.brand{pointer-events:auto}.tree-experience{position:fixed;inset:0;z-index:2}.tree-experience canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.tree-experience canvas:active{cursor:grabbing}.tree-ground{position:absolute;left:50%;top:70%;width:min(440px,65vw);height:45px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#83e8ff35,#ba8aff12 45%,transparent 72%);filter:blur(9px);pointer-events:none}.tree-tools{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:4;white-space:nowrap;font-size:14px;color:#e5f3ffba}.tree-tools button{border:1px solid #d5edff45;border-radius:50px;background:#13273b80;color:#edf8ff;padding:7px 12px;font:inherit;cursor:pointer}.tree-tools button:hover{background:#24435a}.orb-dock{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:clamp(28px,6vw,85px);z-index:4}.orb-button{padding:0;border:0;background:none;color:white;font:600 14px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}.glass-orb{position:relative;width:110px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1px solid #d9f7ffaa;background:radial-gradient(ellipse at 26% 17%,#ffffff80,transparent 28%),radial-gradient(circle at 50% 43%,#d8edff08 45%,#a5dcff55 95%);box-shadow:inset 2px 3px 8px #ffffff50,inset -4px -5px 12px #70bbff45,0 0 25px #7bccff20;transition:transform .25s,box-shadow .25s}.glass-orb::before{content:'';position:absolute;left:20%;top:12%;width:32%;height:15%;background:linear-gradient(#fffc,#fff1);transform:rotate(-35deg);border-radius:50%}.glass-orb::after{content:'✦';position:absolute;right:9%;top:18%;color:#fff8d5;font-size:21px;animation:orb-twinkle 3s ease-in-out infinite}.orb-button:nth-child(2) .glass-orb::after{animation-delay:1s}.orb-button:nth-child(3) .glass-orb::after{animation-delay:2s}.glass-orb img{width:52%;height:52%;object-fit:contain;border-radius:18%;position:relative}.orb-button:hover .glass-orb{transform:translateY(-5px);box-shadow:inset 2px 3px 8px #fff8,0 0 35px #a9daff65}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #c8f0ff;outline-offset:6px}@keyframes orb-twinkle{50%{opacity:.3;transform:scale(.6)}}
+dialog{padding:0;width:min(650px,calc(100% - 32px));border:1px solid #a8dbff55;border-radius:26px;background:#102338;color:white;max-height:85svh;overflow:auto}dialog::backdrop{background:#020b19b8;backdrop-filter:blur(8px)}dialog .app-card{display:flex;flex-direction:column;align-items:stretch;margin:0;border:0;border-radius:24px;gap:20px;min-height:0}dialog .app-icon{width:84px;height:84px}dialog .app-icon img{width:100%;height:100%;object-fit:contain}dialog .app-card h2{font-size:28px}dialog .app-card p{font-size:16px}dialog .store-badge img{max-width:155px;height:46px;object-fit:contain}.close-dialog{position:sticky;float:right;top:10px;margin:10px 10px -46px 0;z-index:5;border:1px solid #ffffff50;border-radius:50%;width:34px;height:34px;background:#071a2be0;color:white;font-size:24px;cursor:pointer}.tree-error{position:absolute;top:46%;width:100%;text-align:center;color:#e0efff;padding:20px;font-size:16px}.tree-error[hidden]{display:none}
+@media(max-width:600px){.orb-dock{bottom:22px;gap:25px}.glass-orb{width:80px}.orb-button{font-size:12px}.tree-tools{bottom:147px;font-size:12px;gap:8px}.tree-ground{top:66%}.page{padding-top:25px}.brand{font-size:34px}.brand img{width:46px;height:46px}}
+@media(max-height:550px) and (min-width:601px){.orb-dock{left:auto;right:25px;bottom:24px;transform:none;flex-direction:column;gap:16px}.glass-orb{width:65px}.orb-button{font-size:12px}.tree-tools{bottom:15px}.brand{font-size:30px}.brand img{width:42px;height:42px}.page{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){.glass-orb::after{animation:none}}
 
-<body>
-  <main class="page">
-    <div class="ambient ambient-blue" aria-hidden="true"></div>
+#falling-snow{position:fixed;inset:0;z-index:3;pointer-events:none;cursor:default}.tree-experience #snowflake-tree{position:relative;z-index:2}.tree-experience .tree-ground{z-index:1}
+
+.restored-copy{position:fixed;left:max(28px,6vw);top:36%;width:36%;padding:0;margin:0;z-index:4;pointer-events:none}.restored-copy .hero-inner{text-align:left}.restored-copy .viewon-hero-title{font-size:clamp(38px,5vw,70px);line-height:1.12;letter-spacing:-.065em}.restored-copy .brand-flip{min-width:0;text-align:left}.restored-copy .hero-divider{width:90%;margin:20px 0 0}.restored-copy .hero-tagline{justify-content:flex-start;flex-wrap:wrap;white-space:normal;font-size:clamp(18px,2vw,27px);line-height:1.55;gap:0 .3em;margin-top:22px;max-width:410px;letter-spacing:-.035em}.tree-ground{left:69%}
+@media(max-width:600px){.restored-copy{left:24px;top:115px;width:calc(100% - 48px)}.restored-copy .viewon-hero-title{font-size:36px}.restored-copy .hero-divider{width:220px;margin-top:12px}.restored-copy .hero-tagline{font-size:16px;margin-top:12px;max-width:320px;line-height:1.45}.tree-ground{left:55%;top:71%}}
+@media(max-height:550px) and (min-width:601px){.restored-copy{top:34%;width:32%;left:5%}.restored-copy .viewon-hero-title{font-size:40px}.restored-copy .hero-tagline{font-size:17px;margin-top:15px}.restored-copy .hero-divider{margin-top:12px}.tree-ground{left:64%}}
+
+/* Center the tree behind the copy and dock the app orbs on the right. */
+.tree-ground{left:50%}.orb-dock{left:auto;right:clamp(22px,4vw,65px);top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:28px}.tree-tools{bottom:28px}.restored-copy{z-index:4}
+@media(max-width:600px){.orb-dock{right:14px;top:53%;bottom:auto;gap:20px}.glass-orb{width:65px}.orb-button{font-size:11px;gap:7px}.tree-tools{bottom:24px;font-size:12px}.tree-ground{left:50%;top:71%}}
+@media(max-height:550px) and (min-width:601px){.orb-dock{right:25px;top:50%;bottom:auto;transform:translateY(-50%);gap:16px}.tree-ground{left:50%}.tree-tools{bottom:15px}}
+
+/* Ground the centered tree; small screens place the app dock below it. */
+.tree-ground{top:82%;left:50%}
+@media(max-width:760px){.orb-dock{left:50%;right:auto;top:auto;bottom:22px;transform:translateX(-50%);flex-direction:row;gap:clamp(22px,6vw,42px)}.glass-orb{width:clamp(65px,12vw,88px)}.orb-button{font-size:12px;gap:8px}.tree-tools{bottom:148px;font-size:12px;gap:8px}.tree-ground{top:71%}}
+@media(max-height:550px) and (min-width:761px){.tree-ground{top:80%}}
+</style></head><body><main class="page">    <div class="ambient ambient-blue" aria-hidden="true"></div>
     <div class="ambient ambient-mint" aria-hidden="true"></div>
     <div class="light-curve" aria-hidden="true"></div>
 
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="Natchrai home">
+<header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Natchrai home">
         <span>Natchrai</span>
         <img src="assets/kkamang.png" alt="Natchrai icon" />
       </a>
-    </header>
-
-    <section class="hero" aria-label="More樂 introduction">
+    </header><section class="hero restored-copy" aria-label="More樂 introduction">
       <div class="hero-inner">
         <h1 class="viewon-hero-title">
           <span
@@ -191,11 +207,7 @@
           <span class="life-word">Daily Life</span>
         </p>
       </div>
-    </section>
-
-    <section class="apps" aria-label="ViewOn app list">
-      <!-- ViewSide Link -->
-      <article class="app-card app-card-blue magic-border-beam">
+    </section><section class="tree-experience" aria-label="색색의 눈송이로 만든 3D 크리스마스 트리"><div class="tree-ground"></div><canvas id="falling-snow" aria-hidden="true"></canvas><canvas id="snowflake-tree" tabindex="0" aria-label="3D 눈송이 트리. 드래그 또는 방향키로 회전, 휠 또는 더하기 빼기 키로 확대 축소"></canvas><p class="tree-error" hidden>이 브라우저에서는 3D 화면을 표시할 수 없습니다. 아래에서 앱을 만나보세요.</p></section><div class="tree-tools"><span>드래그로 360° 회전 · 휠로 확대</span><button id="tree-reset" type="button">처음 시점</button><button id="tree-motion" type="button" aria-pressed="false">회전 멈춤</button></div><nav class="orb-dock" aria-label="앱과 프로그램"><button type="button" class="orb-button" data-dialog="app-0" aria-haspopup="dialog" aria-label="ViewSide Link 소개 열기"><span class="glass-orb"><img src="assets/viewon-link.png" alt=""></span><span>ViewSide Link</span></button><button type="button" class="orb-button" data-dialog="app-1" aria-haspopup="dialog" aria-label="FindArrow 소개 열기"><span class="glass-orb"><img src="assets/findarrow-icon-window-on.png" alt=""></span><span>FindArrow</span></button><button type="button" class="orb-button" data-dialog="app-2" aria-haspopup="dialog" aria-label="Memosy 소개 열기"><span class="glass-orb"><img src="assets/memosy.png" alt=""></span><span>Memosy</span></button></nav></main><dialog id="app-0" aria-label="ViewSide Link 소개"><button type="button" class="close-dialog" aria-label="닫기">×</button><article class="app-card app-card-blue magic-border-beam">
         <a
           class="app-icon blue-glow app-icon-link icon-beam"
           href="https://morerak.kr/link/"
@@ -261,10 +273,7 @@
             </a>
           </div>
         </div>
-      </article>
-
-      <!-- FindArrow -->
-      <article class="app-card app-card-blue magic-border-beam">
+      </article></dialog><dialog id="app-1" aria-label="FindArrow 소개"><button type="button" class="close-dialog" aria-label="닫기">×</button><article class="app-card app-card-blue magic-border-beam">
         <a
           class="app-icon blue-glow app-icon-link icon-beam"
           href="https://morerak.kr/findarrow/"
@@ -320,10 +329,7 @@
             </span>
           </a>
         </div>
-      </article>
-
-      <!-- Memosy -->
-      <article class="app-card app-card-green magic-border-beam">
+      </article></dialog><dialog id="app-2" aria-label="Memosy 소개"><button type="button" class="close-dialog" aria-label="닫기">×</button><article class="app-card app-card-green magic-border-beam">
         <a
           class="app-icon green-glow app-icon-link icon-beam"
           href="https://morerak.kr/memosy/"
@@ -371,63 +377,21 @@
             />
           </a>
         </div>
-      </article>
-    </section>
-
-    <section class="brand-note" aria-label="ViewOn series introduction">
-      <p>
-        ViewOn은 개인 개발자 <strong>Natchrai</strong>가 만들고 있는 앱 시리즈입니다.<br />
-        일상에서 바로 쓸 수 있는 실용적인 도구를 하나씩 만들어가고 있습니다.
-      </p>
-    </section>
-
-    <footer class="site-footer" aria-label="Contact">
-      <div class="footer-line" aria-hidden="true"></div>
-
-      <p>
-        Contact
-        <a href="mailto:Natchrai75@Gmail.com">
-          Natchrai75@Gmail.com
-        </a>
-      </p>
-    </footer>
-  </main>
-
-  <script>
-    const appStoreLink = document.getElementById("viewon-link-app-store");
-
-    if (
-      appStoreLink &&
-      navigator.language &&
-      navigator.language.toLowerCase().startsWith("ko")
-    ) {
-      appStoreLink.href =
-        "https://apps.apple.com/kr/app/viewon-link/id6787559105";
-    }
-
-    const brandFlip = document.getElementById("brand-flip");
-    const brandNames = ["모어 락", "모락~ 모락~", "More 樂"];
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let brandIndex = 0;
-
-    if (brandFlip && !reduceMotion) {
-      window.setInterval(() => {
-        brandFlip.classList.add("is-flipping-out");
-
-        window.setTimeout(() => {
-          brandIndex = (brandIndex + 1) % brandNames.length;
-          brandFlip.textContent = brandNames[brandIndex];
-          brandFlip.classList.remove("is-flipping-out");
-          brandFlip.classList.add("is-flip-reset");
-
-          void brandFlip.offsetWidth;
-
-          requestAnimationFrame(() => {
-            brandFlip.classList.remove("is-flip-reset");
-          });
-        }, 420);
-      }, 2600);
-    }
-  </script>
-</body>
-</html>
+      </article></dialog><script>
+document.querySelector('.brand').addEventListener('click',e=>e.preventDefault());
+document.querySelectorAll('.orb-button').forEach(button=>button.addEventListener('click',()=>document.getElementById(button.dataset.dialog).showModal()));
+document.querySelectorAll('dialog').forEach(dialog=>{dialog.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});});
+const store=document.getElementById('viewon-link-app-store');if(store&&navigator.language.toLowerCase().startsWith('ko'))store.href='https://apps.apple.com/kr/app/viewon-link/id6787559105';
+</script><script src="assets/snowflake-tree.js"></script><script src="assets/falling-snow.js"></script><script>
+(function(){
+const title=document.getElementById('brand-flip');
+const names=['모어 락','모락~ 모락~','More 樂'];
+const preference=matchMedia('(prefers-reduced-motion: reduce)');
+let index=0;
+setInterval(()=>{
+  if(preference.matches||document.hidden||document.querySelector('dialog[open]'))return;
+  title.classList.add('is-flipping-out');
+  setTimeout(()=>{index=(index+1)%names.length;title.textContent=names[index];title.classList.remove('is-flipping-out');title.classList.add('is-flip-reset');void title.offsetWidth;requestAnimationFrame(()=>title.classList.remove('is-flip-reset'));},420);
+},2600);
+})();
+</script></body></html>

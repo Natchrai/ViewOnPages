@@ -29,6 +29,8 @@ html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:var(--bg);font-family:Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--text);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.nav .mini-cta:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 button,a{tap-highlight-color:transparent;-webkit-tap-highlight-color:transparent}
 
 .hero{height:100vh;min-height:760px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#020817}
@@ -41,12 +43,12 @@ button,a{tap-highlight-color:transparent;-webkit-tap-highlight-color:transparent
 .brand img{width:34px;height:34px;border-radius:10px;box-shadow:0 0 22px rgba(66,223,255,.35)}
 .nav{display:flex;align-items:center;gap:18px;color:rgba(255,255,255,.82);font-size:14px;font-weight:700}
 .nav a{transition:.2s opacity,.2s color}.nav a:hover{color:white;opacity:.92}
-.nav .mini-cta{padding:10px 15px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(66,223,255,.12);box-shadow:0 0 24px rgba(66,223,255,.12)}
+.nav .mini-cta{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 auto;padding:0;border:1px solid var(--line-strong);border-radius:999px;background:rgba(66,223,255,.12);box-shadow:0 0 24px rgba(66,223,255,.12)}
 
 .title{position:absolute;top:128px;text-align:center;color:white;z-index:4;left:50%;transform:translateX(-50%);width:min(760px,92vw)}
 .title h1{margin:0;font-size:clamp(42px,5vw,78px);line-height:1;letter-spacing:-.065em;text-shadow:0 10px 38px rgba(0,0,0,.35)}
 .title p{margin:18px 0 0;font-size:clamp(18px,2vw,26px);font-weight:800;color:rgba(255,255,255,.9);letter-spacing:-.03em}
-.hero-bottom-copy{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;width:min(760px,92vw);text-align:center;color:rgba(221,241,255,.86);font-size:clamp(14px,1.12vw,17px);line-height:1.65;font-weight:700;letter-spacing:-.035em;text-shadow:0 10px 30px rgba(0,0,0,.42);padding:0 18px}.hero-bottom-copy strong{display:block;color:rgba(255,255,255,.95);font-weight:850}.hero-bottom-copy span{display:block;color:rgba(201,229,245,.82)}
+.hero-bottom-copy{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;width:min(760px,92vw);text-align:center;color:rgba(221,241,255,.86);font-size:clamp(14px,1.12vw,17px);line-height:1.65;font-weight:700;letter-spacing:-.035em;text-shadow:0 10px 30px rgba(0,0,0,.42);padding:0 18px}.hero-bottom-copy strong,.hero-bottom-copy span{display:block;color:rgba(201,229,245,.82);font-weight:inherit}
 .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 21px;border-radius:999px;font-weight:900;letter-spacing:-.025em;border:1px solid rgba(255,255,255,.18);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 .btn:hover{transform:translateY(-2px)}
@@ -62,24 +64,265 @@ button,a{tap-highlight-color:transparent;-webkit-tap-highlight-color:transparent
 .link-core{position:relative;width:148px;height:148px;display:flex;align-items:center;justify-content:center;border-radius:50%}
 .signal-core{width:26px;height:26px;border-radius:50%;background:#9ff4ff;box-shadow:0 0 12px #9ff4ff,0 0 32px rgba(66,223,255,.95),0 0 70px rgba(66,223,255,.55);position:relative;z-index:3}
 .signal-core::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#020817;box-shadow:inset 0 0 8px rgba(159,244,255,.9)}
-.wave{position:absolute;inset:-25px;border:4px solid rgba(82,215,255,.72);border-left-color:transparent;border-right-color:transparent;border-radius:50%;animation:pulse 2.1s ease-out infinite}.wave:nth-child(2){animation-delay:.7s}.wave:nth-child(3){animation-delay:1.4s}
+.wave{position:absolute;inset:-25px;border:4px solid rgba(82,215,255,.72);border-left-color:transparent;border-right-color:transparent;border-bottom-color:transparent;border-radius:50%;animation:pulse 2.1s ease-out infinite}.wave:nth-child(2){animation-delay:.7s}.wave:nth-child(3){animation-delay:1.4s}
+.cellular-signal{position:absolute;top:calc(50% + 48px);left:50%;width:calc(100% + 50px);height:auto;aspect-ratio:104 / 68;transform:translateX(-50%);color:rgba(82,215,255,.85)}
+.cellular-signal rect{opacity:.18;animation:cellular-bar-1 6s ease-in-out infinite}
+.cellular-signal rect:nth-child(2){animation-name:cellular-bar-2}
+.cellular-signal rect:nth-child(3){animation-name:cellular-bar-3}
+.cellular-signal rect:nth-child(4){animation-name:cellular-bar-4}
+@keyframes cellular-bar-1{0%,5%,90%,100%{opacity:.18}12%,80%{opacity:1}}
+@keyframes cellular-bar-2{0%,20%,90%,100%{opacity:.18}27%,80%{opacity:1}}
+@keyframes cellular-bar-3{0%,35%,90%,100%{opacity:.18}42%,80%{opacity:1}}
+@keyframes cellular-bar-4{0%,50%,90%,100%{opacity:.18}57%,80%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cellular-signal rect{animation:none;opacity:1}}
 @keyframes pulse{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
 .data-dot{position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:50%;background:#91f6ff;box-shadow:0 0 15px #72edff;animation:sendDot 1.8s linear infinite}.data-dot:nth-child(1){animation-delay:0s}.data-dot:nth-child(2){animation-delay:.35s}.data-dot:nth-child(3){animation-delay:.7s}.data-dot:nth-child(4){animation-delay:1.05s}
 @keyframes sendDot{from{transform:translate(-210px,-50%) scale(.55);opacity:0}18%{opacity:1}82%{opacity:1}to{transform:translate(210px,-50%) scale(1.08);opacity:0}}
 .scan{position:absolute;left:0;right:0;height:4px;background:#7de3ff;box-shadow:0 0 20px #7de3ff;animation:scan 3s linear infinite}@keyframes scan{from{top:0}to{top:100%}}
 .right .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(114,232,255,.38),transparent),repeating-linear-gradient(to bottom,rgba(95,215,255,.20) 0 2px,transparent 2px 11px);transform:translateY(-110%);opacity:0;z-index:7}.right.reveal .screen::after{animation:receiveScan 1.35s ease-out}@keyframes receiveScan{0%{transform:translateY(-110%);opacity:0}18%{opacity:1}100%{transform:translateY(110%);opacity:0}}
-.scroll-hint{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);z-index:5;color:rgba(255,255,255,.68);font-size:13px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:9px;white-space:nowrap}.scroll-hint-text{display:inline-block;line-height:1.2}.scroll-hint-arrow{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:bounce 1.2s infinite;flex:0 0 auto}@keyframes bounce{50%{transform:translateY(5px) rotate(45deg)}}
 
 main{position:relative;z-index:3;background:linear-gradient(to bottom,#020817,#041225 12%,#020817 100%)}
 .section{position:relative;padding:110px max(22px,calc((100vw - 1180px)/2));overflow:hidden}.section.compact{padding-top:72px;padding-bottom:72px}.section::before{content:"";position:absolute;inset:auto -20% 0 -20%;height:1px;background:linear-gradient(90deg,transparent,rgba(126,232,255,.32),transparent)}
 .section-title{max-width:820px;margin:0 auto 42px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(126,232,255,.08);color:#95ecff;font-size:13px;font-weight:900;letter-spacing:-.02em;margin-bottom:18px}.section-title h2{margin:0;font-size:clamp(34px,4.5vw,64px);line-height:1.08;letter-spacing:-.075em}.section-title p{margin:18px auto 0;max-width:720px;color:var(--muted);font-size:clamp(16px,1.5vw,20px);line-height:1.75;font-weight:600;letter-spacing:-.035em}
-.intro-panel{position:relative;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border-radius:var(--radius);box-shadow:var(--shadow);padding:38px;overflow:hidden}.intro-panel::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(66,223,255,.25),transparent 70%)}.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}.intro-copy h2{margin:0;font-size:clamp(32px,4vw,58px);line-height:1.12;letter-spacing:-.075em}.intro-copy p{margin:22px 0 0;color:var(--muted);line-height:1.85;font-size:18px;font-weight:600;letter-spacing:-.035em}.intro-visual{border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.35);background:#08162a}.intro-visual img{width:100%;aspect-ratio:1.25/1;object-fit:cover}
+.intro-panel{position:relative;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border-radius:var(--radius);box-shadow:var(--shadow);padding:38px;overflow:hidden}.intro-panel::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(66,223,255,.25),transparent 70%)}.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}.intro-copy h2{margin:0;font-size:clamp(32px,4vw,58px);line-height:1.12;letter-spacing:-.075em}
+.intro-title-accent{color:var(--blue)}.intro-copy p{margin:22px 0 0;color:var(--muted);line-height:1.85;font-size:18px;font-weight:600;letter-spacing:-.035em}.intro-visual{border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.35);background:#08162a}.intro-visual img{width:100%;aspect-ratio:1.25/1;object-fit:cover}
 
-.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:34px}.steps::before{content:"";position:absolute;left:calc(16.666% + 22px);right:calc(16.666% + 22px);top:55px;height:2px;background:rgba(126,232,255,.14);z-index:0}.steps-progress{position:absolute;left:calc(16.666% + 22px);top:55px;width:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--mint));box-shadow:0 0 18px rgba(66,223,255,.75);transition:width .65s cubic-bezier(.22,1,.36,1);z-index:1}.step-card,.feature-card,.faq-item{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border-radius:26px;padding:26px;box-shadow:0 20px 64px rgba(0,0,0,.22);position:relative;overflow:hidden}.step-card{min-height:230px;cursor:pointer;isolation:isolate;transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .35s ease,background .35s ease,box-shadow .35s ease,opacity .35s ease}.step-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(66,223,255,.18),transparent 52%);opacity:0;transition:opacity .35s ease;z-index:-1}.step-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--mint));transform:scaleX(0);transform-origin:left;transition:transform .35s ease}.step-card:hover{transform:translateY(-5px);border-color:rgba(126,232,255,.5)}.step-card.is-active{transform:translateY(-10px) scale(1.02);border-color:rgba(126,232,255,.72);background:linear-gradient(180deg,rgba(66,223,255,.16),rgba(255,255,255,.045));box-shadow:0 28px 80px rgba(0,0,0,.32),0 0 42px rgba(66,223,255,.14)}.step-card.is-active::before{opacity:1}.step-card.is-active::after{transform:scaleX(1)}.step-card:not(.is-active){opacity:.72}.step-num{position:relative;z-index:2;width:44px;height:44px;border-radius:16px;background:rgba(126,232,255,.10);border:1px solid rgba(126,232,255,.34);color:#baf6ff;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:20px;margin:0 auto 22px;transition:background .35s ease,color .35s ease,box-shadow .35s ease,transform .35s ease}.step-card.is-active .step-num{background:linear-gradient(135deg,#37d9ff,#7df7d4);color:#021223;box-shadow:0 0 0 8px rgba(66,223,255,.08),0 0 28px rgba(66,223,255,.38);transform:scale(1.08)}.step-card h3,.feature-card h3{margin:0;font-size:24px;letter-spacing:-.055em}.step-card h3,.step-card p{text-align:center}.step-card p,.feature-card p{margin:12px 0 0;color:var(--muted);line-height:1.7;font-size:16px;font-weight:600;letter-spacing:-.03em}.step-card.is-active p{color:#d9efff}.step-status{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;color:#8ceeff;font-size:12px;font-weight:900;letter-spacing:.02em;opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease}.step-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:stepPulse 1.25s ease-in-out infinite}.step-card.is-active .step-status{opacity:1;transform:translateY(0)}@keyframes stepPulse{50%{transform:scale(1.55);opacity:.55}}
+.step-demo{position:relative;width:100%;max-width:276px;height:214px;margin:18px auto 0}
+.demo-phone{position:absolute;top:25%;width:min(80px,38%);aspect-ratio:1/1.85;padding:5px;border:1px solid rgba(126,232,255,.48);border-radius:14px;background:#050d19;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:left .65s ease,top .65s ease,transform .65s ease}
+.demo-phone-camera{top:50%;left:25%;transform:translate(-50%,-50%)}
+.demo-phone-viewer{top:100%;left:54%;transform:translate(-50%,-100%)}
+.demo-screen{height:100%;display:grid;place-items:center;overflow:hidden;border-radius:8px;background-color:#0b1c30}
+.demo-qr{width:min(48px,82%);padding:4px;border-radius:3px;background:#fff;color:#081524}
+.demo-scan-frame{display:none}
+[data-active-step="1"] .demo-phone-viewer{transform:translate(-50%,-100%) rotate(-18deg)}
+[data-active-step="1"] .demo-phone-viewer .demo-screen{background:radial-gradient(ellipse,#284860,#071627)}
+[data-active-step="1"] .demo-scan-frame{position:relative;width:78%;aspect-ratio:1;border:1px solid var(--blue);border-radius:4px;display:grid;place-items:center;box-shadow:0 0 12px rgba(66,223,255,.32)}
+.demo-scan-qr{width:68%;color:#fff}
+.demo-scan-frame::after{content:"";position:absolute;left:2px;right:2px;top:10%;height:1px;background:var(--blue);box-shadow:0 0 7px var(--blue);animation:demo-scan 1.6s ease-in-out infinite alternate}
+@keyframes demo-scan{to{top:90%}}
+[data-active-step="2"] .demo-phone{top:50%;transform:translate(-50%,-50%)}
+[data-active-step="2"] .demo-phone-viewer{left:75%}
+[data-active-step="2"] .demo-screen{background:#0b1c30 url('./assets/viewon-link-main-bg(1).webp') 50% center/auto 115% no-repeat}
+[data-active-step="2"] .demo-qr{display:none}
+@media(prefers-reduced-motion:no-preference){
+  [data-share-mode="video"][data-active-step="2"] .demo-phone-viewer{
+    transform-origin:right center;
+    animation:demo-camera-turn 3.4s ease-in-out .7s infinite;
+  }
+  [data-active-step="2"] .demo-screen{animation:demo-shared-view 3.4s ease-in-out .7s infinite}
+}
+@keyframes demo-camera-turn{
+  0%,72%,100%{transform:translate(-50%,-50%) perspective(300px) rotateY(0)}
+  32%,40%{transform:translate(-50%,-50%) perspective(300px) rotateY(45deg)}
+}
+@keyframes demo-shared-view{
+  0%,72%,100%{background-position:50% center}
+  32%,40%{background-position:12% center}
+}
+@media(prefers-reduced-motion:reduce){
+  .demo-phone{transition:none}
+  .demo-scan-frame::after{animation:none}
+}
+.step-card,.feature-card,.faq-item{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border-radius:26px;padding:26px;box-shadow:0 20px 64px rgba(0,0,0,.22);position:relative;overflow:hidden}.step-card{min-height:230px;cursor:pointer;isolation:isolate;transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .35s ease,background .35s ease,box-shadow .35s ease,opacity .35s ease}.step-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(66,223,255,.18),transparent 52%);opacity:0;transition:opacity .35s ease;z-index:-1}.step-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--mint));transform:scaleX(0);transform-origin:left;transition:transform .35s ease}.step-card:hover{transform:translateY(-5px);border-color:rgba(126,232,255,.5)}.step-card.is-active{transform:translateY(-10px) scale(1.02);border-color:rgba(126,232,255,.72);background:linear-gradient(180deg,rgba(66,223,255,.16),rgba(255,255,255,.045));box-shadow:0 28px 80px rgba(0,0,0,.32),0 0 42px rgba(66,223,255,.14)}.step-card.is-active::before{opacity:1}.step-card.is-active::after{transform:scaleX(1)}.step-card:not(.is-active){opacity:.72}.step-card h3,.feature-card h3{margin:0;font-size:24px;letter-spacing:-.055em}.step-card h3,.step-card p{text-align:center}.step-card p,.feature-card p{margin:12px 0 0;color:var(--muted);line-height:1.7;font-size:16px;font-weight:600;letter-spacing:-.03em}.step-card.is-active p{color:#d9efff}
 
-.showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.case-card{position:relative;min-height:560px;border-radius:34px;overflow:hidden;border:1px solid rgba(255,255,255,.13);box-shadow:var(--shadow);background:#071323}.case-card.tall{min-height:690px}.case-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease,filter .7s ease}.case-card:hover img{transform:scale(1.035);filter:brightness(1.04)}.case-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(2,8,23,.08),rgba(2,8,23,.05) 42%,rgba(2,8,23,.52) 100%)}.case-caption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px;background:linear-gradient(to top,rgba(2,8,23,.86),rgba(2,8,23,0))}.case-caption h3{margin:0;font-size:clamp(25px,2.8vw,38px);line-height:1.15;letter-spacing:-.065em}.case-caption p{margin:12px 0 0;color:rgba(221,241,255,.86);line-height:1.65;font-size:16px;font-weight:600;letter-spacing:-.035em}.case-chip{display:inline-flex;align-items:center;gap:7px;margin-bottom:12px;padding:8px 12px;border-radius:999px;background:rgba(66,223,255,.15);border:1px solid rgba(126,232,255,.28);color:#a7f4ff;font-size:12px;font-weight:900}
+.steps{
+  --step-accent:var(--blue);
+  --step-accent-end:var(--mint);
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-areas:"video-qr video-scan result" "file-qr file-scan result";
+  gap:18px;
+  padding-block:22px;
+}
+.steps[data-share-mode="file"]{--step-accent:#bd9dff;--step-accent-end:#efacff}
+.steps [data-step="0"][data-mode="video"]{grid-area:video-qr}
+.steps [data-step="1"][data-mode="video"]{grid-area:video-scan}
+.steps [data-step="0"][data-mode="file"]{grid-area:file-qr}
+.steps [data-step="1"][data-mode="file"]{grid-area:file-scan}
+.steps [data-step="2"]{grid-area:result}
+.steps .step-card:not([data-step="2"]){min-height:0}
+.step-num{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:fit-content;
+  min-height:30px;
+  margin:0 auto 10px 0;
+  padding:0;
+  border:0;
+  background:none;
+  color:#b8cae1;
+  font-family:inherit;
+  font-size:26px;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  transition:color .25s ease;
+}
+.step-card.is-active .step-num{color:var(--step-accent)}
+.steps button.step-num{min-width:44px;min-height:44px;margin-top:-7px;margin-bottom:3px;cursor:pointer}
+.steps button.step-num:focus-visible{outline:2px solid var(--step-accent);outline-offset:2px;border-radius:4px}
+.step-card[data-mode="file"] .step-num,.steps[data-share-mode="file"] [data-step="2"] .step-num{
+  color:#e4d7ff;
+}
+.steps[data-share-mode="file"] .step-card.is-active,.steps[data-share-mode="file"] [data-step="2"]{
+  border-color:rgba(189,157,255,.78);
+  background:linear-gradient(180deg,rgba(157,110,255,.25),rgba(189,157,255,.07));
+  opacity:1;
+}
+.steps[data-share-mode="file"] .step-card.is-active .step-num{
+  color:var(--step-accent);
+}
+.steps .step-card::after{background:linear-gradient(90deg,var(--step-accent),var(--step-accent-end))}
+.step-track{
+  position:absolute;
+  inset-inline:16.666%;
+  height:2px;
+  background:rgba(126,232,255,.2);
+}
+.step-track-video{top:7px}
+.step-track-file{bottom:7px;background:rgba(189,157,255,.25)}
+.step-track::after{
+  content:"";
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--step-accent),var(--step-accent-end));
+  box-shadow:0 0 12px var(--step-accent);
+  transition:width .55s ease;
+}
+[data-share-mode="file"][data-active-step="0"] .step-track-file::after{width:8%}
+[data-share-mode="video"][data-active-step="1"] .step-track-video::after,
+[data-share-mode="file"][data-active-step="1"] .step-track-file::after{width:50%}
+[data-share-mode="video"][data-active-step="2"] .step-track-video::after,
+[data-share-mode="file"][data-active-step="2"] .step-track-file::after{width:100%}
+[data-share-mode="video"] .file-result-copy,[data-share-mode="file"] .video-result-copy{display:none}
+.result-mode{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px;
+  width:min(100%,270px);
+  margin:0 auto 16px;
+  padding:4px;
+  border-radius:999px;
+  background:rgba(0,0,0,.26);
+  text-align:center;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.3;
+  color:var(--muted);
+}
+.result-mode span{padding:7px 4px;border-radius:999px}
+[data-share-mode="video"] .result-mode-video,
+[data-share-mode="file"] .result-mode-file{color:#111827;background:#f4f7fc}
+.demo-file{display:none;width:28px;color:#e4d7ff}
+[data-share-mode="file"][data-active-step="2"] .demo-screen{background:#201439;animation:none}
+[data-share-mode="file"] .demo-phone-camera .demo-screen{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+}
+[data-share-mode="file"] .demo-phone-camera .demo-file{display:block;order:1}
+[data-share-mode="file"]:not([data-active-step="2"]) .demo-phone-camera .demo-file{width:20px}
+[data-share-mode="file"][data-active-step="2"][data-transfer="received"] .demo-phone-viewer .demo-file{display:block}
+.demo-receive{
+  display:none;
+  width:100%;
+  min-height:44px;
+  padding:2px;
+  border:0;
+  border-radius:7px;
+  background:#eee6ff;
+  color:#24153d;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.1;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+.demo-receive:focus-visible{outline:2px solid var(--step-accent);outline-offset:-3px}
+[data-share-mode="file"][data-active-step="2"][data-transfer="ready"] .demo-receive{display:block}
+.demo-file-copy{position:absolute;top:50%;left:25%;z-index:2;pointer-events:none}
+[data-share-mode="file"][data-active-step="2"][data-transfer="sending"] .demo-file-copy{
+  display:block;
+  animation:demo-file-flight .8s ease-in-out both;
+}
+@keyframes demo-file-flight{
+  0%{left:25%;transform:translate(-50%,-50%)}
+  50%{transform:translate(-50%,calc(-50% - 24px)) scale(1.15)}
+  100%{left:75%;transform:translate(-50%,-50%)}
+}
+[data-share-mode="file"] .demo-scan-frame{border-color:var(--step-accent)}
+[data-share-mode="file"] .demo-scan-frame::after{background:var(--step-accent)}
+@media(max-width:960px){
+  .steps{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"video-qr video-scan" "file-qr file-scan" "file-track file-track" "result result";
+  }
+  .step-track{inset-inline:25%}
+  .step-track-file{position:static;grid-area:file-track;width:50%;justify-self:center}
+  [data-share-mode][data-active-step="1"] .step-track::after{transition-duration:.35s}
+}
+@media(max-width:520px){
+  .steps .step-card:not([data-step="2"]){padding:18px 10px}
+  .steps .step-card:not([data-step="2"]) h3{font-size:18px;overflow-wrap:anywhere}
+  .steps .step-card:not([data-step="2"]) p{font-size:13px}
+}
 
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{min-height:190px}.feature-card b{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:17px;background:rgba(126,232,255,.1);border:1px solid var(--line);margin-bottom:18px;font-size:24px}.secure-panel{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:center;border:1px solid var(--line);border-radius:34px;padding:26px;background:linear-gradient(135deg,rgba(13,237,191,.09),rgba(66,223,255,.04));box-shadow:var(--shadow)}.secure-image{border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}.secure-copy h2{margin:0;font-size:clamp(34px,4vw,58px);line-height:1.1;letter-spacing:-.075em}.secure-copy p{margin:18px 0 0;color:var(--muted);font-size:18px;line-height:1.8;font-weight:600;letter-spacing:-.035em}.secure-list{display:grid;gap:12px;margin-top:24px}.secure-list div{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:flex-start;color:#def7ff;font-weight:800;line-height:1.55}.secure-check{width:24px;height:24px;border-radius:50%;background:rgba(125,247,212,.18);border:1px solid rgba(125,247,212,.45);display:inline-flex;align-items:center;justify-content:center;color:#7df7d4;font-size:13px;line-height:1;flex:0 0 auto;margin-top:.05em}.secure-text{display:block;min-width:0;line-height:1.55}
+html[lang="ko"] #cases-title{font-size:clamp(14px,5.2vw,48px);white-space:nowrap}
+.showcase{position:relative}
+.case-thumbnails{
+  display:flex;
+  gap:clamp(3px,1vw,10px);
+  margin:0 0 16px;
+}
+.case-thumb{
+  flex:1 1 0;
+  min-width:0;
+  padding:clamp(1px,.35vw,3px);
+  height:clamp(44px,8vw,90px);
+  border:1px solid var(--line);
+  border-radius:clamp(7px,1.4vw,14px);
+  background:var(--panel);
+  cursor:pointer;
+  opacity:.72;
+  transition:flex-grow .25s ease,opacity .25s ease,border-color .25s ease,background .25s ease;
+}
+.case-thumb img{width:100%;height:100%;object-fit:cover;border-radius:clamp(4px,1vw,10px)}
+.case-thumb:hover,.case-thumb[aria-selected="true"]{opacity:1;border-color:var(--blue)}
+.case-thumb[aria-selected="true"]{flex-grow:1.3;background:rgba(66,223,255,.18)}
+.case-thumb:focus-visible,.case-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  .case-thumb{transition:none}
+}
+.case-card{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(18px,3vw,40px);
+  padding:clamp(14px,2vw,26px);
+  border-radius:26px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  box-shadow:var(--shadow);
+}
+.case-card[hidden]{display:none}
+.case-card > img{width:100%;aspect-ratio:8/5;object-fit:contain;border-radius:16px}
+.case-caption{min-width:0}
+.case-caption h3{margin:0;font-size:clamp(22px,2.8vw,38px);line-height:1.15;letter-spacing:-.055em}
+.case-caption p{margin:12px 0 0;color:var(--muted);line-height:1.65;font-size:16px;font-weight:600}
+.case-chip{display:inline-block;margin-bottom:10px;color:var(--blue);font-size:13px;font-weight:800}
+@media(max-width:600px){
+  .case-card{grid-template-columns:1fr;gap:16px}
+  .case-caption br{display:none}
+  .case-caption p{font-size:14px}
+}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{min-height:190px}.feature-card b{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:17px;background:rgba(126,232,255,.1);border:1px solid var(--line);margin-bottom:18px;font-size:24px}
 
 .download{border:1px solid var(--line-strong);border-radius:36px;overflow:hidden;background:radial-gradient(circle at 78% 20%,rgba(66,223,255,.22),transparent 34%),linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.035));box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:center;padding:34px}.download h2{margin:0;font-size:clamp(34px,4.4vw,60px);line-height:1.1;letter-spacing:-.075em}.download p{margin:18px 0 0;color:var(--muted);font-weight:600;line-height:1.75;font-size:18px;letter-spacing:-.035em}.qr-card{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:30px;padding:24px;text-align:center}.qr-card img{width:160px;height:160px;border-radius:18px;margin:0 auto 16px;background:#fff;box-shadow:0 18px 42px rgba(0,0,0,.25)}.qr-card strong{font-size:20px;letter-spacing:-.04em}.qr-card small{display:block;margin-top:8px;color:var(--muted);font-weight:700;line-height:1.5}.store-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.store-badge{display:block;padding:0;border:0;background:transparent;cursor:pointer;border-radius:10px;transition:transform .2s ease,filter .2s ease}.store-badge:hover,.store-badge.is-selected{transform:translateY(-3px);filter:drop-shadow(0 10px 18px rgba(66,223,255,.26))}.store-badge img{display:block;width:auto;height:52px}.store-open-buttons{display:grid;gap:10px;margin-top:18px}.store-open-button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 16px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:rgba(255,255,255,.09);font-weight:900;transition:transform .2s ease,background .2s ease,border-color .2s ease}.store-open-button:hover{transform:translateY(-2px);background:rgba(66,223,255,.15);border-color:var(--line-strong)}.store-icon{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}.store-icon svg{width:100%;height:100%;display:block}
 .language-control{position:relative;display:inline-flex;align-items:center}
@@ -96,14 +339,13 @@ main{position:relative;z-index:3;background:linear-gradient(to bottom,#020817,#0
 .language-option .language-check{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(126,232,255,.30);color:transparent;font-size:12px;flex:0 0 auto}
 .language-option.is-active .language-check{color:#7df7d4;border-color:rgba(125,247,212,.55);background:rgba(125,247,212,.12)}
 html[dir="rtl"] body{font-family:Arial,"Noto Sans Arabic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-html[dir="rtl"] .topbar,html[dir="rtl"] .nav,html[dir="rtl"] .brand,html[dir="rtl"] .store-row,html[dir="rtl"] .footer,html[dir="rtl"] .secure-list div{direction:rtl}
-html[dir="rtl"] .section-title,html[dir="rtl"] .intro-copy,html[dir="rtl"] .secure-copy,html[dir="rtl"] .download,html[dir="rtl"] .case-caption,html[dir="rtl"] .feature-card,html[dir="rtl"] .faq-item{text-align:right}
+html[dir="rtl"] .topbar,html[dir="rtl"] .nav,html[dir="rtl"] .brand,html[dir="rtl"] .store-row,html[dir="rtl"] .footer{direction:rtl}
+html[dir="rtl"] .section-title,html[dir="rtl"] .intro-copy,html[dir="rtl"] .download,html[dir="rtl"] .case-caption,html[dir="rtl"] .feature-card,html[dir="rtl"] .faq-item{text-align:right}
 html[dir="rtl"] .language-trigger{padding:0 12px 0 36px}
 html[dir="rtl"] .language-trigger::after{right:auto;left:14px}
 html[dir="rtl"] .language-menu{right:auto;left:0;transform-origin:top left}
 html[dir="rtl"] .language-option{text-align:right}
 html[dir="rtl"] .language-option:hover{transform:translateX(-2px)}
-html[dir="rtl"] .secure-list div{grid-template-columns:24px 1fr}
 
 
 .faq{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.faq-item h3{margin:0;font-size:19px;line-height:1.4;letter-spacing:-.04em}.faq-item p{margin:10px 0 0;color:var(--muted);line-height:1.7;font-weight:600;letter-spacing:-.03em}
@@ -123,13 +365,13 @@ html[dir="rtl"] .secure-list div{grid-template-columns:24px 1fr}
 .reveal-up{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}.reveal-up.is-visible{opacity:1;transform:translateY(0)}
 
 @media (max-width:960px){
-  .nav a:not(.mini-cta){display:none}.language-trigger{min-height:36px;padding-right:34px}.language-menu{width:180px}.hero{min-height:720px}.title{top:100px}.wrap{gap:36px;transform:scale(.9)}.intro-grid,.secure-panel,.download{grid-template-columns:1fr}.showcase,.features,.steps,.faq{grid-template-columns:1fr}.steps{padding-top:0}.steps::before,.steps-progress{display:none}.step-card{min-height:auto}.step-card.is-active{transform:translateY(-4px) scale(1.01)}.case-card,.case-card.tall{min-height:620px}.download{padding:24px}.qr-card{max-width:360px}.section{padding-top:86px;padding-bottom:86px}
+  .nav a:not(.mini-cta){display:none}.language-trigger{min-height:36px;padding-right:34px}.language-menu{width:180px}.hero{min-height:720px}.title{top:100px}.wrap{gap:36px;transform:scale(.9)}.intro-grid,.download{grid-template-columns:1fr}.features,.faq{grid-template-columns:1fr}.step-card{min-height:auto}.step-card.is-active{transform:translateY(-4px) scale(1.01)}.download{padding:24px}.qr-card{max-width:360px}.section{padding-top:86px;padding-bottom:86px}
 }
 @media (max-width:700px){
-  .topbar{padding:14px 18px}.brand span{font-size:15px}.hero{height:100svh;min-height:640px;align-items:center;justify-content:center}.bg{inset:-12%;background-size:auto 118%;filter:brightness(.48)}.title{top:92px;padding:0 22px;z-index:8}.title h1{font-size:44px}.title p{font-size:20px;margin-top:14px}.hero-bottom-copy{bottom:18px;width:min(350px,92vw);font-size:12px;line-height:1.55;padding:0 8px}.hero-actions{display:none}.btn{min-height:44px;padding:0 16px;font-size:14px}.wrap{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;transform:none;z-index:2}.phone{position:absolute;width:44vw;min-width:155px;max-width:205px;height:auto;aspect-ratio:.5;padding:8px;border-radius:32px;box-shadow:0 0 34px rgba(0,180,255,.34)}.screen{border-radius:24px}.left.phone{left:14vw;top:34vh;z-index:1;opacity:.92;transform:rotate(-8deg)}.right.phone{right:12vw;top:38vh;bottom:auto;z-index:3;transform:rotate(11deg)}.link{position:absolute;left:50%;top:49%;width:190px;height:190px;transform:translate(-50%,-50%) scale(.82);z-index:5}.link-core{width:132px;height:132px}.data-dot{animation:sendDotMobile 1.8s linear infinite}@keyframes sendDotMobile{from{transform:translate(-132px,-50%) scale(.5);opacity:0}18%{opacity:1}82%{opacity:1}to{transform:translate(132px,-50%) scale(1);opacity:0}}.wave{inset:-18px}.scroll-hint{bottom:76px}.section{padding:74px 18px}.section-title{text-align:left;margin-bottom:30px}.section-title h2,.intro-copy h2,.secure-copy h2,.download h2{letter-spacing:-.07em}.intro-panel{padding:20px;border-radius:24px}.intro-copy p,.secure-copy p,.download p{font-size:16px}.case-card,.case-card.tall{min-height:560px;border-radius:26px}.case-caption{padding:24px}.footer{grid-template-columns:1fr;grid-template-areas:"brand" "slogan" "links" "right";justify-items:center;gap:14px;padding:26px 18px;text-align:center}.footer-brand,.footer-slogan,.footer-right{justify-self:center}.footer-right{gap:16px;flex-wrap:wrap;justify-content:center}.footer-slogan{white-space:normal;line-height:1.5}.footer-links{gap:14px 18px;padding-top:14px}.showcase{gap:18px}.topbar .mini-cta{padding:9px 12px;font-size:13px}
+  .topbar{padding:14px 18px}.brand span{font-size:15px}.hero{height:100svh;min-height:640px;align-items:center;justify-content:center}.bg{inset:-12%;background-size:auto 118%;filter:brightness(.48)}.title{top:92px;padding:0 22px;z-index:8}.title h1{font-size:44px}.title p{font-size:20px;margin-top:14px}.hero-bottom-copy{bottom:18px;width:min(350px,92vw);font-size:12px;line-height:1.55;padding:0 8px}.hero-actions{display:none}.btn{min-height:44px;padding:0 16px;font-size:14px}.wrap{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;transform:none;z-index:2}.phone{position:absolute;width:44vw;min-width:155px;max-width:205px;height:auto;aspect-ratio:.5;padding:8px;border-radius:32px;box-shadow:0 0 34px rgba(0,180,255,.34)}.screen{border-radius:24px}.left.phone{left:14vw;top:34vh;z-index:1;opacity:.92;transform:rotate(-8deg)}.right.phone{right:12vw;top:38vh;bottom:auto;z-index:3;transform:rotate(11deg)}.link{position:absolute;left:50%;top:49%;width:190px;height:190px;transform:translate(-50%,-50%) scale(.82);z-index:5}.link-core{width:132px;height:132px}.data-dot{animation:sendDotMobile 1.8s linear infinite}@keyframes sendDotMobile{from{transform:translate(-132px,-50%) scale(.5);opacity:0}18%{opacity:1}82%{opacity:1}to{transform:translate(132px,-50%) scale(1);opacity:0}}.wave{inset:-18px}.cellular-signal{width:calc(100% + 36px)}.section{padding:74px 18px}.section-title{text-align:left;margin-bottom:30px}.section-title h2,.intro-copy h2,.download h2{letter-spacing:-.07em}.intro-panel{padding:20px;border-radius:24px}.intro-copy p,.download p{font-size:16px}.case-card,.case-card.tall{min-height:560px;border-radius:26px}.footer{grid-template-columns:1fr;grid-template-areas:"brand" "slogan" "links" "right";justify-items:center;gap:14px;padding:26px 18px;text-align:center}.footer-brand,.footer-slogan,.footer-right{justify-self:center}.footer-right{gap:16px;flex-wrap:wrap;justify-content:center}.footer-slogan{white-space:normal;line-height:1.5}.footer-links{gap:14px 18px;padding-top:14px}
 }
 @media (max-width:390px){.title h1{font-size:40px}.title p{font-size:19px}.phone{width:46vw;min-width:145px}.left.phone{left:12vw;top:34vh}.right.phone{right:10vw;top:38vh}.link{top:49%;transform:translate(-50%,-50%) scale(.76)}}
-@media (max-width:700px) and (max-height:720px){.left.phone{top:31vh}.right.phone{top:35vh}.link{top:46%}.title{top:78px}.hero-bottom-copy{bottom:12px;font-size:11px;line-height:1.45}.scroll-hint{bottom:64px}.hero-actions{display:none}}
+@media (max-width:700px) and (max-height:720px){.left.phone{top:31vh}.right.phone{top:35vh}.link{top:46%}.title{top:78px}.hero-bottom-copy{bottom:12px;font-size:11px;line-height:1.45}.hero-actions{display:none}}
 </style>
 </head>
 <body>
@@ -155,7 +397,10 @@ html[dir="rtl"] .secure-list div{grid-template-columns:24px 1fr}
         <button class="language-option" type="button" data-lang-option="ko" role="option"><span>한국어</span><span class="language-check">✓</span></button>
       </div>
     </div>
-    <a href="#download" class="mini-cta" data-i18n="nav.download">Download</a>
+    <a href="#download" class="mini-cta">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+      <span class="sr-only" data-i18n="nav.download">Download</span>
+    </a>
   </nav>
 </header>
 
@@ -169,11 +414,17 @@ html[dir="rtl"] .secure-list div{grid-template-columns:24px 1fr}
     <div class="phone left"><div class="screen"><div class="scan"></div></div></div>
     <div class="link">
       <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
-      <div class="link-core"><div class="signal-core"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div></div>
+      <div class="link-core"><div class="signal-core"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div>
+        <svg class="cellular-signal" viewBox="0 0 104 68" fill="currentColor" aria-hidden="true" focusable="false">
+          <rect x="4" y="48" width="16" height="20" rx="3"/>
+          <rect x="30" y="32" width="16" height="36" rx="3"/>
+          <rect x="56" y="16" width="16" height="52" rx="3"/>
+          <rect x="82" y="0" width="16" height="68" rx="3"/>
+        </svg>
+      </div>
     </div>
     <div class="phone right"><div class="screen"></div></div>
   </div>
-  <div class="scroll-hint"><span class="scroll-hint-text" data-i18n="hero.scroll">Scroll down to learn more</span><span class="scroll-hint-arrow" aria-hidden="true"></span></div>
   <div class="hero-bottom-copy"><strong data-i18n="hero.bottomStrong">View one device’s camera directly on another device.</strong><span data-i18n="hero.bottomText">Connect with a QR code, view in real time, and save what you need.</span></div>
 </section>
 
@@ -182,7 +433,6 @@ html[dir="rtl"] .secure-list div{grid-template-columns:24px 1fr}
     <div class="intro-panel reveal-up">
       <div class="intro-grid">
         <div class="intro-copy">
-          <div class="eyebrow" data-i18n="intro.eyebrow">Real-time connection</div>
           <h2 data-i18n="intro.title">View one device’s camera<br>on another device.</h2>
           <p data-i18n="intro.text">ViewSide Link connects two phones with a QR code, letting one work as the Camera and the other as the Viewer. Use it whenever you need a second screen for classes, work, assisted shooting, or close-up checking.</p>
         </div>
@@ -193,73 +443,152 @@ html[dir="rtl"] .secure-list div{grid-template-columns:24px 1fr}
 
   <section class="section" id="how">
     <div class="section-title reveal-up">
-      <div class="eyebrow" data-i18n="how.eyebrow">How it works</div>
-      <h2 data-i18n="how.title">Connect in 3 simple steps</h2>
-      <p data-i18n="how.text">No sign-up or complicated setup. Create a QR code on the Camera device, scan it on the Viewer device, and see the live screen instantly.</p>
+      <h2 data-i18n="how.title">Connect in two taps, with no sign-up or complicated setup.</h2>
     </div>
-    <div class="steps" id="howSteps" aria-label="ViewSide Link connection steps">
-      <div class="steps-progress" id="stepsProgress" aria-hidden="true"></div>
-      <article class="step-card reveal-up is-active" data-step="0" tabindex="0" role="button" aria-pressed="true"><div class="step-num">1</div><h3 data-i18n="step1.title">Create a QR on Camera</h3><p data-i18n="step1.text">Generate a connection QR code on the phone you will use as the camera.</p><div class="step-status" aria-hidden="true">STEP 1</div></article>
-      <article class="step-card reveal-up" data-step="1" tabindex="0" role="button" aria-pressed="false"><div class="step-num">2</div><h3 data-i18n="step2.title">Scan QR on Viewer</h3><p data-i18n="step2.text">Scan the QR code with the phone or tablet you will use as the viewer.</p><div class="step-status" aria-hidden="true">STEP 2</div></article>
-      <article class="step-card reveal-up" data-step="2" tabindex="0" role="button" aria-pressed="false"><div class="step-num">3</div><h3 data-i18n="step3.title">View in real time</h3><p data-i18n="step3.text">Once connected, you can see the Camera screen directly on the Viewer.</p><div class="step-status" aria-hidden="true">STEP 3</div></article>
+    <div class="steps" id="howSteps" data-share-mode="video" data-active-step="0" data-transfer="ready" aria-label="ViewSide Link connection steps">
+      <div class="step-track step-track-video" aria-hidden="true"></div>
+      <div class="step-track step-track-file" aria-hidden="true"></div>
+      <article class="step-card reveal-up is-active" data-step="0" data-mode="video" tabindex="0" role="button" aria-pressed="true"><div class="step-num">1</div><h3 data-i18n="step1.title">Create a QR code on the Viewer</h3><p data-i18n="step1.text">Create a QR code on the device that will receive the video.</p></article>
+      <article class="step-card reveal-up" data-step="1" data-mode="video" tabindex="0" role="button" aria-pressed="false"><div class="step-num">2</div><h3 data-i18n="step2.title">Scan the QR code with the camera phone</h3><p data-i18n="step2.text">As soon as you scan the code, live video appears on the Viewer.</p></article>
+      <article class="step-card reveal-up" data-step="0" data-mode="file" tabindex="0" role="button" aria-pressed="false">
+        <div class="step-num">1</div>
+        <h3 data-i18n="fileStep1.title">Create a QR on the sending device</h3>
+        <p data-i18n="fileStep1.text">Create a connection QR code on the phone sending the file.</p>
+      </article>
+      <article class="step-card reveal-up" data-step="1" data-mode="file" tabindex="0" role="button" aria-pressed="false">
+        <div class="step-num">2</div>
+        <h3 data-i18n="fileStep2.title">Scan the QR on the receiving device</h3>
+        <p data-i18n="fileStep2.text">Scan the QR code on the device receiving the file.</p>
+      </article>
+      <article class="step-card reveal-up" data-step="2">
+        <button class="step-num" type="button" aria-pressed="false">3</button>
+        <div class="result-mode" aria-hidden="true">
+          <span class="result-mode-video" data-i18n="result.video">Video connection</span>
+          <span class="result-mode-file" data-i18n="result.file">File transfer</span>
+        </div>
+        <h3 class="video-result-copy" data-i18n="step3.title">View in real time</h3><p class="video-result-copy" data-i18n="step3.text">Once connected, you can see the Camera screen directly on the Viewer.</p>
+        <h3 class="file-result-copy" data-i18n="fileStep3.title">Share files directly</h3>
+        <p class="file-result-copy" data-i18n="fileStep3.text">Once connected, the receiving device can accept the file selected when the QR code was created.</p>
+        <div class="step-demo">
+          <div class="demo-phone demo-phone-camera">
+            <div class="demo-screen">
+              <svg class="demo-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path id="demo-file-icon" d="M6 3h8l4 4v14H6z M14 3v5h4 M9 13h6 M9 17h6"/>
+              </svg>
+              <svg class="demo-qr" viewBox="0 0 21 21" aria-hidden="true" focusable="false">
+                <path id="demo-qr-finders" fill="none" stroke="currentColor" d="M.5.5h6v6h-6zM14.5.5h6v6h-6zM.5 14.5h6v6h-6z"/>
+                <path id="demo-qr-modules" fill="currentColor" d="M2 2h3v3H2zm14 0h3v3h-3zM2 16h3v3H2zM9 1h3v2H9zm0 4h2v4H9zm3 3h3v2h-3zm5 1h4v2h-4zM1 9h5v2H1zm5 3h3v2H6zm4-1h3v4h-3zm5 2h3v3h-3zm4 3h2v5h-2zM9 17h3v4H9zm4 1h4v2h-4z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="demo-phone demo-phone-viewer">
+            <div class="demo-screen">
+              <button class="demo-receive" type="button" data-i18n="result.receive">Receive</button>
+              <svg class="demo-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 13h6 M9 17h6"/>
+              </svg>
+              <div class="demo-scan-frame">
+                <svg class="demo-scan-qr" viewBox="0 0 21 21" focusable="false">
+                  <use href="#demo-qr-finders"/>
+                  <use href="#demo-qr-modules"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <svg class="demo-file demo-file-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <use href="#demo-file-icon"/>
+          </svg>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section class="section" id="cases">
+  <section class="section compact" id="cases">
     <div class="section-title reveal-up">
-      <div class="eyebrow" data-i18n="cases.eyebrow">Use cases</div>
-      <h2 data-i18n="cases.title">Use a second screen<br>for places hard to see alone</h2>
+      <h2 id="cases-title" data-i18n="cases.title">Use a second screen<br>for places hard to see alone</h2>
       <p data-i18n="cases.text">Use it right away for real situations like magnifying small text, checking outfit fit and your back view, inspecting under a car, looking under furniture, checking workout posture, or grooming.</p>
     </div>
-    <div class="showcase">
-      <article class="case-card tall reveal-up">
-        <img src="./assets/info5.webp" alt="운동 자세와 뒷모습을 확인하는 모습">
-        <div class="case-caption"><div class="case-chip" data-i18n="case1.chip">Workout posture</div><h3 data-i18n="case1.title">Check workout posture<br>and your back view in real time</h3><p data-i18n="case1.text">Even when working out alone at home, you can check your back, shoulders, hip line, and movement balance right away.</p></div>
+    <div class="showcase reveal-up">
+      <div class="case-thumbnails" role="tablist" aria-labelledby="cases-title">
+        <button class="case-thumb" id="case-tab-1" type="button" role="tab" aria-controls="case-panel-1" aria-selected="true" tabindex="0">
+          <img src="./assets/info5.webp" alt="" loading="lazy">
+          <span class="sr-only" data-i18n="case1.chip">Workout posture</span>
+        </button>
+        <button class="case-thumb" id="case-tab-2" type="button" role="tab" aria-controls="case-panel-2" aria-selected="false" tabindex="-1">
+          <img src="./assets/info9.webp" alt="" loading="lazy">
+          <span class="sr-only" data-i18n="case2.chip">Back photo</span>
+        </button>
+        <button class="case-thumb" id="case-tab-3" type="button" role="tab" aria-controls="case-panel-3" aria-selected="false" tabindex="-1">
+          <img src="./assets/info8.webp" alt="" loading="lazy">
+          <span class="sr-only" data-i18n="case3.chip">Blind spot check</span>
+        </button>
+        <button class="case-thumb" id="case-tab-4" type="button" role="tab" aria-controls="case-panel-4" aria-selected="false" tabindex="-1">
+          <img src="./assets/info2.webp" alt="" loading="lazy">
+          <span class="sr-only" data-i18n="case4.chip">Fit check</span>
+        </button>
+        <button class="case-thumb" id="case-tab-5" type="button" role="tab" aria-controls="case-panel-5" aria-selected="false" tabindex="-1">
+          <img src="./assets/info3.webp" alt="" loading="lazy">
+          <span class="sr-only" data-i18n="case5.chip">Car check</span>
+        </button>
+        <button class="case-thumb" id="case-tab-6" type="button" role="tab" aria-controls="case-panel-6" aria-selected="false" tabindex="-1">
+          <img src="./assets/info4.webp" alt="" loading="lazy">
+          <span class="sr-only" data-i18n="case6.chip">Narrow spaces</span>
+        </button>
+        <button class="case-thumb" id="case-tab-7" type="button" role="tab" aria-controls="case-panel-7" aria-selected="false" tabindex="-1">
+          <img src="./assets/info6.webp" alt="" loading="lazy">
+          <span class="sr-only" data-i18n="case7.chip">Grooming</span>
+        </button>
+        <button class="case-thumb" id="case-tab-8" type="button" role="tab" aria-controls="case-panel-8" aria-selected="false" tabindex="-1">
+          <img src="./assets/info1.webp" alt="" loading="lazy">
+          <span class="sr-only" data-i18n="case8.chip">Magnifier mode</span>
+        </button>
+      </div>
+      <article class="case-card" id="case-panel-1" role="tabpanel" aria-labelledby="case-tab-1" tabindex="0">
+        <img src="./assets/info5.webp" loading="lazy" alt="운동 자세와 뒷모습을 확인하는 모습">
+        <div class="case-caption"><div class="case-chip" data-i18n="case1.chip">Workout posture</div><h3 data-i18n="case1.title">Check workout posture <br>and your back view in real time</h3><p data-i18n="case1.text">Even when working out alone at home, you can check your back, shoulders, hip line, and movement balance right away.</p></div>
       </article>
-      <article class="case-card tall reveal-up">
-        <img src="./assets/info9.webp" alt="백더블 바이셉스 자세와 등 근육 라인을 촬영하는 모습">
+      <article class="case-card" id="case-panel-2" role="tabpanel" aria-labelledby="case-tab-2" tabindex="0" hidden>
+        <img src="./assets/info9.webp" loading="lazy" alt="백더블 바이셉스 자세와 등 근육 라인을 촬영하는 모습">
         <div class="case-caption">
           <div class="case-chip" data-i18n="case2.chip">Back photo</div>
-          <h3 data-i18n="case2.title">Capture a back double biceps pose<br>properly by yourself</h3>
+          <h3 data-i18n="case2.title">Capture a back double biceps pose <br>properly by yourself</h3>
           <p data-i18n="case2.text">Check your back muscle lines and pose in real time, then capture it like someone else took the photo for you.</p>
         </div>
       </article>
-      <article class="case-card tall reveal-up">
-        <img src="./assets/info8.webp" alt="등처럼 눈으로 보기 어려운 신체 부위를 실시간으로 확인하는 모습">
+      <article class="case-card" id="case-panel-3" role="tabpanel" aria-labelledby="case-tab-3" tabindex="0" hidden>
+        <img src="./assets/info8.webp" loading="lazy" alt="등처럼 눈으로 보기 어려운 신체 부위를 실시간으로 확인하는 모습">
         <div class="case-caption">
           <div class="case-chip" data-i18n="case3.chip">Blind spot check</div>
-          <h3 data-i18n="case3.title">Check your body’s blind spots<br>by yourself</h3>
+          <h3 data-i18n="case3.title">Check your body’s blind spots <br>by yourself</h3>
           <p data-i18n="case3.text">Even areas like your back that your hands can reach but your eyes cannot see can be checked more clearly than trying to look directly.</p>
         </div>
       </article>
-      <article class="case-card tall reveal-up">
-        <img src="./assets/info2.webp" alt="옷 핏과 뒷모습을 실시간으로 확인하는 모습">
-        <div class="case-caption"><div class="case-chip" data-i18n="case4.chip">Fit check</div><h3 data-i18n="case4.title">See your outfit fit<br>and back view at a glance</h3><p data-i18n="case4.text">Check details that are hard to see with one mirror, such as shoulder lines, your back view, and overall fit.</p></div>
+      <article class="case-card" id="case-panel-4" role="tabpanel" aria-labelledby="case-tab-4" tabindex="0" hidden>
+        <img src="./assets/info2.webp" loading="lazy" alt="옷 핏과 뒷모습을 실시간으로 확인하는 모습">
+        <div class="case-caption"><div class="case-chip" data-i18n="case4.chip">Fit check</div><h3 data-i18n="case4.title">See your outfit fit <br>and back view at a glance</h3><p data-i18n="case4.text">Check details that are hard to see with one mirror, such as shoulder lines, your back view, and overall fit.</p></div>
       </article>
-      <article class="case-card reveal-up">
-        <img src="./assets/info3.webp" alt="차량 하부를 휴대폰 화면으로 확인하는 모습">
-        <div class="case-caption"><div class="case-chip" data-i18n="case5.chip">Car check</div><h3 data-i18n="case5.title">Check under the car<br>and deep areas with ease</h3><p data-i18n="case5.text">Check hidden areas on screen without bending deeply or lying on the ground.</p></div>
+      <article class="case-card" id="case-panel-5" role="tabpanel" aria-labelledby="case-tab-5" tabindex="0" hidden>
+        <img src="./assets/info3.webp" loading="lazy" alt="차량 하부를 휴대폰 화면으로 확인하는 모습">
+        <div class="case-caption"><div class="case-chip" data-i18n="case5.chip">Car check</div><h3 data-i18n="case5.title">Check under the car <br>and deep areas with ease</h3><p data-i18n="case5.text">Check hidden areas on screen without bending deeply or lying on the ground.</p></div>
       </article>
-      <article class="case-card reveal-up">
-        <img src="./assets/info4.webp" alt="가구 밑과 틈새 공간을 확인하는 모습">
-        <div class="case-caption"><div class="case-chip" data-i18n="case6.chip">Narrow spaces</div><h3 data-i18n="case6.title">Check under furniture<br>and dark gaps easily</h3><p data-i18n="case6.text">Look into places your hands and eyes cannot easily reach, like under beds, sofas, and behind furniture.</p></div>
+      <article class="case-card" id="case-panel-6" role="tabpanel" aria-labelledby="case-tab-6" tabindex="0" hidden>
+        <img src="./assets/info4.webp" loading="lazy" alt="가구 밑과 틈새 공간을 확인하는 모습">
+        <div class="case-caption"><div class="case-chip" data-i18n="case6.chip">Narrow spaces</div><h3 data-i18n="case6.title">Check under furniture <br>and dark gaps easily</h3><p data-i18n="case6.text">Look into places your hands and eyes cannot easily reach, like under beds, sofas, and behind furniture.</p></div>
       </article>
-      <article class="case-card reveal-up">
-        <img src="./assets/info6.webp" alt="수염 라인과 옆모습을 확인하는 모습">
-        <div class="case-caption"><div class="case-chip" data-i18n="case7.chip">Grooming</div><h3 data-i18n="case7.title">Check your beard line<br>and side profile more accurately</h3><p data-i18n="case7.text">Clearly check areas that are hard to see alone, such as the jawline, sideburns, and side lines.</p></div>
+      <article class="case-card" id="case-panel-7" role="tabpanel" aria-labelledby="case-tab-7" tabindex="0" hidden>
+        <img src="./assets/info6.webp" loading="lazy" alt="수염 라인과 옆모습을 확인하는 모습">
+        <div class="case-caption"><div class="case-chip" data-i18n="case7.chip">Grooming</div><h3 data-i18n="case7.title">Check your beard line <br>and side profile more accurately</h3><p data-i18n="case7.text">Clearly check areas that are hard to see alone, such as the jawline, sideburns, and side lines.</p></div>
       </article>
-      <article class="case-card reveal-up">
-        <img src="./assets/info1.webp" alt="작은 글씨와 초소형 물체를 확대해서 확인하는 돋보기 모드">
-        <div class="case-caption"><div class="case-chip" data-i18n="case8.chip">Magnifier mode</div><h3 data-i18n="case8.title">See small text and part numbers<br>large and clear</h3><p data-i18n="case8.text">Enlarge fine print, part numbers, and tiny objects on your phone screen.</p></div>
+      <article class="case-card" id="case-panel-8" role="tabpanel" aria-labelledby="case-tab-8" tabindex="0" hidden>
+        <img src="./assets/info1.webp" loading="lazy" alt="작은 글씨와 초소형 물체를 확대해서 확인하는 돋보기 모드">
+        <div class="case-caption"><div class="case-chip" data-i18n="case8.chip">Magnifier mode</div><h3 data-i18n="case8.title">See small text and part numbers <br>large and clear</h3><p data-i18n="case8.text">Enlarge fine print, part numbers, and tiny objects on your phone screen.</p></div>
       </article>
     </div>
   </section>
 
   <section class="section" id="features">
     <div class="section-title reveal-up">
-      <div class="eyebrow" data-i18n="features.eyebrow">Features</div>
       <h2 data-i18n="features.title">Simple features that matter</h2>
-      <p data-i18n="features.text">Focused on quick connection and real-time viewing instead of complicated settings.</p>
     </div>
     <div class="features">
       <article class="feature-card reveal-up"><b>📡</b><h3 data-i18n="feature1.title">Real-time camera sharing</h3><p data-i18n="feature1.text">View the Camera device’s screen in real time on the Viewer device.</p></article>
@@ -268,22 +597,6 @@ html[dir="rtl"] .secure-list div{grid-template-columns:24px 1fr}
       <article class="feature-card reveal-up"><b>🔍</b><h3 data-i18n="feature4.title">Magnifier mode</h3><p data-i18n="feature4.text">Magnify small text and tiny objects even without connecting two devices.</p></article>
       <article class="feature-card reveal-up"><b>📸</b><h3 data-i18n="feature5.title">Photo / video saving</h3><p data-i18n="feature5.text">Save the screen you are viewing whenever you need it.</p></article>
       <article class="feature-card reveal-up"><b>📱</b><h3 data-i18n="feature6.title">Android · iPhone</h3><p data-i18n="feature6.text">Connect Android and iPhone devices with each other.</p></article>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="secure-panel reveal-up">
-      <div class="secure-image"><img src="./assets/local-secure.webp" alt="로컬 연결과 안전한 Wi-Fi 연결을 표현한 이미지"></div>
-      <div class="secure-copy">
-        <div class="eyebrow" data-i18n="secure.eyebrow">Local connection</div>
-        <h2 data-i18n="secure.title">Private and secure,<br>local connection</h2>
-        <p data-i18n="secure.text">To protect privacy, it works only when both devices are connected to the same Wi‑Fi environment. A random connection code is generated each time as a QR code, and connection information is cleared when you finish.</p>
-        <div class="secure-list">
-          <div><span class="secure-check" aria-hidden="true">✓</span><span class="secure-text" data-i18n="secure.list1">Connect Camera and Viewer with a QR code</span></div>
-          <div><span class="secure-check" aria-hidden="true">✓</span><span class="secure-text" data-i18n="secure.list2">Stable real-time viewing on the same Wi‑Fi</span></div>
-          <div><span class="secure-check" aria-hidden="true">✓</span><span class="secure-text" data-i18n="secure.list3">Use it instantly without complicated sign-up</span></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -369,51 +682,53 @@ const I18N = {
     "nav.features": "Features",
     "nav.download": "Download",
     "hero.subtitle": "Real-time camera sharing",
-    "hero.scroll": "Scroll down to learn more",
     "hero.bottomStrong": "View one device’s camera directly on another device.",
     "hero.bottomText": "Connect with a QR code, view in real time, and save what you need.",
-    "intro.eyebrow": "Real-time connection",
     "intro.title": "View one device’s camera<br>on another device.",
     "intro.text": "ViewSide Link connects two phones with a QR code, letting one work as the Camera and the other as the Viewer. Use it whenever you need a second screen for classes, work, assisted shooting, or close-up checking.",
-    "how.eyebrow": "How it works",
-    "how.title": "Connect in 3 simple steps",
-    "how.text": "No sign-up or complicated setup. Create a QR code on the Camera device, scan it on the Viewer device, and see the live screen instantly.",
-    "step1.title": "Create a QR on Camera",
-    "step1.text": "Generate a connection QR code on the phone you will use as the camera.",
-    "step2.title": "Scan QR on Viewer",
-    "step2.text": "Scan the QR code with the phone or tablet you will use as the viewer.",
+    "how.title": "Connect in two taps, with no sign-up or complicated setup.",
+    "step1.title": "Create a QR code on the Viewer",
+    "step1.text": "Create a QR code on the device that will receive the video.",
+    "step2.title": "Scan the QR code with the camera phone",
+    "step2.text": "As soon as you scan the code, live video appears on the Viewer.",
     "step3.title": "View in real time",
     "step3.text": "Once connected, you can see the Camera screen directly on the Viewer.",
-    "cases.eyebrow": "Use cases",
+    "fileStep1.title": "Create a QR on the sending device",
+    "fileStep1.text": "Create a connection QR code on the phone sending the file.",
+    "fileStep2.title": "Scan the QR on the receiving device",
+    "fileStep2.text": "Scan the QR code on the device receiving the file.",
+    "fileStep3.title": "Share files directly",
+    "result.video": "Video connection",
+    "result.file": "File transfer",
+    "result.receive": "Receive",
+    "fileStep3.text": "Once connected, the receiving device can accept the file selected when the QR code was created.",
     "cases.title": "Use a second screen<br>for places hard to see alone",
     "cases.text": "Use it right away for real situations like magnifying small text, checking outfit fit and your back view, inspecting under a car, looking under furniture, checking workout posture, or grooming.",
     "case1.chip": "Workout posture",
-    "case1.title": "Check workout posture<br>and your back view in real time",
+    "case1.title": "Check workout posture <br>and your back view in real time",
     "case1.text": "Even when working out alone at home, you can check your back, shoulders, hip line, and movement balance right away.",
     "case2.chip": "Back photo",
-    "case2.title": "Capture a back double biceps pose<br>properly by yourself",
+    "case2.title": "Capture a back double biceps pose <br>properly by yourself",
     "case2.text": "Check your back muscle lines and pose in real time, then capture it like someone else took the photo for you.",
     "case3.chip": "Blind spot check",
-    "case3.title": "Check your body’s blind spots<br>by yourself",
+    "case3.title": "Check your body’s blind spots <br>by yourself",
     "case3.text": "Even areas like your back that your hands can reach but your eyes cannot see can be checked more clearly than trying to look directly.",
     "case4.chip": "Fit check",
-    "case4.title": "See your outfit fit<br>and back view at a glance",
+    "case4.title": "See your outfit fit <br>and back view at a glance",
     "case4.text": "Check details that are hard to see with one mirror, such as shoulder lines, your back view, and overall fit.",
     "case5.chip": "Car check",
-    "case5.title": "Check under the car<br>and deep areas with ease",
+    "case5.title": "Check under the car <br>and deep areas with ease",
     "case5.text": "Check hidden areas on screen without bending deeply or lying on the ground.",
     "case6.chip": "Narrow spaces",
-    "case6.title": "Check under furniture<br>and dark gaps easily",
+    "case6.title": "Check under furniture <br>and dark gaps easily",
     "case6.text": "Look into places your hands and eyes cannot easily reach, like under beds, sofas, and behind furniture.",
     "case7.chip": "Grooming",
-    "case7.title": "Check your beard line<br>and side profile more accurately",
+    "case7.title": "Check your beard line <br>and side profile more accurately",
     "case7.text": "Clearly check areas that are hard to see alone, such as the jawline, sideburns, and side lines.",
     "case8.chip": "Magnifier mode",
-    "case8.title": "See small text and part numbers<br>large and clear",
+    "case8.title": "See small text and part numbers <br>large and clear",
     "case8.text": "Enlarge fine print, part numbers, and tiny objects on your phone screen.",
-    "features.eyebrow": "Features",
     "features.title": "Simple features that matter",
-    "features.text": "Focused on quick connection and real-time viewing instead of complicated settings.",
     "feature1.title": "Real-time camera sharing",
     "feature1.text": "View the Camera device’s screen in real time on the Viewer device.",
     "feature2.title": "Fast QR connection",
@@ -426,12 +741,6 @@ const I18N = {
     "feature5.text": "Save the screen you are viewing whenever you need it.",
     "feature6.title": "Android · iPhone",
     "feature6.text": "Connect Android and iPhone devices with each other.",
-    "secure.eyebrow": "Local connection",
-    "secure.title": "Private and secure,<br>local connection",
-    "secure.text": "To protect privacy, it works only when both devices are connected to the same Wi‑Fi environment. A random connection code is generated each time as a QR code, and connection information is cleared when you finish.",
-    "secure.list1": "Connect Camera and Viewer with a QR code",
-    "secure.list2": "Stable real-time viewing on the same Wi‑Fi",
-    "secure.list3": "Use it instantly without complicated sign-up",
     "download.eyebrow": "Download",
     "download.title": "Start using<br>ViewSide Link today.",
     "download.text": "Connect with a QR code and view the camera screen on another device right away. Available on Android and iPhone.",
@@ -470,51 +779,53 @@ const I18N = {
     "nav.features": "기능",
     "nav.download": "다운로드",
     "hero.subtitle": "실시간 카메라 공유",
-    "hero.scroll": "아래로 내려서 자세히 보기",
-    "hero.bottomStrong": "한 기기의 카메라를 다른 기기에서 바로 확인하세요.",
-    "hero.bottomText": "QR 코드로 연결하고, 필요한 순간 실시간으로 보고 저장하세요.",
-    "intro.eyebrow": "실시간 연결",
-    "intro.title": "한 기기의 카메라를<br>다른 기기에서 확인하세요.",
-    "intro.text": "ViewSide Link는 휴대폰 두 대를 QR 코드로 연결해 한쪽은 Camera, 다른 한쪽은 Viewer로 사용할 수 있게 도와줍니다. 수업, 작업, 촬영 보조, 확대 확인처럼 두 번째 화면이 필요한 순간에 간단하게 사용할 수 있습니다.",
-    "how.eyebrow": "How it works",
-    "how.title": "3단계로 바로 연결",
-    "how.text": "계정 가입이나 복잡한 입력 없이, Camera 기기에서 QR을 만들고 Viewer 기기에서 QR Scan만 하면 실시간 화면을 확인할 수 있습니다.",
-    "step1.title": "Camera에서 QR 생성",
-    "step1.text": "카메라로 사용할 휴대폰에서 연결용 QR 코드를 생성합니다.",
-    "step2.title": "Viewer에서 QR Scan",
-    "step2.text": "화면을 볼 휴대폰이나 태블릿에서 QR 코드를 스캔합니다.",
-    "step3.title": "실시간 화면 확인",
+    "hero.bottomStrong": "한 기기의 카메라 영상이나 파일을 다른 기기에서 확인하세요.",
+    "hero.bottomText": "중간 서버를 거치지 않고 QR 코드로 기기와 기기를 연결합니다.",
+    "intro.title": "QR 하나로 연결하고,<br>카메라 <span class='intro-title-accent'>영상</span>과 <span class='intro-title-accent'>파일</span>을 공유하세요.",
+    "intro.text": "버튼 하나로 QR 코드를 만들고, 다른 휴대폰으로 스캔하면 바로 연결됩니다. 카메라 영상을 실시간으로 보거나 파일을 간편하게 보내세요.<br><br>로그인도, 회원가입도 필요 없습니다. 중간 서버를 거치지 않고 두 기기가 직접 연결되어 영상과 파일을 주고받습니다.",
+    "how.title": "계정 가입이나 복잡한 입력 없이<br>버튼 두번으로 바로 연결.",
+    "step1.title": "뷰어에서 QR 생성",
+    "step1.text": "화면을 공유받을 기기에서 QR 코드를 생성",
+    "step2.title": "영상을 촬영할 폰으로 QR 스캔",
+    "step2.text": "스캔이 완료되면 바로 영상이 뷰어로 공유됩니다.",
+    "step3.title": "실시간 화면 공유",
     "step3.text": "두 기기가 연결되면 Camera 화면을 Viewer에서 바로 볼 수 있습니다.",
-    "cases.eyebrow": "Use cases",
-    "cases.title": "혼자 보기 어려운 곳을<br>두 번째 화면으로",
+    "fileStep1.title": "보내는 기기에서 QR 생성",
+    "fileStep1.text": "파일을 보낼 휴대폰에서 QR 생성으로 들어간 후 보낼 파일을 선택하면 QR 코드가 생성됩니다.",
+    "fileStep2.title": "받는 기기에서 QR Scan",
+    "fileStep2.text": "스캔 완료 후 받기 버튼을 누르면 파일을 받을 수 있습니다.",
+    "fileStep3.title": "실시간 파일 공유",
+    "result.video": "영상 연결",
+    "result.file": "파일 전송",
+    "result.receive": "받기",
+    "fileStep3.text": "받는 기기는 QR 생성할 때 선택한 보낼 파일을 수락하여 받을 수 있습니다.",
+    "cases.title": "혼자 보기 어려운 곳을 두 번째 화면으로",
     "cases.text": "작은 글씨 확대, 옷 핏과 뒷모습 확인, 차량 하부 점검, 가구 밑 확인, 운동 자세 체크, 외모 관리처럼 실제 사용 장면에 맞춰 바로 활용할 수 있습니다.",
     "case1.chip": "운동 자세",
-    "case1.title": "운동 자세와 뒷모습을<br>실시간 체크",
+    "case1.title": "운동 자세와 뒷모습을 <br>실시간 체크",
     "case1.text": "혼자 홈트할 때도 등, 어깨, 골반 라인과 움직임의 균형을 바로 확인할 수 있습니다.",
     "case2.chip": "등사진 촬영",
-    "case2.title": "백더블 바이셉스도<br>혼자서 제대로 촬영",
+    "case2.title": "백더블 바이셉스도 <br>혼자서 제대로 촬영",
     "case2.text": "등 근육의 라인과 자세를 다른 사람이 찍어준 것처럼 실시간으로 확인하고 촬영하세요.",
     "case3.chip": "사각지대 확인",
-    "case3.title": "내 몸의 사각지대도<br>혼자서 확인하세요",
+    "case3.title": "내 몸의 사각지대도 <br>혼자서 확인하세요",
     "case3.text": "등처럼 손은 닿아도 눈으로 보기 어려운 부위도 직접 보는 것보다 더 선명하게 확인할 수 있습니다.",
     "case4.chip": "핏 확인",
-    "case4.title": "옷 핏과 뒷모습을<br>혼자서도 한눈에",
+    "case4.title": "옷 핏과 뒷모습을 <br>혼자서도 한눈에",
     "case4.text": "어깨선, 뒤태, 전체 핏처럼 거울 하나로 보기 어려운 부분을 실시간으로 확인하세요.",
     "case5.chip": "차량 확인",
-    "case5.title": "차량 하부와 깊숙한 곳을<br>편하게 확인",
+    "case5.title": "차량 하부와 깊숙한 곳을 <br>편하게 확인",
     "case5.text": "허리를 깊게 숙이거나 바닥에 눕지 않고도 보이지 않는 곳을 화면으로 확인할 수 있습니다.",
     "case6.chip": "틈새 공간",
-    "case6.title": "가구 밑과 어두운 틈새도<br>쉽게 확인",
+    "case6.title": "가구 밑과 어두운 틈새도 <br>쉽게 확인",
     "case6.text": "침대 밑, 소파 아래, 가구 뒤쪽처럼 손과 눈이 닿기 어려운 공간을 확인하세요.",
     "case7.chip": "외모 관리",
-    "case7.title": "수염 라인과 옆모습을<br>더 정확하게",
+    "case7.title": "수염 라인과 옆모습을 <br>더 정확하게",
     "case7.text": "턱선, 구레나룻, 옆 라인처럼 혼자 보기 어려운 부분을 선명하게 확인하세요.",
     "case8.chip": "돋보기 모드",
-    "case8.title": "작은 글씨와 부품 번호를<br>크고 선명하게",
+    "case8.title": "작은 글씨와 부품 번호를 <br>크고 선명하게",
     "case8.text": "미세한 글씨, 부품 번호, 작은 물체를 휴대폰 화면으로 크게 확인할 수 있습니다.",
-    "features.eyebrow": "Features",
-    "features.title": "필요한 기능만 간단하게",
-    "features.text": "복잡한 설정보다 빠른 연결과 실시간 확인에 집중했습니다.",
+    "features.title": "쉽고 빠르고 안전한 연결",
     "feature1.title": "실시간 카메라 공유",
     "feature1.text": "Camera 기기의 화면을 Viewer 기기에서 실시간으로 확인합니다.",
     "feature2.title": "QR 빠른 연결",
@@ -527,12 +838,6 @@ const I18N = {
     "feature5.text": "Viewer에서 보고 있는 화면을 필요한 순간 저장할 수 있습니다.",
     "feature6.title": "Android · iPhone",
     "feature6.text": "Android와 iPhone을 서로 연결해 사용할 수 있습니다.",
-    "secure.eyebrow": "Local connection",
-    "secure.title": "우리끼리만 안전하게,<br>로컬 연결",
-    "secure.text": "사생활 보호를 위해 같은 Wi‑Fi 환경에 연결되어 있을때만 사용할 수 있습니다. 매번 생성되는 랜덤 연결정보를 QR로 생성해서 Camera와 Viewer를 빠르게 연결하고, 사용이 끝나면 연결 정보를 정리합니다.",
-    "secure.list1": "QR 코드로 Camera와 Viewer를 연결",
-    "secure.list2": "같은 Wi‑Fi 환경에서 안정적인 실시간 확인",
-    "secure.list3": "복잡한 회원가입 없이 필요한 순간 바로 사용",
     "download.eyebrow": "Download",
     "download.title": "지금 ViewSide Link를<br>시작해보세요.",
     "download.text": "QR 코드로 연결하고, 다른 기기에서 카메라 화면을 바로 확인하세요. Android와 iPhone에서 사용할 수 있습니다.",
@@ -571,51 +876,53 @@ const I18N = {
     "nav.features": "Funktionen",
     "nav.download": "Download",
     "hero.subtitle": "Kamera in Echtzeit teilen",
-    "hero.scroll": "Nach unten scrollen",
     "hero.bottomStrong": "Sieh die Kamera eines Geräts direkt auf einem anderen Gerät.",
     "hero.bottomText": "Per QR-Code verbinden, live ansehen und bei Bedarf speichern.",
-    "intro.eyebrow": "Echtzeit-Verbindung",
     "intro.title": "Sieh die Kamera eines Geräts<br>auf einem anderen Gerät.",
     "intro.text": "ViewSide Link verbindet zwei Smartphones per QR-Code. Ein Gerät wird zur Camera, das andere zum Viewer. Ideal, wenn du bei Unterricht, Arbeit, Aufnahmehilfe oder Detailprüfung einen zweiten Bildschirm brauchst.",
-    "how.eyebrow": "How it works",
-    "how.title": "In 3 Schritten verbinden",
-    "how.text": "Keine Anmeldung und keine komplizierte Eingabe. Erstelle einen QR-Code auf dem Camera-Gerät, scanne ihn mit dem Viewer-Gerät und sieh sofort das Livebild.",
-    "step1.title": "QR auf Camera erstellen",
-    "step1.text": "Erzeuge einen Verbindungs-QR-Code auf dem Smartphone, das als Kamera dient.",
-    "step2.title": "QR mit Viewer scannen",
-    "step2.text": "Scanne den QR-Code mit dem Smartphone oder Tablet, das als Viewer dient.",
+    "how.title": "Mit zweimal Tippen verbunden, ohne Anmeldung oder komplizierte Eingaben.",
+    "step1.title": "QR-Code auf dem Viewer erstellen",
+    "step1.text": "Erstelle einen QR-Code auf dem Gerät, das das Video empfängt.",
+    "step2.title": "QR-Code mit dem Kamera-Smartphone scannen",
+    "step2.text": "Nach dem Scannen erscheint das Livevideo sofort auf dem Viewer.",
     "step3.title": "Livebild ansehen",
     "step3.text": "Nach der Verbindung siehst du den Camera-Bildschirm direkt auf dem Viewer.",
-    "cases.eyebrow": "Use cases",
+    "fileStep1.title": "QR-Code auf dem Sendegerät erstellen",
+    "fileStep1.text": "Erstelle auf dem Smartphone einen QR-Code für die Verbindung.",
+    "fileStep2.title": "QR-Code auf dem Empfangsgerät scannen",
+    "fileStep2.text": "Scanne den QR-Code mit dem Gerät, das die Datei empfangen soll.",
+    "fileStep3.title": "Dateien direkt teilen",
+    "result.video": "Videoverbindung",
+    "result.file": "Dateiübertragung",
+    "result.receive": "Annehmen",
+    "fileStep3.text": "Nach dem Verbinden kann das Empfangsgerät die beim Erstellen des QR-Codes ausgewählte Datei annehmen.",
     "cases.title": "Ein zweiter Bildschirm<br>für schwer sichtbare Stellen",
     "cases.text": "Nutze ViewSide Link zum Vergrößern kleiner Schrift, Prüfen von Outfit und Rückenansicht, Blick unter das Auto, unter Möbel, für Trainingshaltung oder Körperpflege.",
     "case1.chip": "Trainingshaltung",
-    "case1.title": "Trainingshaltung und Rückenansicht<br>in Echtzeit prüfen",
+    "case1.title": "Trainingshaltung und Rückenansicht <br>in Echtzeit prüfen",
     "case1.text": "Auch beim Heimtraining allein kannst du Rücken, Schultern, Hüftlinie und Bewegungsbalance sofort prüfen.",
     "case2.chip": "Rückenfoto",
-    "case2.title": "Back Double Biceps<br>allein richtig aufnehmen",
+    "case2.title": "Back Double Biceps <br>allein richtig aufnehmen",
     "case2.text": "Prüfe Rückenlinien und Pose live und nimm das Foto so auf, als hätte es jemand anderes gemacht.",
     "case3.chip": "Blinde Stelle",
-    "case3.title": "Auch blinde Stellen am Körper<br>allein prüfen",
+    "case3.title": "Auch blinde Stellen am Körper <br>allein prüfen",
     "case3.text": "Bereiche wie der Rücken, die du berühren, aber kaum sehen kannst, lassen sich klarer prüfen als mit direktem Blick.",
     "case4.chip": "Passform",
-    "case4.title": "Outfit-Passform und Rückenansicht<br>auf einen Blick",
+    "case4.title": "Outfit-Passform und Rückenansicht <br>auf einen Blick",
     "case4.text": "Prüfe Schulterlinie, Rückenansicht und Gesamtpassform, die mit nur einem Spiegel schwer zu sehen sind.",
     "case5.chip": "Auto prüfen",
-    "case5.title": "Unterboden und tiefe Bereiche<br>bequem prüfen",
+    "case5.title": "Unterboden und tiefe Bereiche <br>bequem prüfen",
     "case5.text": "Sieh versteckte Bereiche auf dem Bildschirm, ohne dich stark zu bücken oder auf den Boden zu legen.",
     "case6.chip": "Enge Stellen",
-    "case6.title": "Unter Möbeln und dunkle Spalten<br>einfach prüfen",
+    "case6.title": "Unter Möbeln und dunkle Spalten <br>einfach prüfen",
     "case6.text": "Schau in Bereiche, die Hände und Augen kaum erreichen, etwa unter Bett, Sofa oder hinter Möbeln.",
     "case7.chip": "Körperpflege",
-    "case7.title": "Bartlinie und Seitenprofil<br>genauer prüfen",
+    "case7.title": "Bartlinie und Seitenprofil <br>genauer prüfen",
     "case7.text": "Sieh Kieferlinie, Koteletten und Seitenlinien klarer, die allein schwer zu erkennen sind.",
     "case8.chip": "Lupe",
-    "case8.title": "Kleine Schrift und Teilenummern<br>groß und klar",
+    "case8.title": "Kleine Schrift und Teilenummern <br>groß und klar",
     "case8.text": "Vergrößere feine Schrift, Teilenummern und kleine Objekte auf dem Smartphone-Bildschirm.",
-    "features.eyebrow": "Features",
     "features.title": "Nur die Funktionen, die zählen",
-    "features.text": "Fokus auf schnelle Verbindung und Echtzeitansicht statt komplizierter Einstellungen.",
     "feature1.title": "Kamera in Echtzeit teilen",
     "feature1.text": "Sieh den Bildschirm des Camera-Geräts in Echtzeit auf dem Viewer-Gerät.",
     "feature2.title": "Schnelle QR-Verbindung",
@@ -628,12 +935,6 @@ const I18N = {
     "feature5.text": "Speichere den Bildschirm, den du gerade siehst, wenn du ihn brauchst.",
     "feature6.title": "Android · iPhone",
     "feature6.text": "Android und iPhone lassen sich miteinander verbinden.",
-    "secure.eyebrow": "Local connection",
-    "secure.title": "Privat und sicher,<br>lokale Verbindung",
-    "secure.text": "Zum Schutz der Privatsphäre funktioniert es nur, wenn beide Geräte mit demselben Wi‑Fi verbunden sind. Jedes Mal wird eine zufällige Verbindung als QR-Code erzeugt und nach der Nutzung bereinigt.",
-    "secure.list1": "Camera und Viewer per QR-Code verbinden",
-    "secure.list2": "Stabile Echtzeitansicht im selben Wi‑Fi",
-    "secure.list3": "Sofort nutzen, ohne komplizierte Anmeldung",
     "download.eyebrow": "Download",
     "download.title": "Starte jetzt mit<br>ViewSide Link.",
     "download.text": "Verbinde dich per QR-Code und sieh die Kamera sofort auf einem anderen Gerät. Verfügbar für Android und iPhone.",
@@ -672,51 +973,53 @@ const I18N = {
     "nav.features": "Funciones",
     "nav.download": "Descargar",
     "hero.subtitle": "Cámara compartida en tiempo real",
-    "hero.scroll": "Desplázate para ver más",
     "hero.bottomStrong": "Ve la cámara de un dispositivo directamente en otro.",
     "hero.bottomText": "Conecta con un código QR, mira en tiempo real y guarda lo que necesites.",
-    "intro.eyebrow": "Conexión en tiempo real",
     "intro.title": "Ve la cámara de un dispositivo<br>en otro dispositivo.",
     "intro.text": "ViewSide Link conecta dos teléfonos con un código QR: uno funciona como Camera y el otro como Viewer. Úsalo cuando necesites una segunda pantalla para clases, trabajo, apoyo de grabación o revisar detalles.",
-    "how.eyebrow": "How it works",
-    "how.title": "Conecta en 3 pasos",
-    "how.text": "Sin registro ni configuración complicada. Crea un QR en el dispositivo Camera, escanéalo con el Viewer y mira la pantalla en vivo al instante.",
-    "step1.title": "Crear QR en Camera",
-    "step1.text": "Genera un código QR de conexión en el teléfono que usarás como cámara.",
-    "step2.title": "Escanear QR en Viewer",
-    "step2.text": "Escanea el QR con el teléfono o tablet que usarás como visor.",
+    "how.title": "Conéctate con dos toques, sin registrarte ni rellenar formularios.",
+    "step1.title": "Crea un código QR en el visor",
+    "step1.text": "Crea un código QR en el dispositivo que recibirá el vídeo.",
+    "step2.title": "Escanea el QR con el móvil que hará de cámara",
+    "step2.text": "Al escanear el código, el vídeo en directo aparece de inmediato en el visor.",
     "step3.title": "Ver en tiempo real",
     "step3.text": "Al conectarse, verás la pantalla de Camera directamente en Viewer.",
-    "cases.eyebrow": "Use cases",
+    "fileStep1.title": "Crea un QR en el dispositivo emisor",
+    "fileStep1.text": "Genera un código QR de conexión en el teléfono que enviará el archivo.",
+    "fileStep2.title": "Escanea el QR en el dispositivo receptor",
+    "fileStep2.text": "Escanea el código QR con el dispositivo que recibirá el archivo.",
+    "fileStep3.title": "Comparte archivos directamente",
+    "result.video": "Conexión de vídeo",
+    "result.file": "Envío de archivos",
+    "result.receive": "Recibir",
+    "fileStep3.text": "Una vez conectados, el dispositivo receptor puede aceptar el archivo elegido al crear el código QR.",
     "cases.title": "Una segunda pantalla<br>para lugares difíciles de ver",
     "cases.text": "Úsalo para ampliar texto pequeño, revisar ropa y vista posterior, inspeccionar debajo del coche, mirar debajo de muebles, comprobar postura de ejercicio o cuidado personal.",
     "case1.chip": "Postura",
-    "case1.title": "Revisa tu postura y espalda<br>en tiempo real",
+    "case1.title": "Revisa tu postura y espalda <br>en tiempo real",
     "case1.text": "Incluso entrenando solo en casa, puedes revisar espalda, hombros, cadera y equilibrio del movimiento.",
     "case2.chip": "Foto de espalda",
-    "case2.title": "Captura un back double biceps<br>correctamente tú solo",
+    "case2.title": "Captura un back double biceps <br>correctamente tú solo",
     "case2.text": "Revisa líneas musculares y postura en tiempo real y toma la foto como si alguien más la hubiera hecho.",
     "case3.chip": "Punto ciego",
-    "case3.title": "Revisa los puntos ciegos<br>de tu cuerpo tú solo",
+    "case3.title": "Revisa los puntos ciegos <br>de tu cuerpo tú solo",
     "case3.text": "Zonas como la espalda, que puedes tocar pero no ver bien, se pueden comprobar con más claridad que mirándolas directamente.",
     "case4.chip": "Ajuste",
-    "case4.title": "Ve el ajuste de tu ropa<br>y la espalda de un vistazo",
+    "case4.title": "Ve el ajuste de tu ropa <br>y la espalda de un vistazo",
     "case4.text": "Revisa hombros, espalda y ajuste general, detalles difíciles de ver con un solo espejo.",
     "case5.chip": "Coche",
-    "case5.title": "Revisa debajo del coche<br>y zonas profundas fácilmente",
+    "case5.title": "Revisa debajo del coche <br>y zonas profundas fácilmente",
     "case5.text": "Mira zonas ocultas en la pantalla sin agacharte demasiado ni tumbarte en el suelo.",
     "case6.chip": "Espacios estrechos",
-    "case6.title": "Revisa debajo de muebles<br>y rincones oscuros fácilmente",
+    "case6.title": "Revisa debajo de muebles <br>y rincones oscuros fácilmente",
     "case6.text": "Mira lugares difíciles de alcanzar, como debajo de la cama, el sofá o detrás de muebles.",
     "case7.chip": "Cuidado personal",
-    "case7.title": "Revisa la línea de barba<br>y el perfil lateral con precisión",
+    "case7.title": "Revisa la línea de barba <br>y el perfil lateral con precisión",
     "case7.text": "Ve claramente mandíbula, patillas y líneas laterales que son difíciles de revisar solo.",
     "case8.chip": "Modo lupa",
-    "case8.title": "Texto pequeño y números de pieza<br>grandes y claros",
+    "case8.title": "Texto pequeño y números de pieza <br>grandes y claros",
     "case8.text": "Amplía letras pequeñas, números de pieza y objetos diminutos en la pantalla del teléfono.",
-    "features.eyebrow": "Features",
     "features.title": "Funciones simples y necesarias",
-    "features.text": "Centrado en conexión rápida y visualización en tiempo real, no en ajustes complicados.",
     "feature1.title": "Cámara en tiempo real",
     "feature1.text": "Ve la pantalla del dispositivo Camera en tiempo real en el dispositivo Viewer.",
     "feature2.title": "Conexión QR rápida",
@@ -729,12 +1032,6 @@ const I18N = {
     "feature5.text": "Guarda la pantalla que estás viendo cuando la necesites.",
     "feature6.title": "Android · iPhone",
     "feature6.text": "Puedes conectar Android y iPhone entre sí.",
-    "secure.eyebrow": "Local connection",
-    "secure.title": "Privado y seguro,<br>conexión local",
-    "secure.text": "Para proteger la privacidad, funciona solo cuando ambos dispositivos están conectados al mismo Wi‑Fi. Cada vez se genera una conexión aleatoria como QR y se limpia al finalizar.",
-    "secure.list1": "Conecta Camera y Viewer con QR",
-    "secure.list2": "Visualización estable en el mismo Wi‑Fi",
-    "secure.list3": "Úsalo al instante sin registro complicado",
     "download.eyebrow": "Download",
     "download.title": "Empieza hoy con<br>ViewSide Link.",
     "download.text": "Conecta con QR y mira la cámara en otro dispositivo al instante. Disponible para Android y iPhone.",
@@ -773,51 +1070,53 @@ const I18N = {
     "nav.features": "Fonctions",
     "nav.download": "Télécharger",
     "hero.subtitle": "Partage de caméra en temps réel",
-    "hero.scroll": "Faites défiler pour en savoir plus",
     "hero.bottomStrong": "Regardez la caméra d’un appareil directement sur un autre.",
     "hero.bottomText": "Connectez par QR code, regardez en direct et enregistrez ce dont vous avez besoin.",
-    "intro.eyebrow": "Connexion en temps réel",
     "intro.title": "Regardez la caméra d’un appareil<br>sur un autre appareil.",
     "intro.text": "ViewSide Link connecte deux téléphones par QR code : l’un devient Camera, l’autre Viewer. Utilisez-le quand vous avez besoin d’un second écran pour les cours, le travail, l’aide à la prise de vue ou les vérifications de détail.",
-    "how.eyebrow": "How it works",
-    "how.title": "Connexion en 3 étapes",
-    "how.text": "Pas d’inscription ni de configuration compliquée. Créez un QR code sur l’appareil Camera, scannez-le avec le Viewer et voyez l’image en direct.",
-    "step1.title": "Créer un QR sur Camera",
-    "step1.text": "Générez un QR code de connexion sur le téléphone utilisé comme caméra.",
-    "step2.title": "Scanner le QR sur Viewer",
-    "step2.text": "Scannez le QR code avec le téléphone ou la tablette utilisé comme viewer.",
+    "how.title": "Connectez-vous en deux gestes, sans inscription ni saisie compliquée.",
+    "step1.title": "Créez un code QR sur l’appareil de visualisation",
+    "step1.text": "Créez un code QR sur l’appareil qui recevra la vidéo.",
+    "step2.title": "Scannez le QR avec le téléphone qui filmera",
+    "step2.text": "Dès que le code est scanné, la vidéo s’affiche en direct sur l’appareil de visualisation.",
     "step3.title": "Voir en temps réel",
     "step3.text": "Une fois connectés, l’écran Camera s’affiche directement sur Viewer.",
-    "cases.eyebrow": "Use cases",
+    "fileStep1.title": "Créez un QR sur l’appareil d’envoi",
+    "fileStep1.text": "Générez un code QR de connexion sur le téléphone qui enverra le fichier.",
+    "fileStep2.title": "Scannez le QR sur l’appareil de réception",
+    "fileStep2.text": "Scannez le code QR avec l’appareil qui recevra le fichier.",
+    "fileStep3.title": "Partagez vos fichiers directement",
+    "result.video": "Connexion vidéo",
+    "result.file": "Transfert de fichiers",
+    "result.receive": "Recevoir",
+    "fileStep3.text": "Une fois les appareils connectés, l’appareil de réception peut accepter le fichier choisi lors de la création du code QR.",
     "cases.title": "Un second écran<br>pour les zones difficiles à voir seul",
     "cases.text": "Agrandir de petits textes, vérifier une tenue et le dos, inspecter sous une voiture, regarder sous un meuble, contrôler une posture d’entraînement ou la toilette.",
     "case1.chip": "Posture",
-    "case1.title": "Vérifiez votre posture<br>et votre dos en temps réel",
+    "case1.title": "Vérifiez votre posture <br>et votre dos en temps réel",
     "case1.text": "Même seul à la maison, vérifiez le dos, les épaules, les hanches et l’équilibre des mouvements.",
     "case2.chip": "Photo du dos",
-    "case2.title": "Photographiez un back double biceps<br>correctement, seul",
+    "case2.title": "Photographiez un back double biceps <br>correctement, seul",
     "case2.text": "Vérifiez les lignes musculaires du dos et la pose en direct, puis prenez la photo comme si quelqu’un l’avait prise.",
     "case3.chip": "Zone invisible",
-    "case3.title": "Vérifiez les angles morts<br>de votre corps, seul",
+    "case3.title": "Vérifiez les angles morts <br>de votre corps, seul",
     "case3.text": "Les zones comme le dos, que l’on peut toucher mais difficilement voir, peuvent être vérifiées plus clairement qu’en essayant de les regarder directement.",
     "case4.chip": "Tenue",
-    "case4.title": "Voyez la coupe de vos vêtements<br>et votre dos d’un coup d’œil",
+    "case4.title": "Voyez la coupe de vos vêtements <br>et votre dos d’un coup d’œil",
     "case4.text": "Vérifiez les épaules, le dos et l’allure générale, difficiles à voir avec un seul miroir.",
     "case5.chip": "Voiture",
-    "case5.title": "Vérifiez sous la voiture<br>et les zones profondes facilement",
+    "case5.title": "Vérifiez sous la voiture <br>et les zones profondes facilement",
     "case5.text": "Voyez les zones cachées à l’écran sans vous pencher fortement ni vous allonger au sol.",
     "case6.chip": "Espaces étroits",
-    "case6.title": "Vérifiez sous les meubles<br>et les recoins sombres facilement",
+    "case6.title": "Vérifiez sous les meubles <br>et les recoins sombres facilement",
     "case6.text": "Regardez les endroits difficiles d’accès, comme sous un lit, un canapé ou derrière un meuble.",
     "case7.chip": "Toilette",
-    "case7.title": "Vérifiez la ligne de barbe<br>et le profil plus précisément",
+    "case7.title": "Vérifiez la ligne de barbe <br>et le profil plus précisément",
     "case7.text": "Voyez clairement la mâchoire, les pattes et les lignes latérales difficiles à vérifier seul.",
     "case8.chip": "Mode loupe",
-    "case8.title": "Petits textes et numéros de pièce<br>grands et nets",
+    "case8.title": "Petits textes et numéros de pièce <br>grands et nets",
     "case8.text": "Agrandissez petits caractères, numéros de pièce et objets minuscules sur l’écran du téléphone.",
-    "features.eyebrow": "Features",
     "features.title": "Des fonctions simples et utiles",
-    "features.text": "Priorité à la connexion rapide et à l’affichage en temps réel, sans réglages compliqués.",
     "feature1.title": "Partage de caméra en temps réel",
     "feature1.text": "Affichez l’écran de l’appareil Camera en temps réel sur l’appareil Viewer.",
     "feature2.title": "Connexion QR rapide",
@@ -830,12 +1129,6 @@ const I18N = {
     "feature5.text": "Enregistrez l’écran que vous regardez quand vous en avez besoin.",
     "feature6.title": "Android · iPhone",
     "feature6.text": "Android et iPhone peuvent être connectés l’un à l’autre.",
-    "secure.eyebrow": "Local connection",
-    "secure.title": "Privé et sécurisé,<br>connexion locale",
-    "secure.text": "Pour protéger la vie privée, cela fonctionne uniquement lorsque les deux appareils sont connectés au même Wi‑Fi. Une connexion aléatoire est générée à chaque fois sous forme de QR code et supprimée après utilisation.",
-    "secure.list1": "Connecter Camera et Viewer par QR code",
-    "secure.list2": "Affichage stable sur le même Wi‑Fi",
-    "secure.list3": "Utilisation instantanée sans inscription compliquée",
     "download.eyebrow": "Download",
     "download.title": "Commencez avec<br>ViewSide Link dès aujourd’hui.",
     "download.text": "Connectez par QR code et voyez immédiatement la caméra sur un autre appareil. Disponible sur Android et iPhone.",
@@ -874,51 +1167,53 @@ const I18N = {
     "nav.features": "機能",
     "nav.download": "ダウンロード",
     "hero.subtitle": "リアルタイムカメラ共有",
-    "hero.scroll": "下にスクロールして詳しく見る",
     "hero.bottomStrong": "1台のカメラを、別の端末ですぐに確認できます。",
     "hero.bottomText": "QRコードで接続し、必要な瞬間をリアルタイムで見て保存できます。",
-    "intro.eyebrow": "リアルタイム接続",
     "intro.title": "1台のカメラを<br>別の端末で確認できます。",
     "intro.text": "ViewSide Linkは2台のスマートフォンをQRコードで接続し、片方をCamera、もう片方をViewerとして使えるようにします。授業、作業、撮影補助、拡大確認など、第二の画面が必要な場面で簡単に使えます。",
-    "how.eyebrow": "How it works",
-    "how.title": "3ステップですぐ接続",
-    "how.text": "アカウント登録や複雑な入力は不要。Camera端末でQRを作成し、Viewer端末でスキャンするだけでライブ映像を確認できます。",
-    "step1.title": "CameraでQRを作成",
-    "step1.text": "カメラとして使うスマートフォンで接続用QRコードを作成します。",
-    "step2.title": "ViewerでQRをスキャン",
-    "step2.text": "映像を見るスマートフォンやタブレットでQRコードをスキャンします。",
+    "how.title": "アカウント登録や複雑な入力は不要。2回タップするだけで接続。",
+    "step1.title": "ビューアーでQRコードを作成",
+    "step1.text": "映像を受け取る端末でQRコードを作成します。",
+    "step2.title": "撮影するスマートフォンでQRコードをスキャン",
+    "step2.text": "スキャンが完了すると、ライブ映像がすぐにビューアーに表示されます。",
     "step3.title": "リアルタイム確認",
     "step3.text": "接続されると、Cameraの映像をViewerですぐに確認できます。",
-    "cases.eyebrow": "Use cases",
+    "fileStep1.title": "送信する端末でQRコードを作成",
+    "fileStep1.text": "ファイルを送るスマートフォンで接続用のQRコードを作成します。",
+    "fileStep2.title": "受信する端末でQRコードをスキャン",
+    "fileStep2.text": "ファイルを受け取る端末でQRコードをスキャンします。",
+    "fileStep3.title": "ファイルを直接共有",
+    "result.video": "映像接続",
+    "result.file": "ファイル転送",
+    "result.receive": "受け取る",
+    "fileStep3.text": "接続すると、受信側の端末でQRコードの作成時に選んだファイルを承認して受け取れます。",
     "cases.title": "ひとりでは見えにくい場所を<br>第二の画面で",
     "cases.text": "小さな文字の拡大、服のフィット感や後ろ姿の確認、車の下回り、家具の下、運動フォーム、身だしなみ確認などにすぐ活用できます。",
     "case1.chip": "運動フォーム",
-    "case1.title": "運動フォームと後ろ姿を<br>リアルタイムでチェック",
+    "case1.title": "運動フォームと後ろ姿を <br>リアルタイムでチェック",
     "case1.text": "ひとりでの自宅トレーニングでも、背中、肩、骨盤ライン、動きのバランスをすぐ確認できます。",
     "case2.chip": "背中写真",
-    "case2.title": "バックダブルバイセップスも<br>ひとりでしっかり撮影",
+    "case2.title": "バックダブルバイセップスも <br>ひとりでしっかり撮影",
     "case2.text": "背中の筋肉ラインとポーズをリアルタイムで確認し、誰かに撮ってもらったように撮影できます。",
     "case3.chip": "死角確認",
-    "case3.title": "体の死角も<br>ひとりで確認",
+    "case3.title": "体の死角も <br>ひとりで確認",
     "case3.text": "背中のように手は届いても目で見にくい部位も、直接見るより鮮明に確認できます。",
     "case4.chip": "フィット確認",
-    "case4.title": "服のフィット感と後ろ姿を<br>ひと目で確認",
+    "case4.title": "服のフィット感と後ろ姿を <br>ひと目で確認",
     "case4.text": "肩のライン、後ろ姿、全体のフィット感など、鏡ひとつでは見えにくい部分を確認できます。",
     "case5.chip": "車の確認",
-    "case5.title": "車の下や奥まった場所を<br>楽に確認",
+    "case5.title": "車の下や奥まった場所を <br>楽に確認",
     "case5.text": "深くかがんだり床に寝転んだりせず、見えない場所を画面で確認できます。",
     "case6.chip": "すき間",
-    "case6.title": "家具の下や暗いすき間も<br>簡単に確認",
+    "case6.title": "家具の下や暗いすき間も <br>簡単に確認",
     "case6.text": "ベッド下、ソファ下、家具の裏など、手や目が届きにくい場所を確認できます。",
     "case7.chip": "身だしなみ",
-    "case7.title": "ヒゲのラインと横顔を<br>より正確に",
+    "case7.title": "ヒゲのラインと横顔を <br>より正確に",
     "case7.text": "あごのライン、もみあげ、横のラインなど、ひとりでは見えにくい部分を鮮明に確認できます。",
     "case8.chip": "拡大モード",
-    "case8.title": "小さな文字や部品番号を<br>大きく鮮明に",
+    "case8.title": "小さな文字や部品番号を <br>大きく鮮明に",
     "case8.text": "細かな文字、部品番号、小さな物をスマートフォン画面で大きく確認できます。",
-    "features.eyebrow": "Features",
     "features.title": "必要な機能だけをシンプルに",
-    "features.text": "複雑な設定より、すばやい接続とリアルタイム確認に集中しました。",
     "feature1.title": "リアルタイムカメラ共有",
     "feature1.text": "Camera端末の映像をViewer端末でリアルタイムに確認できます。",
     "feature2.title": "QRですばやく接続",
@@ -931,12 +1226,6 @@ const I18N = {
     "feature5.text": "Viewerで見ている画面を必要な瞬間に保存できます。",
     "feature6.title": "Android · iPhone",
     "feature6.text": "AndroidとiPhoneを相互に接続して使用できます。",
-    "secure.eyebrow": "Local connection",
-    "secure.title": "自分たちだけで安全に、<br>ローカル接続",
-    "secure.text": "プライバシー保護のため、同じWi‑Fi環境に接続されている場合のみ使用できます。毎回ランダムな接続情報をQRコードとして生成し、使用後に接続情報を整理します。",
-    "secure.list1": "QRコードでCameraとViewerを接続",
-    "secure.list2": "同じWi‑Fi環境で安定したリアルタイム確認",
-    "secure.list3": "複雑な登録なしで必要な時にすぐ使用",
     "download.eyebrow": "Download",
     "download.title": "今すぐViewSide Linkを<br>始めましょう。",
     "download.text": "QRコードで接続し、別の端末でカメラ映像をすぐ確認できます。AndroidとiPhoneで利用できます。",
@@ -975,51 +1264,53 @@ const I18N = {
     "nav.features": "الميزات",
     "nav.download": "تنزيل",
     "hero.subtitle": "مشاركة الكاميرا في الوقت الفعلي",
-    "hero.scroll": "مرّر للأسفل لمعرفة المزيد",
     "hero.bottomStrong": "شاهد كاميرا جهاز مباشرة على جهاز آخر.",
     "hero.bottomText": "اتصل عبر رمز QR، شاهد مباشرة، واحفظ ما تحتاج إليه.",
-    "intro.eyebrow": "اتصال مباشر",
     "intro.title": "شاهد كاميرا جهاز<br>على جهاز آخر.",
     "intro.text": "يربط ViewSide Link هاتفين عبر رمز QR، ليعمل أحدهما كـ Camera والآخر كـ Viewer. استخدمه عندما تحتاج إلى شاشة ثانية للدراسة أو العمل أو المساعدة في التصوير أو فحص التفاصيل.",
-    "how.eyebrow": "How it works",
-    "how.title": "اتصل في 3 خطوات بسيطة",
-    "how.text": "بدون تسجيل حساب أو إعدادات معقدة. أنشئ رمز QR على جهاز Camera، وامسحه بجهاز Viewer، وشاهد الشاشة مباشرة.",
-    "step1.title": "إنشاء QR على Camera",
-    "step1.text": "أنشئ رمز QR للاتصال على الهاتف الذي ستستخدمه ككاميرا.",
-    "step2.title": "مسح QR على Viewer",
-    "step2.text": "امسح رمز QR بالهاتف أو الجهاز اللوحي الذي ستستخدمه للمشاهدة.",
+    "how.title": "اتصل بلمستين، دون تسجيل حساب أو إدخال بيانات معقدة.",
+    "step1.title": "أنشئ رمز QR على جهاز العرض",
+    "step1.text": "أنشئ رمز QR على الجهاز الذي سيستقبل الفيديو.",
+    "step2.title": "امسح رمز QR بالهاتف الذي سيصوّر الفيديو",
+    "step2.text": "بمجرد مسح الرمز، يظهر الفيديو المباشر على جهاز العرض.",
     "step3.title": "المشاهدة في الوقت الفعلي",
     "step3.text": "بعد الاتصال، يمكنك مشاهدة شاشة Camera مباشرة على Viewer.",
-    "cases.eyebrow": "Use cases",
+    "fileStep1.title": "أنشئ رمز QR على جهاز الإرسال",
+    "fileStep1.text": "أنشئ رمز QR للاتصال على الهاتف الذي سيرسل الملف.",
+    "fileStep2.title": "امسح رمز QR على جهاز الاستقبال",
+    "fileStep2.text": "امسح الرمز بالجهاز الذي سيستقبل الملف.",
+    "fileStep3.title": "شارك الملفات مباشرة",
+    "result.video": "اتصال الفيديو",
+    "result.file": "نقل الملفات",
+    "result.receive": "استلام",
+    "fileStep3.text": "بعد الاتصال، يمكن لجهاز الاستقبال قبول الملف الذي تم اختياره عند إنشاء رمز QR.",
     "cases.title": "استخدم شاشة ثانية<br>للأماكن التي يصعب رؤيتها وحدك",
     "cases.text": "استخدمه لتكبير النصوص الصغيرة، فحص مظهر الملابس من الخلف، تفقد أسفل السيارة، النظر أسفل الأثاث، التحقق من وضعية التمرين أو العناية بالمظهر.",
     "case1.chip": "وضعية التمرين",
-    "case1.title": "تحقق من وضعية التمرين<br>ومنظرك الخلفي مباشرة",
+    "case1.title": "تحقق من وضعية التمرين <br>ومنظرك الخلفي مباشرة",
     "case1.text": "حتى عند التمرين وحدك في المنزل، يمكنك فحص الظهر والكتفين وخط الحوض وتوازن الحركة فوراً.",
     "case2.chip": "صورة الظهر",
-    "case2.title": "صوّر وضعية Back Double Biceps<br>بشكل صحيح وحدك",
+    "case2.title": "صوّر وضعية Back Double Biceps <br>بشكل صحيح وحدك",
     "case2.text": "راقب خطوط عضلات الظهر والوضعية مباشرة ثم التقط الصورة كما لو أن شخصاً آخر التقطها لك.",
     "case3.chip": "فحص النقاط العمياء",
-    "case3.title": "تحقق من النقاط العمياء في جسمك<br>بنفسك",
+    "case3.title": "تحقق من النقاط العمياء في جسمك <br>بنفسك",
     "case3.text": "حتى مناطق مثل الظهر، التي تصل إليها باليد ولا تراها بعينيك، يمكن فحصها بوضوح أكبر من محاولة النظر إليها مباشرة.",
     "case4.chip": "فحص المقاس",
-    "case4.title": "شاهد مقاس الملابس<br>ومنظرك الخلفي بنظرة واحدة",
+    "case4.title": "شاهد مقاس الملابس <br>ومنظرك الخلفي بنظرة واحدة",
     "case4.text": "تحقق من خط الكتفين والمنظر الخلفي والمظهر العام، وهي تفاصيل يصعب رؤيتها بمرآة واحدة.",
     "case5.chip": "فحص السيارة",
-    "case5.title": "تحقق من أسفل السيارة<br>والأماكن العميقة بسهولة",
+    "case5.title": "تحقق من أسفل السيارة <br>والأماكن العميقة بسهولة",
     "case5.text": "شاهد المناطق المخفية على الشاشة دون الانحناء كثيراً أو الاستلقاء على الأرض.",
     "case6.chip": "المساحات الضيقة",
-    "case6.title": "افحص أسفل الأثاث<br>والزوايا المظلمة بسهولة",
+    "case6.title": "افحص أسفل الأثاث <br>والزوايا المظلمة بسهولة",
     "case6.text": "انظر إلى الأماكن التي يصعب وصول اليد والعين إليها، مثل أسفل السرير أو الأريكة أو خلف الأثاث.",
     "case7.chip": "العناية بالمظهر",
-    "case7.title": "تحقق من خط اللحية<br>والجانب بدقة أكبر",
+    "case7.title": "تحقق من خط اللحية <br>والجانب بدقة أكبر",
     "case7.text": "شاهد خط الفك والسوالف والخطوط الجانبية بوضوح، وهي مناطق يصعب فحصها وحدك.",
     "case8.chip": "وضع المكبر",
-    "case8.title": "النصوص الصغيرة وأرقام القطع<br>كبيرة وواضحة",
+    "case8.title": "النصوص الصغيرة وأرقام القطع <br>كبيرة وواضحة",
     "case8.text": "كبّر النصوص الدقيقة وأرقام القطع والأشياء الصغيرة على شاشة الهاتف.",
-    "features.eyebrow": "Features",
     "features.title": "ميزات بسيطة ومفيدة",
-    "features.text": "نركز على الاتصال السريع والمشاهدة المباشرة بدلاً من الإعدادات المعقدة.",
     "feature1.title": "مشاركة الكاميرا مباشرة",
     "feature1.text": "شاهد شاشة جهاز Camera مباشرة على جهاز Viewer.",
     "feature2.title": "اتصال QR سريع",
@@ -1032,12 +1323,6 @@ const I18N = {
     "feature5.text": "احفظ الشاشة التي تشاهدها عندما تحتاج إليها.",
     "feature6.title": "Android · iPhone",
     "feature6.text": "يمكن توصيل أجهزة Android وiPhone ببعضها البعض.",
-    "secure.eyebrow": "Local connection",
-    "secure.title": "خاص وآمن،<br>اتصال محلي",
-    "secure.text": "لحماية الخصوصية، يعمل فقط عندما يكون الجهازان متصلين بنفس شبكة Wi‑Fi. يتم إنشاء معلومات اتصال عشوائية كل مرة كرمز QR، ويتم تنظيفها عند الانتهاء.",
-    "secure.list1": "توصيل Camera و Viewer عبر رمز QR",
-    "secure.list2": "مشاهدة مستقرة في الوقت الفعلي على نفس Wi‑Fi",
-    "secure.list3": "استخدام فوري بدون تسجيل معقد",
     "download.eyebrow": "Download",
     "download.title": "ابدأ استخدام<br>ViewSide Link اليوم.",
     "download.text": "اتصل عبر رمز QR وشاهد الكاميرا فوراً على جهاز آخر. متاح على Android و iPhone.",
@@ -1276,52 +1561,135 @@ updateParallax();showViewerOnce();
 window.addEventListener('scroll',requestParallax,{passive:true});
 window.addEventListener('resize',requestParallax);
 
+const caseTabs=[...document.querySelectorAll('.case-thumb')];
+function selectCase(selectedTab){
+  caseTabs.forEach(tab=>{
+    const selected=tab===selectedTab;
+    tab.setAttribute('aria-selected',String(selected));
+    tab.tabIndex=selected ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected;
+  });
+}
+caseTabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>selectCase(tab));
+  tab.addEventListener('keydown',event=>{
+    let next;
+    const direction=document.documentElement.dir==='rtl' ? -1 : 1;
+    switch(event.key){
+      case 'ArrowRight': next=(index+direction+caseTabs.length)%caseTabs.length; break;
+      case 'ArrowLeft': next=(index-direction+caseTabs.length)%caseTabs.length; break;
+      case 'Home': next=0; break;
+      case 'End': next=caseTabs.length-1; break;
+      default: return;
+    }
+    event.preventDefault();
+    selectCase(caseTabs[next]);
+    caseTabs[next].focus();
+  });
+});
+
 const howSteps=document.getElementById('howSteps');
 const stepCards=howSteps ? [...howSteps.querySelectorAll('.step-card')] : [];
-const stepsProgress=document.getElementById('stepsProgress');
+const resultStepButton=howSteps?.querySelector('[data-step="2"] .step-num');
+const receiveButton=howSteps?.querySelector('.demo-receive');
+const fileCopy=howSteps?.querySelector('.demo-file-copy');
 let activeHowStep=0;
+let activeShareMode='video';
 let howStepTimer=null;
+let fileReceiveTimer=null;
 let howStepsVisible=false;
 
-function activateHowStep(index, restart=true){
+function activateHowStep(index, mode=activeShareMode, restart=true){
   if(!stepCards.length) return;
-  activeHowStep=(index+stepCards.length)%stepCards.length;
-  stepCards.forEach((card,i)=>{
-    const active=i===activeHowStep;
-    card.classList.toggle('is-active',active);
-    card.setAttribute('aria-pressed',active ? 'true' : 'false');
-  });
-  if(stepsProgress){
-    const progress=activeHowStep===0 ? '0px' : activeHowStep===1 ? 'calc(33.333% - 22px)' : 'calc(66.666% - 44px)';
-    stepsProgress.style.width=progress;
+  const nextStep=(index+3)%3;
+  const stepChanged=nextStep!==activeHowStep || mode!==activeShareMode;
+  if(stepChanged){
+    clearTimeout(fileReceiveTimer);
+    howSteps.dataset.transfer='ready';
   }
+  activeHowStep=nextStep;
+  activeShareMode=mode;
+  howSteps.dataset.activeStep=String(activeHowStep);
+  howSteps.dataset.shareMode=activeShareMode;
+  if(stepChanged && mode==='file' && nextStep===2){
+    fileReceiveTimer=setTimeout(receiveDemoFile,1000);
+  }
+  stepCards.forEach(card=>{
+    const active=Number(card.dataset.step)===activeHowStep &&
+      (!card.dataset.mode || card.dataset.mode===activeShareMode);
+    card.classList.toggle('is-active',active);
+    const control=Number(card.dataset.step)===2 ? resultStepButton : card;
+    control.setAttribute('aria-pressed',String(active));
+  });
   if(restart) startHowStepTimer();
 }
 function startHowStepTimer(){
-  clearInterval(howStepTimer);
-  if(!howStepsVisible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  howStepTimer=setInterval(()=>activateHowStep(activeHowStep+1,false),2600);
+  clearTimeout(howStepTimer);
+  if(!howStepsVisible || activeHowStep===2 || howSteps.contains(document.activeElement) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  howStepTimer=setTimeout(()=>activateHowStep(activeHowStep+1),2600);
 }
-stepCards.forEach((card,index)=>{
-  card.addEventListener('click',()=>activateHowStep(index));
-  card.addEventListener('keydown',(event)=>{
-    if(event.key==='Enter' || event.key===' '){event.preventDefault();activateHowStep(index);}
-    if(event.key==='ArrowRight' || event.key==='ArrowDown'){event.preventDefault();activateHowStep(index+1);stepCards[(index+1)%stepCards.length].focus();}
-    if(event.key==='ArrowLeft' || event.key==='ArrowUp'){event.preventDefault();activateHowStep(index-1);stepCards[(index-1+stepCards.length)%stepCards.length].focus();}
+function resetHowSteps(){
+  clearTimeout(howStepTimer);
+  activateHowStep(0,'video',false);
+}
+stepCards.forEach(card=>{
+  const step=Number(card.dataset.step);
+  const control=step===2 ? resultStepButton : card;
+  const selectCard=(restart=true)=>activateHowStep(step,card.dataset.mode || activeShareMode,restart);
+  control.addEventListener('focus',()=>selectCard());
+  control.addEventListener('click',()=>selectCard());
+  if(step===2) card.addEventListener('click',event=>{
+    if(!event.target.closest('button')) selectCard();
   });
-  card.addEventListener('mouseenter',()=>{clearInterval(howStepTimer);activateHowStep(index,false);});
+  control.addEventListener('keydown',event=>{
+    if(event.key==='Enter' || event.key===' '){
+      event.preventDefault();
+      selectCard();
+      return;
+    }
+    const direction={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[event.key];
+    if(!direction) return;
+    event.preventDefault();
+    const nextStep=(step+direction+3)%3;
+    const nextCard=stepCards.find(next=>Number(next.dataset.step)===nextStep &&
+      (!next.dataset.mode || next.dataset.mode===activeShareMode));
+    (nextStep===2 ? resultStepButton : nextCard)?.focus();
+  });
+  card.addEventListener('mouseenter',()=>{
+    clearTimeout(howStepTimer);
+    selectCard(false);
+  });
 });
+function receiveDemoFile(){
+  if(activeShareMode!=='file' || activeHowStep!==2 || howSteps.dataset.transfer!=='ready') return;
+  clearTimeout(fileReceiveTimer);
+  if(document.activeElement===receiveButton) resultStepButton.focus({preventScroll:true});
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  howSteps.dataset.transfer=reduceMotion ? 'received' : 'sending';
+}
+receiveButton?.addEventListener('click',receiveDemoFile);
+fileCopy?.addEventListener('animationend',event=>{
+  if(event.animationName==='demo-file-flight' && howSteps.dataset.transfer==='sending'){
+    howSteps.dataset.transfer='received';
+  }
+});
+
 if(howSteps){
-  howSteps.addEventListener('mouseleave',startHowStepTimer);
+  howSteps.addEventListener('mouseleave',()=>{
+    if(!howSteps.contains(document.activeElement)) resetHowSteps();
+  });
+  howSteps.addEventListener('focusout',(event)=>{
+    if(!howSteps.contains(event.relatedTarget)) resetHowSteps();
+  });
   const howObserver=new IntersectionObserver((entries)=>{
     entries.forEach(entry=>{
       howStepsVisible=entry.isIntersecting;
-      if(howStepsVisible) startHowStepTimer(); else clearInterval(howStepTimer);
+      if(howStepsVisible) startHowStepTimer(); else resetHowSteps();
     });
   },{threshold:.35});
   howObserver.observe(howSteps);
 }
-activateHowStep(0,false);
+activateHowStep(0,'video',false);
 </script>
 </body>
 </html>

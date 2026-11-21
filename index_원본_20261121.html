@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>ViewOn | Natchrai Apps</title>
+
+  <meta
+    name="description"
+    content="개인 개발자 Natchrai가 만드는 ViewOn 앱 시리즈. ViewSide Link, FindArrow, Memosy를 소개합니다."
+  />
+
+  <meta property="og:title" content="ViewOn | Natchrai Apps" />
+
+  <meta
+    property="og:description"
+    content="Crafting Utility for Your Daily Life — ViewSide Link, FindArrow and Memosy."
+  />
+
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* FindArrow Windows 다운로드 배지 */
+    .windows-download-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      width: 190px;
+      height: 56px;
+      padding: 0 17px;
+      border: 1.5px solid rgba(255, 255, 255, .72);
+      border-radius: 10px;
+      background: #111;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+      transition:
+        transform .2s ease,
+        background-color .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .windows-download-badge:hover {
+      transform: translateY(-2px);
+      background: #1b1b1b;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .24);
+    }
+
+    .windows-download-badge:focus-visible {
+      outline: 3px solid rgba(53, 151, 255, .48);
+      outline-offset: 3px;
+    }
+
+    .windows-logo {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 10px);
+      gap: 2px;
+      transform: skewY(-5deg);
+    }
+
+    .windows-logo i {
+      display: block;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+    }
+
+    .windows-badge-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .windows-badge-text small {
+      margin: 0 0 4px;
+      font-family: Inter, "Noto Sans KR", sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      opacity: .78;
+    }
+
+    .windows-badge-text strong {
+      font-family: Inter, "Noto Sans KR", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    @media (max-width: 480px) {
+      .windows-download-badge {
+        width: 174px;
+        height: 52px;
+        gap: 9px;
+        padding: 0 14px;
+      }
+
+      .windows-logo {
+        grid-template-columns: repeat(2, 9px);
+      }
+
+      .windows-logo i {
+        width: 9px;
+        height: 9px;
+      }
+
+      .windows-badge-text strong {
+        font-size: 17px;
+      }
+    }
+
+    /* More樂 브랜드명 가로축 플립 */
+    .brand-flip {
+      display: inline-block;
+      min-width: 5.6em;
+      text-align: center;
+      white-space: nowrap;
+      transform: rotateX(0deg);
+      transform-origin: 50% 50%;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: transform .42s cubic-bezier(.55, 0, .2, 1);
+      will-change: transform;
+    }
+
+    .brand-flip.is-flipping-out {
+      transform: rotateX(90deg);
+    }
+
+    .brand-flip.is-flip-reset {
+      transform: rotateX(-90deg);
+      transition: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brand-flip {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="ambient ambient-blue" aria-hidden="true"></div>
+    <div class="ambient ambient-mint" aria-hidden="true"></div>
+    <div class="light-curve" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Natchrai home">
+        <span>Natchrai</span>
+        <img src="assets/kkamang.png" alt="Natchrai icon" />
+      </a>
+    </header>
+
+    <section class="hero" aria-label="More樂 introduction">
+      <div class="hero-inner">
+        <h1 class="viewon-hero-title">
+          <span
+            id="brand-flip"
+            class="title-glow title-word brand-flip"
+            aria-live="polite"
+          >모어 락</span>
+        </h1>
+
+        <div class="hero-divider" aria-hidden="true"></div>
+
+        <p class="hero-tagline">
+          <span>Crafting</span>
+          <span class="gradient-word">Utility</span>
+          <span>and</span>
+          <span class="gradient-word">Delight</span>
+          <span>for Your</span>
+          <span class="life-word">Daily Life</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="apps" aria-label="ViewOn app list">
+      <!-- ViewSide Link -->
+      <article class="app-card app-card-blue magic-border-beam">
+        <a
+          class="app-icon blue-glow app-icon-link icon-beam"
+          href="https://morerak.kr/link/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="ViewSide Link 소개 페이지 새창으로 열기"
+        >
+          <img
+            src="assets/viewon-link.png"
+            alt="ViewSide Link app icon"
+          />
+        </a>
+
+        <div class="app-body">
+          <div class="app-title-row">
+            <div>
+              <p class="app-kicker">Live camera sharing</p>
+              <h2>ViewSide Link</h2>
+            </div>
+
+            <a
+              href="https://morerak.kr/link/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="chip">Camera Relay</span>
+            </a>
+          </div>
+
+          <p>
+            한 기기의 카메라 화면을 다른 기기에서 실시간으로 확인할 수 있는 연결 앱입니다.
+            QR로 빠르게 연결하고, 같은 Wi-Fi 환경에서 필요한 순간 보조 화면처럼 사용할 수 있습니다.
+            스마트폰이 하나일 때는 돋보기 기능을 사용하세요.
+          </p>
+
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <a
+              class="store-badge"
+              href="https://play.google.com/store/apps/details?id=com.natchrai.viewonlink"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ViewSide Link Google Play로 이동"
+            >
+              <img
+                src="assets/badge-google-play.png"
+                alt="Get it on Google Play"
+              />
+            </a>
+
+            <a
+              id="viewon-link-app-store"
+              class="store-badge"
+              href="https://apps.apple.com/us/app/viewon-link/id6787559105"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ViewSide Link App Store로 이동"
+            >
+              <img
+                src="assets/app_store_badge.svg"
+                alt="Download on the App Store"
+                style="height: 56px; width: auto; display: block;"
+              />
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- FindArrow -->
+      <article class="app-card app-card-blue magic-border-beam">
+        <a
+          class="app-icon blue-glow app-icon-link icon-beam"
+          href="https://morerak.kr/findarrow/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="FindArrow 소개 페이지 새창으로 열기"
+        >
+          <img
+            src="./assets/findarrow-icon-window-on.png"
+            alt="FindArrow app icon"
+          />
+        </a>
+
+        <div class="app-body">
+          <div class="app-title-row">
+            <div>
+              <p class="app-kicker">Windows pointer utility</p>
+              <h2>FindArrow</h2>
+            </div>
+
+            <a
+              href="https://morerak.kr/findarrow/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="chip">Cursor Finder</span>
+            </a>
+          </div>
+
+          <p>
+            화면에서 마우스 포인터를 놓쳤을 때 빠르게 다시 찾도록 도와주는 Windows 유틸리티입니다.
+            마우스를 빠르게 흔들거나 Ctrl 키를 두 번 빠르게 누르면 포인터를 크게 표시하며,
+            Windows 시작 시 자동 실행하도록 설정할 수 있습니다.
+          </p>
+
+          <a
+            class="windows-download-badge"
+            href="https://morerak.kr/findarrow/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="FindArrow Windows용 다운로드 페이지로 이동"
+          >
+            <span class="windows-logo" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+
+            <span class="windows-badge-text">
+              <small>Windows용</small>
+              <strong>다운로드</strong>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Memosy -->
+      <article class="app-card app-card-green magic-border-beam">
+        <a
+          class="app-icon green-glow app-icon-link icon-beam"
+          href="https://morerak.kr/memosy/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Memosy 소개 페이지 새창으로 열기"
+        >
+          <img
+            src="assets/memosy.png"
+            alt="Memosy app icon"
+          />
+        </a>
+
+        <div class="app-body">
+          <div class="app-title-row">
+            <div>
+              <p class="app-kicker">Quick notes &amp; todos</p>
+              <h2>Memosy</h2>
+            </div>
+
+            <a
+              href="https://morerak.kr/memosy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="chip">Memo &amp; Todo</span>
+            </a>
+          </div>
+
+          <p>
+            생각나는 순간 바로 기록하고, 메모와 할 일을 한 곳에서 가볍게 정리할 수 있는 심플한 기록 앱입니다.
+            자동 저장, 빠른 메모, 잠금, 고정, 체크리스트 기능으로 광고 없이 기록에만 집중할 수 있습니다.
+          </p>
+
+          <a
+            class="store-badge"
+            href="https://play.google.com/store/apps/details?id=com.natchrai.memosy"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Memosy Google Play로 이동"
+          >
+            <img
+              src="assets/badge-google-play.png"
+              alt="Get it on Google Play"
+            />
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section class="brand-note" aria-label="ViewOn series introduction">
+      <p>
+        ViewOn은 개인 개발자 <strong>Natchrai</strong>가 만들고 있는 앱 시리즈입니다.<br />
+        일상에서 바로 쓸 수 있는 실용적인 도구를 하나씩 만들어가고 있습니다.
+      </p>
+    </section>
+
+    <footer class="site-footer" aria-label="Contact">
+      <div class="footer-line" aria-hidden="true"></div>
+
+      <p>
+        Contact
+        <a href="mailto:Natchrai75@Gmail.com">
+          Natchrai75@Gmail.com
+        </a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const appStoreLink = document.getElementById("viewon-link-app-store");
+
+    if (
+      appStoreLink &&
+      navigator.language &&
+      navigator.language.toLowerCase().startsWith("ko")
+    ) {
+      appStoreLink.href =
+        "https://apps.apple.com/kr/app/viewon-link/id6787559105";
+    }
+
+    const brandFlip = document.getElementById("brand-flip");
+    const brandNames = ["모어 락", "모락~ 모락~", "More 樂"];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let brandIndex = 0;
+
+    if (brandFlip && !reduceMotion) {
+      window.setInterval(() => {
+        brandFlip.classList.add("is-flipping-out");
+
+        window.setTimeout(() => {
+          brandIndex = (brandIndex + 1) % brandNames.length;
+          brandFlip.textContent = brandNames[brandIndex];
+          brandFlip.classList.remove("is-flipping-out");
+          brandFlip.classList.add("is-flip-reset");
+
+          void brandFlip.offsetWidth;
+
+          requestAnimationFrame(() => {
+            brandFlip.classList.remove("is-flip-reset");
+          });
+        }, 420);
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
