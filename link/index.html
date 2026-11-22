@@ -123,7 +123,7 @@ main{position:relative;z-index:3;background:linear-gradient(to bottom,#020817,#0
   .demo-phone{transition:none}
   .demo-scan-frame::after{animation:none}
 }
-.step-card,.feature-card,.faq-item{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border-radius:26px;padding:26px;box-shadow:0 20px 64px rgba(0,0,0,.22);position:relative;overflow:hidden}.step-card{min-height:230px;cursor:pointer;isolation:isolate;transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .35s ease,background .35s ease,box-shadow .35s ease,opacity .35s ease}.step-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(66,223,255,.18),transparent 52%);opacity:0;transition:opacity .35s ease;z-index:-1}.step-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--mint));transform:scaleX(0);transform-origin:left;transition:transform .35s ease}.step-card:hover{transform:translateY(-5px);border-color:rgba(126,232,255,.5)}.step-card.is-active{transform:translateY(-10px) scale(1.02);border-color:rgba(126,232,255,.72);background:linear-gradient(180deg,rgba(66,223,255,.16),rgba(255,255,255,.045));box-shadow:0 28px 80px rgba(0,0,0,.32),0 0 42px rgba(66,223,255,.14)}.step-card.is-active::before{opacity:1}.step-card.is-active::after{transform:scaleX(1)}.step-card:not(.is-active){opacity:.72}.step-card h3,.feature-card h3{margin:0;font-size:24px;letter-spacing:-.055em}.step-card h3,.step-card p{text-align:center}.step-card p,.feature-card p{margin:12px 0 0;color:var(--muted);line-height:1.7;font-size:16px;font-weight:600;letter-spacing:-.03em}.step-card.is-active p{color:#d9efff}
+.step-card,.feature-card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border-radius:26px;padding:26px;box-shadow:0 20px 64px rgba(0,0,0,.22);position:relative;overflow:hidden}.step-card{min-height:230px;cursor:pointer;isolation:isolate;transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .35s ease,background .35s ease,box-shadow .35s ease,opacity .35s ease}.step-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(66,223,255,.18),transparent 52%);opacity:0;transition:opacity .35s ease;z-index:-1}.step-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--mint));transform:scaleX(0);transform-origin:left;transition:transform .35s ease}.step-card:hover{transform:translateY(-5px);border-color:rgba(126,232,255,.5)}.step-card.is-active{transform:translateY(-10px) scale(1.02);border-color:rgba(126,232,255,.72);background:linear-gradient(180deg,rgba(66,223,255,.16),rgba(255,255,255,.045));box-shadow:0 28px 80px rgba(0,0,0,.32),0 0 42px rgba(66,223,255,.14)}.step-card.is-active::before{opacity:1}.step-card.is-active::after{transform:scaleX(1)}.step-card:not(.is-active){opacity:.72}.step-card h3,.feature-card h3{margin:0;font-size:24px;letter-spacing:-.055em}.step-card h3,.step-card p{text-align:center}.step-card p,.feature-card p{margin:12px 0 0;color:var(--muted);line-height:1.7;font-size:16px;font-weight:600;letter-spacing:-.03em}.step-card.is-active p{color:#d9efff}
 
 .steps{
   --step-accent:var(--blue);
@@ -324,7 +324,20 @@ html[lang="ko"] #cases-title{font-size:clamp(14px,5.2vw,48px);white-space:nowrap
 
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{min-height:190px}.feature-card b{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:17px;background:rgba(126,232,255,.1);border:1px solid var(--line);margin-bottom:18px;font-size:24px}
 
-.download{border:1px solid var(--line-strong);border-radius:36px;overflow:hidden;background:radial-gradient(circle at 78% 20%,rgba(66,223,255,.22),transparent 34%),linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.035));box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:center;padding:34px}.download h2{margin:0;font-size:clamp(34px,4.4vw,60px);line-height:1.1;letter-spacing:-.075em}.download p{margin:18px 0 0;color:var(--muted);font-weight:600;line-height:1.75;font-size:18px;letter-spacing:-.035em}.qr-card{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:30px;padding:24px;text-align:center}.qr-card img{width:160px;height:160px;border-radius:18px;margin:0 auto 16px;background:#fff;box-shadow:0 18px 42px rgba(0,0,0,.25)}.qr-card strong{font-size:20px;letter-spacing:-.04em}.qr-card small{display:block;margin-top:8px;color:var(--muted);font-weight:700;line-height:1.5}.store-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.store-badge{display:block;padding:0;border:0;background:transparent;cursor:pointer;border-radius:10px;transition:transform .2s ease,filter .2s ease}.store-badge:hover,.store-badge.is-selected{transform:translateY(-3px);filter:drop-shadow(0 10px 18px rgba(66,223,255,.26))}.store-badge img{display:block;width:auto;height:52px}.store-open-buttons{display:grid;gap:10px;margin-top:18px}.store-open-button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 16px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:rgba(255,255,255,.09);font-weight:900;transition:transform .2s ease,background .2s ease,border-color .2s ease}.store-open-button:hover{transform:translateY(-2px);background:rgba(66,223,255,.15);border-color:var(--line-strong)}.store-icon{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}.store-icon svg{width:100%;height:100%;display:block}
+.download{padding:0;background:none;border:0;box-shadow:none}
+.download-copy{max-width:820px;margin:0 auto 48px;text-align:center}
+.download h2{margin:0;font-size:clamp(34px,4.4vw,60px);line-height:1.1;letter-spacing:-.075em}
+.download p{margin:18px 0 0;color:var(--muted);font-weight:600;line-height:1.75;font-size:18px;letter-spacing:-.035em}
+.download-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;max-width:760px;margin:auto;direction:ltr}
+.platform-download{display:flex;flex-direction:column;align-items:center;gap:24px;min-width:0;text-align:center}
+.platform-download h3{margin:0;font-size:24px;letter-spacing:-.04em}
+.platform-qr{display:block;width:160px;height:160px;padding:8px;background:white;border-radius:16px}
+.store-badge{display:block;border:0;background:transparent;border-radius:8px;transition:transform .2s ease}
+.store-badge:hover{transform:translateY(-3px)}
+.store-badge:focus-visible{outline:2px solid var(--mint);outline-offset:6px}
+.store-badge img{display:block;width:auto;max-width:100%;height:48px}
+@media(max-width:760px){.download-platforms{gap:20px}.platform-download{gap:20px}.platform-qr{width:min(160px,100%);height:auto;aspect-ratio:1}.store-badge img{width:100%;height:auto;max-height:48px}.platform-download h3{font-size:22px}}
+
 .language-control{position:relative;display:inline-flex;align-items:center}
 .language-trigger{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 36px 0 12px;border:1px solid rgba(126,232,255,.32);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.055));color:var(--text);box-shadow:0 0 22px rgba(66,223,255,.10),inset 0 1px 0 rgba(255,255,255,.12);font:inherit;font-size:13px;font-weight:900;letter-spacing:-.02em;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
 .language-trigger:hover{transform:translateY(-1px);border-color:rgba(126,232,255,.58);background:linear-gradient(135deg,rgba(126,232,255,.16),rgba(255,255,255,.07));box-shadow:0 0 28px rgba(66,223,255,.16),inset 0 1px 0 rgba(255,255,255,.15)}
@@ -348,7 +361,23 @@ html[dir="rtl"] .language-option{text-align:right}
 html[dir="rtl"] .language-option:hover{transform:translateX(-2px)}
 
 
-.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.faq-item h3{margin:0;font-size:19px;line-height:1.4;letter-spacing:-.04em}.faq-item p{margin:10px 0 0;color:var(--muted);line-height:1.7;font-weight:600;letter-spacing:-.03em}
+/* Borderless, independently expanding FAQ columns, inspired by Camo Studio. */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;align-items:start}
+.faq-column{min-width:0}
+.faq-item{padding:0;margin:0;background:none;border:0;box-shadow:none}
+.faq-item summary{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:22px 0;list-style:none;cursor:pointer;color:var(--text);transition:color .2s ease}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover,.faq-item[open] summary{color:var(--mint)}
+.faq-item summary:focus-visible{outline:2px solid var(--mint);outline-offset:6px;border-radius:4px}
+.faq-item h3{margin:0;font-size:18px;line-height:1.55;font-weight:600;letter-spacing:-.035em;overflow-wrap:anywhere}
+.faq-chevron{width:8px;height:8px;flex:0 0 8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-inline-end:4px;transition:transform .2s ease}
+.faq-item[open] .faq-chevron{transform:translateY(1px) rotate(225deg)}
+.faq-answer{padding:0 28px 20px 0}
+.faq-item p{margin:0;color:var(--muted);font-size:16px;line-height:1.85;font-weight:400;letter-spacing:-.02em;overflow-wrap:anywhere}
+html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
+@media(max-width:760px){.faq{gap:0}.faq-item summary{padding:20px 0;gap:18px}.faq-item h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.faq-chevron,.faq-item summary{transition:none}}
+
 .footer{min-height:110px;padding:18px max(22px,calc((100vw - 1180px)/2));display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"brand slogan right" "links links links";align-items:center;gap:14px 28px;color:rgba(201,218,237,.62);border-top:1px solid rgba(126,232,255,.12);background:linear-gradient(180deg,#031023 0%,#020b18 100%);font-size:13px;letter-spacing:.01em}
 .footer-brand{grid-area:brand;display:inline-flex;align-items:center;gap:12px;justify-self:start;color:rgba(221,235,249,.72);font-size:18px;letter-spacing:-.04em;white-space:nowrap}
 .footer-brand img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(126,232,255,.42),0 0 20px rgba(66,223,255,.16)}
@@ -365,7 +394,7 @@ html[dir="rtl"] .language-option:hover{transform:translateX(-2px)}
 .reveal-up{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}.reveal-up.is-visible{opacity:1;transform:translateY(0)}
 
 @media (max-width:960px){
-  .nav a:not(.mini-cta){display:none}.language-trigger{min-height:36px;padding-right:34px}.language-menu{width:180px}.hero{min-height:720px}.title{top:100px}.wrap{gap:36px;transform:scale(.9)}.intro-grid,.download{grid-template-columns:1fr}.features,.faq{grid-template-columns:1fr}.step-card{min-height:auto}.step-card.is-active{transform:translateY(-4px) scale(1.01)}.download{padding:24px}.qr-card{max-width:360px}.section{padding-top:86px;padding-bottom:86px}
+  .nav a:not(.mini-cta){display:none}.language-trigger{min-height:36px;padding-right:34px}.language-menu{width:180px}.hero{min-height:720px}.title{top:100px}.wrap{gap:36px;transform:scale(.9)}.intro-grid,.download{grid-template-columns:1fr}.features,.faq{grid-template-columns:1fr}.step-card{min-height:auto}.step-card.is-active{transform:translateY(-4px) scale(1.01)}.download{padding:0}.section{padding-top:86px;padding-bottom:86px}
 }
 @media (max-width:700px){
   .topbar{padding:14px 18px}.brand span{font-size:15px}.hero{height:100svh;min-height:640px;align-items:center;justify-content:center}.bg{inset:-12%;background-size:auto 118%;filter:brightness(.48)}.title{top:92px;padding:0 22px;z-index:8}.title h1{font-size:44px}.title p{font-size:20px;margin-top:14px}.hero-bottom-copy{bottom:18px;width:min(350px,92vw);font-size:12px;line-height:1.55;padding:0 8px}.hero-actions{display:none}.btn{min-height:44px;padding:0 16px;font-size:14px}.wrap{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;transform:none;z-index:2}.phone{position:absolute;width:44vw;min-width:155px;max-width:205px;height:auto;aspect-ratio:.5;padding:8px;border-radius:32px;box-shadow:0 0 34px rgba(0,180,255,.34)}.screen{border-radius:24px}.left.phone{left:14vw;top:34vh;z-index:1;opacity:.92;transform:rotate(-8deg)}.right.phone{right:12vw;top:38vh;bottom:auto;z-index:3;transform:rotate(11deg)}.link{position:absolute;left:50%;top:49%;width:190px;height:190px;transform:translate(-50%,-50%) scale(.82);z-index:5}.link-core{width:132px;height:132px}.data-dot{animation:sendDotMobile 1.8s linear infinite}@keyframes sendDotMobile{from{transform:translate(-132px,-50%) scale(.5);opacity:0}18%{opacity:1}82%{opacity:1}to{transform:translate(132px,-50%) scale(1);opacity:0}}.wave{inset:-18px}.cellular-signal{width:calc(100% + 36px)}.section{padding:74px 18px}.section-title{text-align:left;margin-bottom:30px}.section-title h2,.intro-copy h2,.download h2{letter-spacing:-.07em}.intro-panel{padding:20px;border-radius:24px}.intro-copy p,.download p{font-size:16px}.case-card,.case-card.tall{min-height:560px;border-radius:26px}.footer{grid-template-columns:1fr;grid-template-areas:"brand" "slogan" "links" "right";justify-items:center;gap:14px;padding:26px 18px;text-align:center}.footer-brand,.footer-slogan,.footer-right{justify-self:center}.footer-right{gap:16px;flex-wrap:wrap;justify-content:center}.footer-slogan{white-space:normal;line-height:1.5}.footer-links{gap:14px 18px;padding-top:14px}
@@ -602,44 +631,40 @@ html[dir="rtl"] .language-option:hover{transform:translateX(-2px)}
 
   <section class="section" id="download">
     <div class="download reveal-up">
-      <div>
-        <div class="eyebrow" data-i18n="download.eyebrow">Download</div>
+      <div class="download-copy">
         <h2 data-i18n="download.title">Start using<br>ViewSide Link today.</h2>
         <p data-i18n="download.text">Connect with a QR code and view the camera screen on another device right away. Available on Android and iPhone.</p>
-        <div class="store-row">
-          <button class="store-badge is-selected" type="button" data-store-select="google" aria-label="Google Play QR 코드 보기" aria-pressed="true">
-            <img src="./assets/badge_google_play.png" alt="Get it on Google Play" style="display:block;width:auto;height:52px;">
-          </button>
-          <button class="store-badge" type="button" data-store-select="apple" aria-label="App Store QR 코드 보기" aria-pressed="false">
-            <img src="./assets/app_store_badge.svg" alt="Download on the App Store" style="display:block;width:auto;height:52px;">
-          </button>
-        </div>
       </div>
-      <div class="qr-card">
-        <img id="storeQrImage" alt="Google Play 설치 QR 코드">
-        <strong id="storeQrTitle">Google Play</strong>
-        <small data-i18n="download.qrText">스마트폰 카메라로 QR 코드를 스캔해<br>원하는 스토어를 여세요.</small>
-        <div class="store-open-buttons">
-          <a class="store-open-button" id="appStoreOpenButton" target="_blank" rel="noopener" href="https://apps.apple.com/app/id6787559105">
-            <span class="store-icon" aria-hidden="true"><svg viewBox="0 0 28 28" focusable="false"><path d="M17.8 3.2c.1 1.3-.42 2.58-1.23 3.5-.87.98-2.17 1.73-3.42 1.63-.14-1.26.47-2.6 1.25-3.44.88-.96 2.36-1.7 3.4-1.69Z" fill="currentColor"/><path d="M22.7 19.55c-.62 1.38-.92 2-1.72 3.2-1.12 1.68-2.7 3.78-4.66 3.8-1.73.02-2.18-1.1-4.54-1.08-2.36.01-2.85 1.1-4.58 1.08-1.96-.02-3.46-1.9-4.58-3.58C-.52 18.22.1 12.66 3.98 10.44c1.93-1.1 3.96-.9 5.33-.48 1 .3 1.93.76 2.48.76.5 0 1.45-.56 2.45-.9 1.86-.62 3.68-.53 5.23.25-4.6 2.43-3.86 8.96.23 9.48Z" fill="currentColor"/></svg></span><span data-i18n="download.openAppStore">App Store 열기</span>
-          </a>
-          <a class="store-open-button" id="googlePlayOpenButton" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.natchrai.viewonlink">
-            <span class="store-icon" aria-hidden="true">▶</span><span data-i18n="download.openGooglePlay">Google Play 열기</span>
-          </a>
+      <div class="download-platforms">
+        <div class="platform-download">
+          <h3>iPhone</h3>
+          <img class="platform-qr" data-store-qr="apple" alt="App Store QR code" width="160" height="160">
+          <a class="store-badge" id="appStoreOpenButton" target="_blank" rel="noopener" href="https://apps.apple.com/app/id6787559105"><img src="./assets/app_store_badge.svg" alt="Download on the App Store"></a>
+        </div>
+        <div class="platform-download">
+          <h3>Android</h3>
+          <img class="platform-qr" data-store-qr="google" alt="Google Play QR code" width="160" height="160">
+          <a class="store-badge" id="googlePlayOpenButton" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.natchrai.viewonlink"><img src="./assets/badge_google_play.png" alt="Get it on Google Play"></a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section compact">
-    <div class="section-title reveal-up"><div class="eyebrow" data-i18n="faq.eyebrow">FAQ</div><h2 data-i18n="faq.title">Frequently asked questions</h2></div>
+  <section class="section compact" id="faq">
+    <div class="section-title reveal-up"><h2 data-i18n="faq.title">Frequently asked questions</h2></div>
     <div class="faq">
-      <article class="faq-item reveal-up"><h3 data-i18n="faq1.q">Do both devices need to be on the same Wi‑Fi?</h3><p data-i18n="faq1.a">For a stable real-time connection, using the same Wi‑Fi environment is recommended.</p></article>
-      <article class="faq-item reveal-up"><h3 data-i18n="faq2.q">Do I need to create an account?</h3><p data-i18n="faq2.a">Basic connection is done with a QR code and is designed to work without complicated sign-up.</p></article>
-      <article class="faq-item reveal-up"><h3 data-i18n="faq3.q">Where can I get another smartphone?</h3><p data-i18n="faq3.a">ViewSide Link requires two devices. If you need another smartphone right away, show the app install link to someone nearby and install it together. Family, friends, coworkers… the Viewer device may be closer than you think.</p></article>
-      <article class="faq-item reveal-up"><h3 data-i18n="faq4.q">Can I save photos?</h3><p data-i18n="faq4.a">You can save the screen viewed on the Viewer as a photo or video whenever needed.</p></article>
-      <article class="faq-item reveal-up"><h3 data-i18n="faq5.q">Can I use it for free?</h3><p data-i18n="faq5.a">Yes. During the open period, all features are available for free. However, each connection is limited to 5 minutes. After a connection ends, you can scan the QR code again to reconnect.</p></article>
-      <article class="faq-item reveal-up"><h3 data-i18n="faq6.q">What is the open period?</h3><p data-i18n="faq6.a">This open period is for checking feature stability, user needs, and improvement feedback. Until the Pro version is ready, all features are kept open, and feedback will be reflected as ViewSide Link improves toward the official version.</p></article>
+      <div class="faq-column">
+        <details class="faq-item"><summary><h3 data-i18n="faq1.q">What do I need, and how do I connect?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq1.a">Install ViewSide Link on two devices. Create a QR code on the viewing device (Viewer) and scan it on the camera device. No account or login is needed.</p></div></details>
+        <details class="faq-item"><summary><h3 data-i18n="faq2.q">Do both devices need the same Wi-Fi?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq2.a">We recommend connecting both devices to the same Wi-Fi for stable live video and file transfers. Connection quality and transfer speed depend on your network.</p></div></details>
+        <details class="faq-item"><summary><h3 data-i18n="faq3.q">Is each connection still limited to 5 minutes?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq3.a">No. The previous 5-minute limit has been removed. You can keep using the connection without rescanning the QR code every 5 minutes.</p></div></details>
+        <details class="faq-item"><summary><h3 data-i18n="faq4.q">Can I take photos and record videos?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq4.a">Yes. Take photos or record videos while watching live. A capture timer and interval capture let you schedule a shot or take photos at regular intervals.</p></div></details>
+      </div>
+      <div class="faq-column">
+        <details class="faq-item"><summary><h3 data-i18n="faq5.q">Can I send files as well as video?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq5.a">Yes. Select files on the sending device to create a QR code. Scan it on the receiving device and accept the transfer. File transfer is a basic feature.</p></div></details>
+        <details class="faq-item"><summary><h3 data-i18n="faq6.q">Can I zoom in or freeze the screen?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq6.a">Yes. Zoom and freeze help you inspect details or a particular moment, and you can save a frozen frame as a photo. Tools such as a magnifier, crosshair and drawing are also available.</p></div></details>
+        <details class="faq-item"><summary><h3 data-i18n="faq7.q">Can Android and iPhone connect to each other?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq7.a">Yes. Install the app on each Android or iPhone device to connect them. Keep both apps up to date. Available settings and behavior may vary by device and operating system.</p></div></details>
+        <details class="faq-item"><summary><h3 data-i18n="faq8.q">What is included in basic and Pro features?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq8.a">The Viewer and file transfer are basic features. All Pro features are available until in-app purchases are introduced. After that, some features in Pro Settings will require an in-app purchase. See Pro Features & Purchases in the app for details.</p></div></details>
+      </div>
     </div>
   </section>
 </main>
@@ -751,18 +776,22 @@ const I18N = {
     "download.openGooglePlay": "Open Google Play",
     "faq.eyebrow": "FAQ",
     "faq.title": "Frequently asked questions",
-    "faq1.q": "Do both devices need to be on the same Wi‑Fi?",
-    "faq1.a": "For a stable real-time connection, using the same Wi‑Fi environment is recommended.",
-    "faq2.q": "Do I need to create an account?",
-    "faq2.a": "Basic connection is done with a QR code and is designed to work without complicated sign-up.",
-    "faq3.q": "Where can I get another smartphone?",
-    "faq3.a": "ViewSide Link requires two devices. If you need another smartphone right away, show the app install link to someone nearby and install it together. Family, friends, coworkers… the Viewer device may be closer than you think.",
-    "faq4.q": "Can I save photos?",
-    "faq4.a": "You can save the screen viewed on the Viewer as a photo or video whenever needed.",
-    "faq5.q": "Can I use it for free?",
-    "faq5.a": "Yes. During the open period, all features are available for free. However, each connection is limited to 5 minutes. After a connection ends, you can scan the QR code again to reconnect.",
-    "faq6.q": "What is the open period?",
-    "faq6.a": "This open period is for checking feature stability, user needs, and improvement feedback. Until the Pro version is ready, all features are kept open, and feedback will be reflected as ViewSide Link improves toward the official version.",
+    "faq1.q": "What do I need, and how do I connect?",
+    "faq1.a": "Install ViewSide Link on two devices. Create a QR code on the viewing device (Viewer) and scan it on the camera device. No account or login is needed.",
+    "faq2.q": "Do both devices need the same Wi-Fi?",
+    "faq2.a": "We recommend connecting both devices to the same Wi-Fi for stable live video and file transfers. Connection quality and transfer speed depend on your network.",
+    "faq3.q": "Is each connection still limited to 5 minutes?",
+    "faq3.a": "No. The previous 5-minute limit has been removed. You can keep using the connection without rescanning the QR code every 5 minutes.",
+    "faq4.q": "Can I take photos and record videos?",
+    "faq4.a": "Yes. Take photos or record videos while watching live. A capture timer and interval capture let you schedule a shot or take photos at regular intervals.",
+    "faq5.q": "Can I send files as well as video?",
+    "faq5.a": "Yes. Select files on the sending device to create a QR code. Scan it on the receiving device and accept the transfer. File transfer is a basic feature.",
+    "faq6.q": "Can I zoom in or freeze the screen?",
+    "faq6.a": "Yes. Zoom and freeze help you inspect details or a particular moment, and you can save a frozen frame as a photo. Tools such as a magnifier, crosshair and drawing are also available.",
+    "faq7.q": "Can Android and iPhone connect to each other?",
+    "faq7.a": "Yes. Install the app on each Android or iPhone device to connect them. Keep both apps up to date. Available settings and behavior may vary by device and operating system.",
+    "faq8.q": "What is included in basic and Pro features?",
+    "faq8.a": "The Viewer and file transfer are basic features. All Pro features are available until in-app purchases are introduced. After that, some features in Pro Settings will require an in-app purchase. See Pro Features & Purchases in the app for details.",
     "footer.slogan": "See what you couldn’t see before.",
     "footer.tagline": "Real-time camera sharing",
     "footer.top": "Back to top",
@@ -848,18 +877,22 @@ const I18N = {
     "download.openGooglePlay": "Google Play 열기",
     "faq.eyebrow": "FAQ",
     "faq.title": "자주 묻는 질문",
-    "faq1.q": "두 기기가 같은 Wi‑Fi에 있어야 하나요?",
-    "faq1.a": "안정적인 실시간 연결을 위해 같은 Wi‑Fi 환경에서 사용하는 것을 권장합니다.",
-    "faq2.q": "계정 가입이 필요한가요?",
-    "faq2.a": "기본 연결은 QR 코드로 진행되며, 복잡한 가입 없이 사용할 수 있도록 구성했습니다.",
-    "faq3.q": "스마트폰 하나를 어디서 구하죠?",
-    "faq3.a": "ViewSide Link는 두 대의 기기가 필요합니다. 당장 사용할 스마트폰이 하나 더 필요하다면, 주변 사람에게 앱 설치 링크를 보여주고 설치해 함께 사용할 수 있습니다. 가족, 친구, 동료… 생각보다 가까운 곳에 Viewer 기기가 있을지도 모릅니다.",
-    "faq4.q": "사진 저장이 가능한가요?",
-    "faq4.a": "Viewer에서 보고 있는 화면을 필요한 순간 사진 또는 영상으로 저장할 수 있습니다.",
-    "faq5.q": "무료로 사용할 수 있나요?",
-    "faq5.a": "네. 오픈 기간에는 모든 기능을 무료로 사용할 수 있습니다. 단, 1회 연결 시간은 5분으로 제한됩니다. 연결이 종료된 후에는 다시 QR 코드로 연결해 사용할 수 있습니다.",
-    "faq6.q": "오픈 기간이란?",
-    "faq6.a": "기능 안정성, 사용자 요구사항, 개선 의견을 확인하기 위한 기간입니다. Pro 버전이 준비되기 전까지 모든 기능을 열어두고, 피드백을 반영해 정식 버전으로 개선해 나갈 예정입니다.",
+    "faq1.q": "어떤 기기가 필요하고, 어떻게 연결하나요?",
+    "faq1.a": "두 기기에 ViewSide Link를 설치하세요. 화면을 볼 기기(Viewer)에서 QR 코드를 만들고, 카메라로 사용할 기기에서 스캔하면 연결됩니다. 회원가입이나 로그인은 필요 없습니다.",
+    "faq2.q": "같은 Wi-Fi에 연결해야 하나요?",
+    "faq2.a": "안정적인 실시간 영상과 파일 전송을 위해 두 기기를 같은 Wi-Fi에 연결하는 것을 권장합니다. 네트워크 환경에 따라 연결 품질과 전송 속도가 달라질 수 있습니다.",
+    "faq3.q": "연결 시간이 5분으로 제한되나요?",
+    "faq3.a": "아니요. 기존의 1회 연결 5분 제한은 없어졌습니다. 5분마다 QR 코드를 다시 스캔할 필요 없이 사용할 수 있습니다.",
+    "faq4.q": "사진 촬영과 동영상 녹화도 가능한가요?",
+    "faq4.a": "네. 실시간으로 화면을 보면서 사진을 촬영하거나 동영상을 녹화할 수 있습니다. 촬영 타이머와 인터벌 촬영으로 원하는 시점이나 일정한 간격의 촬영도 설정할 수 있습니다.",
+    "faq5.q": "영상 외에 파일도 보낼 수 있나요?",
+    "faq5.a": "네. 보내는 기기에서 파일을 선택해 QR 코드를 만들고, 받는 기기에서 스캔한 뒤 수락하면 전송됩니다. 파일 전송은 기본 기능으로 이용할 수 있습니다.",
+    "faq6.q": "화면을 확대하거나 멈춰서 볼 수 있나요?",
+    "faq6.a": "네. 확대와 화면 정지 기능으로 작은 부분이나 특정 순간을 자세히 확인할 수 있고, 정지한 화면도 사진으로 저장할 수 있습니다. 돋보기, 십자선, 그리기 등 화면 확인을 돕는 도구도 제공합니다.",
+    "faq7.q": "Android와 iPhone을 함께 사용할 수 있나요?",
+    "faq7.a": "네. Android와 iPhone에 각각 앱을 설치해 함께 연결할 수 있습니다. 두 기기 모두 최신 버전으로 업데이트해 사용해 주세요. 기기와 운영체제에 따라 제공되는 설정이나 동작은 다를 수 있습니다.",
+    "faq8.q": "무료 기능과 Pro 기능은 어떻게 다른가요?",
+    "faq8.a": "뷰어와 파일 전송은 기본 기능입니다. 인앱결제 도입 전까지는 모든 Pro 기능도 사용할 수 있습니다. 결제가 도입되면 Pro 환경설정의 일부 기능은 인앱결제 후 이용할 수 있으며, 자세한 안내는 앱의 Pro 기능 및 결제 안내에서 확인할 수 있습니다.",
     "footer.slogan": "보이지 않던 것을, 이제 확인하세요.",
     "footer.tagline": "실시간 카메라 공유",
     "footer.top": "맨 위로",
@@ -945,18 +978,22 @@ const I18N = {
     "download.openGooglePlay": "Google Play öffnen",
     "faq.eyebrow": "FAQ",
     "faq.title": "Häufige Fragen",
-    "faq1.q": "Müssen beide Geräte im selben Wi‑Fi sein?",
-    "faq1.a": "Für eine stabile Echtzeit-Verbindung empfehlen wir die Nutzung im selben Wi‑Fi-Netzwerk.",
-    "faq2.q": "Muss ich ein Konto erstellen?",
-    "faq2.a": "Die Grundverbindung erfolgt per QR-Code und ist so gestaltet, dass sie ohne komplizierte Anmeldung funktioniert.",
-    "faq3.q": "Wo bekomme ich ein zweites Smartphone her?",
-    "faq3.a": "ViewSide Link benötigt zwei Geräte. Wenn du sofort ein weiteres Smartphone brauchst, zeige jemandem in deiner Nähe den App-Installationslink und installiert die App gemeinsam. Familie, Freunde, Kolleginnen und Kollegen… vielleicht ist das Viewer-Gerät näher, als du denkst.",
-    "faq4.q": "Kann ich Fotos speichern?",
-    "faq4.a": "Du kannst den Bildschirm, den du auf dem Viewer siehst, bei Bedarf als Foto oder Video speichern.",
-    "faq5.q": "Kann ich es kostenlos nutzen?",
-    "faq5.a": "Ja. Während der offenen Phase können alle Funktionen kostenlos genutzt werden. Eine Verbindung ist jedoch auf 5 Minuten begrenzt. Nach dem Ende der Verbindung kannst du erneut per QR-Code verbinden.",
-    "faq6.q": "Was ist die offene Phase?",
-    "faq6.a": "Diese offene Phase dient dazu, Funktionsstabilität, Nutzeranforderungen und Verbesserungsvorschläge zu prüfen. Bis die Pro-Version bereit ist, bleiben alle Funktionen geöffnet, und Feedback wird in die Weiterentwicklung zur offiziellen Version einfließen.",
+    "faq1.q": "Was brauche ich und wie verbinde ich die Geräte?",
+    "faq1.a": "Installiere ViewSide Link auf zwei Geräten. Erstelle auf dem Anzeigegerät (Viewer) einen QR-Code und scanne ihn auf dem Kameragerät. Ein Konto oder Login ist nicht nötig.",
+    "faq2.q": "Müssen beide Geräte dasselbe WLAN nutzen?",
+    "faq2.a": "Für stabile Live-Videos und Dateiübertragungen empfehlen wir dasselbe WLAN. Verbindungsqualität und Übertragungsgeschwindigkeit hängen vom Netzwerk ab.",
+    "faq3.q": "Ist eine Verbindung weiterhin auf 5 Minuten begrenzt?",
+    "faq3.a": "Nein. Das bisherige 5-Minuten-Limit wurde aufgehoben. Du musst den QR-Code nicht alle 5 Minuten erneut scannen.",
+    "faq4.q": "Kann ich Fotos und Videos aufnehmen?",
+    "faq4.a": "Ja. Du kannst beim Betrachten des Live-Bilds Fotos und Videos aufnehmen. Mit Aufnahmetimer und Intervallaufnahme lässt sich der Zeitpunkt oder ein regelmäßiger Abstand festlegen.",
+    "faq5.q": "Kann ich auch Dateien senden?",
+    "faq5.a": "Ja. Wähle auf dem sendenden Gerät Dateien aus, um einen QR-Code zu erstellen. Scanne ihn auf dem empfangenden Gerät und bestätige die Übertragung. Dateiübertragung ist eine Grundfunktion.",
+    "faq6.q": "Kann ich das Bild vergrößern oder einfrieren?",
+    "faq6.a": "Ja. Zoom und Standbild helfen beim Betrachten von Details. Eingefrorene Bilder lassen sich als Foto speichern. Auch Lupe, Fadenkreuz und Zeichenwerkzeuge sind verfügbar.",
+    "faq7.q": "Können Android und iPhone miteinander verbunden werden?",
+    "faq7.a": "Ja. Installiere die App auf beiden Geräten und halte sie aktuell. Einstellungen und Verhalten können je nach Gerät und Betriebssystem variieren.",
+    "faq8.q": "Was unterscheidet Grundfunktionen und Pro?",
+    "faq8.a": "Viewer und Dateiübertragung sind Grundfunktionen. Bis zur Einführung von In-App-Käufen sind alle Pro-Funktionen verfügbar. Danach erfordern einige Funktionen in den Pro-Einstellungen einen Kauf. Details findest du in der App unter Pro-Funktionen und Käufe.",
     "footer.slogan": "Sieh, was du vorher nicht sehen konntest.",
     "footer.tagline": "Kamera in Echtzeit teilen",
     "footer.top": "Nach oben",
@@ -1042,18 +1079,22 @@ const I18N = {
     "download.openGooglePlay": "Abrir Google Play",
     "faq.eyebrow": "FAQ",
     "faq.title": "Preguntas frecuentes",
-    "faq1.q": "¿Ambos dispositivos deben estar en el mismo Wi‑Fi?",
-    "faq1.a": "Para una conexión en tiempo real estable, se recomienda usar el mismo entorno Wi‑Fi.",
-    "faq2.q": "¿Necesito crear una cuenta?",
-    "faq2.a": "La conexión básica se realiza con un código QR y está diseñada para funcionar sin un registro complicado.",
-    "faq3.q": "¿Dónde consigo otro smartphone?",
-    "faq3.a": "ViewSide Link necesita dos dispositivos. Si necesitas otro smartphone de inmediato, muestra el enlace de instalación de la app a alguien cercano para instalarla y usarla juntos. Familia, amigos, compañeros… quizá el dispositivo Viewer esté más cerca de lo que imaginas.",
-    "faq4.q": "¿Puedo guardar fotos?",
-    "faq4.a": "Puedes guardar la pantalla que ves en el Viewer como foto o video cuando lo necesites.",
-    "faq5.q": "¿Puedo usarlo gratis?",
-    "faq5.a": "Sí. Durante el período abierto, todas las funciones se pueden usar gratis. Sin embargo, cada conexión está limitada a 5 minutos. Cuando la conexión termine, puedes volver a conectarte con el código QR.",
-    "faq6.q": "¿Qué es el período abierto?",
-    "faq6.a": "Este período abierto sirve para comprobar la estabilidad de las funciones, las necesidades de los usuarios y las sugerencias de mejora. Hasta que la versión Pro esté lista, todas las funciones permanecerán abiertas y el feedback se reflejará en la mejora hacia la versión oficial.",
+    "faq1.q": "¿Qué necesito y cómo conecto los dispositivos?",
+    "faq1.a": "Instala ViewSide Link en dos dispositivos. Crea un código QR en el visor (Viewer) y escanéalo en el dispositivo de cámara. No necesitas cuenta ni iniciar sesión.",
+    "faq2.q": "¿Deben usar la misma red Wi-Fi?",
+    "faq2.a": "Recomendamos la misma red Wi-Fi para vídeo en directo y transferencias estables. La calidad de conexión y la velocidad dependen de la red.",
+    "faq3.q": "¿La conexión sigue limitada a 5 minutos?",
+    "faq3.a": "No. Se ha eliminado el límite anterior de 5 minutos por conexión. Ya no necesitas volver a escanear el QR cada 5 minutos.",
+    "faq4.q": "¿Puedo hacer fotos y grabar vídeos?",
+    "faq4.a": "Sí. Puedes hacer fotos y grabar vídeos mientras ves la imagen en directo. El temporizador y la captura por intervalos permiten elegir el momento o hacer fotos periódicas.",
+    "faq5.q": "¿También puedo enviar archivos?",
+    "faq5.a": "Sí. Selecciona archivos en el dispositivo emisor para crear un QR. Escanéalo en el receptor y acepta la transferencia. El envío de archivos es una función básica.",
+    "faq6.q": "¿Puedo ampliar o congelar la imagen?",
+    "faq6.a": "Sí. El zoom y la congelación permiten revisar detalles o un momento concreto y guardar la imagen congelada como foto. También hay lupa, retícula y herramientas de dibujo.",
+    "faq7.q": "¿Pueden conectarse Android y iPhone?",
+    "faq7.a": "Sí. Instala la app en ambos dispositivos y mantenla actualizada. Los ajustes y el funcionamiento pueden variar según el dispositivo y el sistema operativo.",
+    "faq8.q": "¿Qué diferencia hay entre las funciones básicas y Pro?",
+    "faq8.a": "El visor y el envío de archivos son funciones básicas. Todas las funciones Pro están disponibles hasta que se introduzcan las compras dentro de la app. Después, algunas funciones de los ajustes Pro requerirán una compra. Consulta la información sobre funciones Pro y compras en la app.",
     "footer.slogan": "Mira lo que antes no podías ver.",
     "footer.tagline": "Cámara compartida en tiempo real",
     "footer.top": "Arriba",
@@ -1139,18 +1180,22 @@ const I18N = {
     "download.openGooglePlay": "Ouvrir Google Play",
     "faq.eyebrow": "FAQ",
     "faq.title": "Questions fréquentes",
-    "faq1.q": "Les deux appareils doivent-ils être sur le même Wi‑Fi ?",
-    "faq1.a": "Pour une connexion en temps réel stable, il est recommandé d’utiliser le même réseau Wi‑Fi.",
-    "faq2.q": "Dois-je créer un compte ?",
-    "faq2.a": "La connexion de base se fait par QR code et a été conçue pour fonctionner sans inscription compliquée.",
-    "faq3.q": "Où trouver un autre smartphone ?",
-    "faq3.a": "ViewSide Link nécessite deux appareils. Si vous avez besoin d’un smartphone supplémentaire tout de suite, montrez le lien d’installation de l’app à une personne autour de vous pour l’installer et l’utiliser ensemble. Famille, amis, collègues… l’appareil Viewer est peut-être plus proche que vous ne le pensez.",
-    "faq4.q": "Puis-je enregistrer des photos ?",
-    "faq4.a": "Vous pouvez enregistrer l’écran affiché sur le Viewer sous forme de photo ou de vidéo lorsque vous en avez besoin.",
-    "faq5.q": "Puis-je l’utiliser gratuitement ?",
-    "faq5.a": "Oui. Pendant la période ouverte, toutes les fonctionnalités sont disponibles gratuitement. Cependant, chaque connexion est limitée à 5 minutes. Une fois la connexion terminée, vous pouvez vous reconnecter en scannant à nouveau le QR code.",
-    "faq6.q": "Qu’est-ce que la période ouverte ?",
-    "faq6.a": "Cette période ouverte est destinée à vérifier la stabilité des fonctionnalités, les besoins des utilisateurs et les avis d’amélioration. Jusqu’à ce que la version Pro soit prête, toutes les fonctionnalités restent ouvertes, et les retours seront pris en compte pour améliorer la version officielle.",
+    "faq1.q": "De quoi ai-je besoin et comment me connecter ?",
+    "faq1.a": "Installez ViewSide Link sur deux appareils. Créez un code QR sur l’appareil écran (Viewer) et scannez-le sur l’appareil caméra. Aucun compte ni connexion n’est nécessaire.",
+    "faq2.q": "Les deux appareils doivent-ils utiliser le même Wi-Fi ?",
+    "faq2.a": "Nous recommandons le même réseau Wi-Fi pour une vidéo en direct et des transferts stables. La qualité de connexion et la vitesse dépendent du réseau.",
+    "faq3.q": "La connexion est-elle toujours limitée à 5 minutes ?",
+    "faq3.a": "Non. L’ancienne limite de 5 minutes par connexion a été supprimée. Vous n’avez plus besoin de scanner le QR toutes les 5 minutes.",
+    "faq4.q": "Puis-je prendre des photos et enregistrer des vidéos ?",
+    "faq4.a": "Oui. Prenez des photos ou enregistrez des vidéos tout en regardant l’image en direct. Le retardateur et la prise de vue par intervalles permettent de choisir le moment ou de prendre des photos régulièrement.",
+    "faq5.q": "Puis-je aussi envoyer des fichiers ?",
+    "faq5.a": "Oui. Sélectionnez les fichiers sur l’appareil émetteur pour créer un QR. Scannez-le sur l’appareil récepteur et acceptez le transfert. Le transfert de fichiers est une fonctionnalité de base.",
+    "faq6.q": "Puis-je agrandir ou figer l’image ?",
+    "faq6.a": "Oui. Le zoom et l’arrêt sur image permettent d’examiner les détails et de sauvegarder une image figée comme photo. Une loupe, un réticule et des outils de dessin sont aussi disponibles.",
+    "faq7.q": "Android et iPhone peuvent-ils se connecter ?",
+    "faq7.a": "Oui. Installez l’app sur chaque appareil et gardez les deux versions à jour. Les réglages et le fonctionnement peuvent varier selon l’appareil et le système.",
+    "faq8.q": "Quelle différence entre les fonctions de base et Pro ?",
+    "faq8.a": "Le mode écran et le transfert de fichiers sont des fonctionnalités de base. Toutes les fonctions Pro sont disponibles jusqu’à l’introduction des achats intégrés. Ensuite, certaines fonctions des réglages Pro nécessiteront un achat. Consultez les informations sur les fonctionnalités Pro et les achats dans l’app.",
     "footer.slogan": "Voyez ce que vous ne pouviez pas voir auparavant.",
     "footer.tagline": "Partage de caméra en temps réel",
     "footer.top": "Haut de page",
@@ -1236,18 +1281,22 @@ const I18N = {
     "download.openGooglePlay": "Google Playを開く",
     "faq.eyebrow": "FAQ",
     "faq.title": "よくある質問",
-    "faq1.q": "2台のデバイスは同じWi‑Fiに接続する必要がありますか？",
-    "faq1.a": "安定したリアルタイム接続のため、同じWi‑Fi環境で使用することをおすすめします。",
-    "faq2.q": "アカウント登録は必要ですか？",
-    "faq2.a": "基本的な接続はQRコードで行い、複雑な登録なしで使えるように設計されています。",
-    "faq3.q": "もう1台のスマートフォンはどこで用意すればいいですか？",
-    "faq3.a": "ViewSide Linkには2台のデバイスが必要です。すぐにもう1台必要な場合は、近くの人にアプリのインストールリンクを見せて、インストールして一緒に使うことができます。家族、友人、同僚…意外と近くにViewer端末があるかもしれません。",
-    "faq4.q": "写真を保存できますか？",
-    "faq4.a": "Viewerで見ている画面を、必要なタイミングで写真または動画として保存できます。",
-    "faq5.q": "無料で使えますか？",
-    "faq5.a": "はい。オープン期間中はすべての機能を無料で利用できます。ただし、1回の接続時間は5分に制限されます。接続が終了した後は、もう一度QRコードで接続して利用できます。",
-    "faq6.q": "オープン期間とは？",
-    "faq6.a": "機能の安定性、ユーザーの要望、改善意見を確認するための期間です。Proバージョンが準備されるまで、すべての機能を開放し、フィードバックを反映しながら正式版へ改善していく予定です。",
+    "faq1.q": "何が必要で、どう接続しますか？",
+    "faq1.a": "2台の端末にViewSide Linkをインストールします。画面を見る側（Viewer）でQRコードを作成し、カメラ側でスキャンしてください。登録やログインは不要です。",
+    "faq2.q": "同じWi-Fiに接続する必要がありますか？",
+    "faq2.a": "安定したライブ映像とファイル転送のため、同じWi-Fiへの接続をおすすめします。接続品質や転送速度はネットワーク環境によって異なります。",
+    "faq3.q": "接続は今も5分までですか？",
+    "faq3.a": "いいえ。従来の1回5分の接続制限はなくなりました。5分ごとにQRコードをスキャンし直す必要はありません。",
+    "faq4.q": "写真撮影や動画録画はできますか？",
+    "faq4.a": "はい。ライブ映像を見ながら写真や動画を撮影できます。撮影タイマーやインターバル撮影で、撮影のタイミングや一定間隔での撮影も設定できます。",
+    "faq5.q": "映像以外にファイルも送れますか？",
+    "faq5.a": "はい。送信側でファイルを選んでQRコードを作成し、受信側でスキャンして承認すると転送できます。ファイル転送は基本機能です。",
+    "faq6.q": "画面を拡大したり静止したりできますか？",
+    "faq6.a": "はい。拡大や画面静止で細部や特定の瞬間を確認でき、静止画面を写真として保存できます。拡大鏡、十字線、描画などのツールもあります。",
+    "faq7.q": "AndroidとiPhoneを一緒に使えますか？",
+    "faq7.a": "はい。それぞれにアプリをインストールして接続できます。両方とも最新バージョンをご利用ください。設定や動作は端末とOSによって異なる場合があります。",
+    "faq8.q": "基本機能とPro機能の違いは？",
+    "faq8.a": "ビューアーとファイル転送は基本機能です。アプリ内購入の導入まではすべてのPro機能も利用できます。導入後はPro設定の一部に購入が必要となります。詳しくはアプリ内のPro機能と購入についてをご確認ください。",
     "footer.slogan": "これまで見えなかったものを、見えるように。",
     "footer.tagline": "リアルタイムカメラ共有",
     "footer.top": "トップへ",
@@ -1333,18 +1382,22 @@ const I18N = {
     "download.openGooglePlay": "فتح Google Play",
     "faq.eyebrow": "الأسئلة الشائعة",
     "faq.title": "الأسئلة الشائعة",
-    "faq1.q": "هل يجب أن يكون الجهازان على شبكة Wi‑Fi نفسها؟",
-    "faq1.a": "للحصول على اتصال فوري مستقر، نوصي باستخدام الجهازين على شبكة Wi‑Fi نفسها.",
-    "faq2.q": "هل أحتاج إلى إنشاء حساب؟",
-    "faq2.a": "يتم الاتصال الأساسي عبر رمز QR، وقد صُمم ليعمل من دون تسجيل معقد.",
-    "faq3.q": "من أين أحصل على هاتف ذكي آخر؟",
-    "faq3.a": "يتطلب ViewSide Link جهازين. إذا كنت بحاجة إلى هاتف ذكي آخر فورًا، اعرض رابط تثبيت التطبيق على شخص قريب منك وثبّت التطبيق لاستخدامه معًا. العائلة، الأصدقاء، الزملاء… قد يكون جهاز Viewer أقرب مما تتوقع.",
-    "faq4.q": "هل يمكنني حفظ الصور؟",
-    "faq4.a": "يمكنك حفظ الشاشة التي تراها على جهاز Viewer كصورة أو فيديو عند الحاجة.",
-    "faq5.q": "هل يمكنني استخدامه مجانًا؟",
-    "faq5.a": "نعم. خلال فترة الإتاحة المفتوحة، يمكن استخدام جميع الميزات مجانًا. لكن مدة الاتصال الواحد محددة بخمس دقائق. بعد انتهاء الاتصال، يمكنك الاتصال مرة أخرى عبر رمز QR.",
-    "faq6.q": "ما هي فترة الإتاحة المفتوحة؟",
-    "faq6.a": "فترة الإتاحة المفتوحة مخصصة للتحقق من استقرار الميزات واحتياجات المستخدمين وملاحظات التحسين. إلى أن تصبح نسخة Pro جاهزة، ستظل جميع الميزات متاحة، وسنواصل تحسين النسخة الرسمية بناءً على الملاحظات.",
+    "faq1.q": "ما الذي أحتاجه وكيف أتصل؟",
+    "faq1.a": "ثبّت ViewSide Link على جهازين. أنشئ رمز QR على جهاز العرض (Viewer) وامسحه بجهاز الكاميرا. لا حاجة إلى حساب أو تسجيل دخول.",
+    "faq2.q": "هل يجب استخدام شبكة Wi-Fi نفسها؟",
+    "faq2.a": "نوصي بتوصيل الجهازين بشبكة Wi-Fi نفسها لاستقرار الفيديو المباشر ونقل الملفات. تعتمد جودة الاتصال وسرعة النقل على الشبكة.",
+    "faq3.q": "هل ما زال الاتصال محدودًا بخمس دقائق؟",
+    "faq3.a": "لا. أُزيل الحد السابق البالغ خمس دقائق لكل اتصال. لم تعد بحاجة إلى مسح رمز QR مجددًا كل خمس دقائق.",
+    "faq4.q": "هل يمكنني التقاط الصور وتسجيل الفيديو؟",
+    "faq4.a": "نعم. يمكنك التقاط الصور وتسجيل الفيديو أثناء مشاهدة البث المباشر. يتيح مؤقت التصوير والتصوير بفواصل زمنية اختيار وقت الالتقاط أو التصوير على فترات منتظمة.",
+    "faq5.q": "هل يمكنني إرسال الملفات أيضًا؟",
+    "faq5.a": "نعم. حدد الملفات على الجهاز المرسل لإنشاء رمز QR، ثم امسحه بالجهاز المستقبل واقبل النقل. نقل الملفات ميزة أساسية.",
+    "faq6.q": "هل يمكن تكبير الصورة أو تجميدها؟",
+    "faq6.a": "نعم. يساعد التكبير وتجميد الصورة على فحص التفاصيل أو لحظة محددة، ويمكن حفظ الصورة المجمدة كصورة. تتوفر أيضًا العدسة المكبرة وخطوط التصويب وأدوات الرسم.",
+    "faq7.q": "هل يمكن توصيل Android وiPhone معًا؟",
+    "faq7.a": "نعم. ثبّت التطبيق على الجهازين وحدّثهما إلى أحدث إصدار. قد تختلف الإعدادات وطريقة العمل حسب الجهاز ونظام التشغيل.",
+    "faq8.q": "ما الفرق بين الميزات الأساسية وPro؟",
+    "faq8.a": "العارض ونقل الملفات ميزتان أساسيتان. تتوفر جميع ميزات Pro حتى تقديم الشراء داخل التطبيق. بعد ذلك ستتطلب بعض ميزات إعدادات Pro عملية شراء. راجع معلومات ميزات Pro والشراء داخل التطبيق للتفاصيل.",
     "footer.slogan": "شاهد ما لم يكن بإمكانك رؤيته من قبل.",
     "footer.tagline": "مشاركة الكاميرا في الوقت الفعلي",
     "footer.top": "إلى الأعلى",
@@ -1494,7 +1547,6 @@ const APP_STORE_COUNTRY_BY_LANG={
   ja:'jp',
   ar:'sa'
 };
-const STORE_NAMES={google:'Google Play',apple:'App Store'};
 function getStoreLink(store){
   if(store!=="apple") return STORE_LINKS[store];
   const country=APP_STORE_COUNTRY_BY_LANG[root.lang];
@@ -1503,29 +1555,14 @@ function getStoreLink(store){
     : STORE_LINKS.apple;
 }
 function updateAppStoreLinkForLanguage(lang){
-  const appStoreButton=document.getElementById('appStoreOpenButton');
-  if(appStoreButton) appStoreButton.href=getStoreLink('apple');
-  const selectedStore=document.querySelector('[data-store-select].is-selected');
-  if(selectedStore&&selectedStore.dataset.storeSelect==='apple') selectStore('apple');
-}
-function selectStore(store){
-  const url=getStoreLink(store);
-  const qrImage=document.getElementById('storeQrImage');
-  const qrTitle=document.getElementById('storeQrTitle');
-  if(!url||!qrImage||!qrTitle)return;
-  qrImage.src='https://quickchart.io/qr?size=320&margin=1&text='+encodeURIComponent(url);
-  qrImage.alt=STORE_NAMES[store]+' 설치 QR 코드';
-  qrTitle.textContent=STORE_NAMES[store];
-  document.querySelectorAll('[data-store-select]').forEach(button=>{
-    const selected=button.dataset.storeSelect===store;
-    button.classList.toggle('is-selected',selected);
-    button.setAttribute('aria-pressed',selected?'true':'false');
+  document.querySelectorAll('[data-store-qr]').forEach(image=>{
+    const store=image.dataset.storeQr;
+    const url=getStoreLink(store);
+    image.src='https://quickchart.io/qr?size=320&margin=1&text='+encodeURIComponent(url);
+    const link=document.getElementById(store==='apple'?'appStoreOpenButton':'googlePlayOpenButton');
+    if(link) link.href=url;
   });
 }
-document.querySelectorAll('[data-store-select]').forEach(button=>{
-  button.addEventListener('click',()=>selectStore(button.dataset.storeSelect));
-});
-selectStore('google');
 updateAppStoreLinkForLanguage(root.lang);
 const right=document.querySelector('.right');
 let ticking=false;
