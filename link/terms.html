@@ -186,6 +186,11 @@ section.policy-section:last-child{border-bottom:0}
   font-weight:620;
   letter-spacing:-.03em;
 }
+.policy-section h2{margin:0 0 14px;font-size:clamp(21px,2.1vw,28px);line-height:1.35;letter-spacing:-.035em}
+.policy-section p{margin:0;max-width:860px;color:rgba(202,224,240,.94);font-size:16.5px;line-height:1.9;overflow-wrap:anywhere}
+.policy-section .policy-resources{margin-top:16px;font-size:14px}
+.policy-resources a{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.policy-resources a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 .back-row{margin-top:34px}
 .back-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(66,223,255,.12);font-weight:900;color:white}
 .footer{
@@ -356,9 +361,460 @@ html[dir="rtl"] .language-option:hover{transform:translateX(-2px)}
 <script>
 const PAGE_KEY = "terms";
 const TITLES = {"en": "Terms of Use", "ko": "이용약관", "ja": "利用規約", "ar": "شروط الاستخدام", "de": "Nutzungsbedingungen", "es": "Términos de uso", "fr": "Conditions d’utilisation"};
-const INTROS = {"en": "By using ViewSide Link, you agree to these terms. If you do not agree, please do not use the app.", "ko": "ViewSide Link를 사용하면 본 약관에 동의한 것으로 봅니다. 동의하지 않는 경우 앱을 사용하지 마세요.", "ja": "ViewSide Linkを使用することで、本規約に同意したものとみなされます。同意しない場合は、アプリを使用しないでください。", "ar": "باستخدام ViewSide Link، فإنك توافق على هذه الشروط. إذا لم توافق، يرجى عدم استخدام التطبيق.", "de": "Durch die Nutzung von ViewSide Link stimmen Sie diesen Bedingungen zu. Wenn Sie nicht zustimmen, verwenden Sie die App bitte nicht.", "es": "Al usar ViewSide Link, aceptas estos términos. Si no estás de acuerdo, no uses la app.", "fr": "En utilisant ViewSide Link, vous acceptez ces conditions. Si vous n’êtes pas d’accord, veuillez ne pas utiliser l’application."};
-const SECTIONS = {"en": [["1. Purpose of the app", "ViewSide Link helps you connect two devices by QR code and view one device’s camera from another device in real time."], ["2. Safe and lawful use", "You must use the app lawfully and respect other people’s privacy. Do not use ViewSide Link for hidden surveillance, harassment, unauthorized recording, or any illegal activity."], ["3. Permissions and saved files", "The app requires camera permission for QR scanning, camera sharing, and magnifier features. Photos and videos are saved only when you choose to save them."], ["4. Open testing and service changes", "ViewSide Link is currently provided as a free testing/open test service. Based on testing results and user feedback, some features may be added, changed, or separated as Pro features in the future, and in-app purchases may be introduced. Any paid feature will be clearly shown before purchase, and payments will be processed through the official app market payment system."], ["5. Free use, future Pro features, and in-app purchases", "ViewSide Link is currently provided as a free testing/open test service. Based on testing results and user feedback, some features may be added, changed, or separated as Pro features in the future, and in-app purchases may be introduced. Any paid feature will be clearly shown before purchase, and payments will be processed through the official app market payment system."], ["6. Connection limitations", "Network condition, Wi‑Fi quality, device performance, camera compatibility, and operating system restrictions may affect connection quality, delay, recording, or display behavior."], ["7. Disclaimer", "ViewSide Link is provided as is to the extent permitted by applicable law. We do not guarantee that every device, network, or usage environment will work without interruption or error."], ["8. Contact", "For questions about these terms, contact natchrai75@Gmail.com."]], "ko": [["1. 앱의 목적", "ViewSide Link는 QR 코드로 두 기기를 연결해 한 기기의 카메라 화면을 다른 기기에서 실시간으로 확인할 수 있도록 도와주는 앱입니다."], ["2. 안전하고 합법적인 사용", "사용자는 앱을 합법적으로 사용하고 다른 사람의 사생활을 존중해야 합니다. 몰래 감시, 괴롭힘, 무단 녹화 또는 불법적인 용도로 사용할 수 없습니다."], ["3. 권한과 저장 파일", "앱은 QR 스캔, 카메라 공유, 돋보기 기능을 위해 카메라 권한이 필요합니다. 사진과 영상은 사용자가 저장을 선택한 경우에만 저장됩니다."], ["4. 오픈 테스트와 서비스 변경", "오픈 테스트 또는 비공개 테스트 기간에는 앱 개선을 위해 일부 기능이 제한, 변경, 중단 또는 제거될 수 있습니다. 테스트와 사용자 의견은 연결 품질, 사용성, 향후 기능 개선에 활용될 수 있습니다."], ["5. 무료 사용, 향후 Pro 기능 및 인앱결제", "ViewSide Link는 현재 무료 테스트/오픈 테스트 형태로 제공되고 있습니다. 향후 테스트 결과와 사용자 의견을 반영해 일부 기능이 추가, 변경되거나 Pro 기능으로 분리될 수 있으며, 인앱결제가 도입될 수 있습니다. 유료 기능은 구매 전 가격과 조건을 명확히 안내하며, 결제는 각 앱 마켓의 공식 결제 시스템을 통해 처리됩니다."], ["6. 연결 제한 사항", "네트워크 상태, Wi‑Fi 품질, 기기 성능, 카메라 호환성, 운영체제 제한에 따라 연결 품질, 지연, 녹화, 화면 표시 상태가 달라질 수 있습니다."], ["7. 면책", "ViewSide Link는 관련 법령이 허용하는 범위 내에서 현재 제공되는 상태로 제공됩니다. 모든 기기, 네트워크, 사용 환경에서 중단이나 오류 없이 동작하는 것을 보장하지 않습니다."], ["8. 문의", "약관 관련 문의는 natchrai75@Gmail.com 으로 연락해 주세요."]], "ja": [["1. アプリの目的", "ViewSide LinkはQRコードで2台の端末を接続し、一方の端末のカメラ映像をもう一方の端末でリアルタイムに確認できるよう支援します。"], ["2. 安全で合法的な利用", "アプリは合法的に使用し、他者のプライバシーを尊重してください。隠し監視、嫌がらせ、無断録画、違法行為には使用できません。"], ["3. 権限と保存ファイル", "QRスキャン、カメラ共有、拡大鏡機能のためにカメラ権限が必要です。写真と動画はユーザーが保存を選択した場合にのみ保存されます。"], ["4. オープンテストとサービス変更", "テスト期間中、アプリ改善のため一部機能が制限、変更、中断、削除される場合があります。"], ["5. 無料利用、今後のPro機能、アプリ内課金", "ViewSide Linkは現在、無料テスト／オープンテストとして提供されています。今後、テスト結果やユーザーのフィードバックを反映し、一部機能が追加・変更されたり、Pro機能として分離されたり、アプリ内課金が導入される場合があります。有料機能は購入前に価格と条件を明確に表示し、決済は各アプリマーケットの公式決済システムを通じて処理されます。"], ["6. 接続の制限", "ネットワーク状態、Wi‑Fi品質、端末性能、カメラ互換性、OS制限により接続品質や遅延、録画、表示が異なる場合があります。"], ["7. 免責", "ViewSide Linkは適用法で認められる範囲において現状有姿で提供されます。すべての環境で中断やエラーがないことを保証しません。"], ["8. お問い合わせ", "規約に関するお問い合わせ: natchrai75@Gmail.com"]], "ar": [["1. غرض التطبيق", "يساعد ViewSide Link على ربط جهازين عبر QR وعرض كاميرا أحد الجهازين على الجهاز الآخر في الوقت الفعلي."], ["2. الاستخدام الآمن والقانوني", "يجب استخدام التطبيق بشكل قانوني واحترام خصوصية الآخرين. لا تستخدمه للمراقبة الخفية أو المضايقة أو التسجيل غير المصرح به أو أي نشاط غير قانوني."], ["3. الصلاحيات والملفات المحفوظة", "يتطلب التطبيق صلاحية الكاميرا لمسح QR ومشاركة الكاميرا وميزات المكبّر. تُحفظ الصور والفيديو فقط عندما تختار حفظها."], ["4. الاختبار المفتوح وتغييرات الخدمة", "يُقدَّم ViewSide Link حاليًا كخدمة اختبار مجانية/اختبار مفتوح. وبناءً على نتائج الاختبار وملاحظات المستخدمين، قد تتم إضافة بعض الميزات أو تغييرها أو فصلها كميزات Pro في المستقبل، وقد يتم تقديم عمليات شراء داخل التطبيق. سيتم توضيح سعر وشروط أي ميزة مدفوعة قبل الشراء، وستتم معالجة المدفوعات من خلال نظام الدفع الرسمي لمتجر التطبيق."], ["5. الاستخدام المجاني وميزات Pro المستقبلية والمشتريات داخل التطبيق", "يُقدَّم ViewSide Link حاليًا كخدمة اختبار مجانية/اختبار مفتوح. وبناءً على نتائج الاختبار وملاحظات المستخدمين، قد تتم إضافة بعض الميزات أو تغييرها أو فصلها كميزات Pro في المستقبل، وقد يتم تقديم عمليات شراء داخل التطبيق. سيتم توضيح سعر وشروط أي ميزة مدفوعة قبل الشراء، وستتم معالجة المدفوعات من خلال نظام الدفع الرسمي لمتجر التطبيق."], ["6. قيود الاتصال", "قد تؤثر حالة الشبكة وجودة Wi‑Fi وأداء الجهاز وتوافق الكاميرا وقيود نظام التشغيل على جودة الاتصال والتأخير والتسجيل والعرض."], ["7. إخلاء المسؤولية", "يتم توفير ViewSide Link كما هو بالقدر الذي يسمح به القانون. لا نضمن عمله دون انقطاع أو أخطاء في كل البيئات."], ["8. التواصل", "للاستفسارات حول الشروط: natchrai75@Gmail.com"]], "de": [["1. Zweck der App", "ViewSide Link helps you connect two devices by QR code and view one device’s camera from another device in real time."], ["2. Sichere und rechtmäßige Nutzung", "You must use the app lawfully and respect other people’s privacy. Do not use ViewSide Link for hidden surveillance, harassment, unauthorized recording, or any illegal activity."], ["3. Berechtigungen und gespeicherte Dateien", "The app requires camera permission for QR scanning, camera sharing, and magnifier features. Photos and videos are saved only when you choose to save them."], ["4. Open Test und Dienständerungen", "ViewSide Link wird derzeit als kostenloser Test-/Open-Test-Dienst bereitgestellt. Auf Grundlage der Testergebnisse und des Nutzerfeedbacks können künftig einige Funktionen ergänzt, geändert oder als Pro-Funktionen getrennt werden; außerdem können In-App-Käufe eingeführt werden. Kostenpflichtige Funktionen werden vor dem Kauf klar mit Preis und Bedingungen angezeigt, und Zahlungen werden über das offizielle Zahlungssystem des jeweiligen App-Marktplatzes abgewickelt."], ["5. Kostenlose Nutzung, zukünftige Pro-Funktionen und In-App-Käufe", "ViewSide Link wird derzeit als kostenloser Test-/Open-Test-Dienst bereitgestellt. Auf Grundlage der Testergebnisse und des Nutzerfeedbacks können künftig einige Funktionen ergänzt, geändert oder als Pro-Funktionen getrennt werden; außerdem können In-App-Käufe eingeführt werden. Kostenpflichtige Funktionen werden vor dem Kauf klar mit Preis und Bedingungen angezeigt, und Zahlungen werden über das offizielle Zahlungssystem des jeweiligen App-Marktplatzes abgewickelt."], ["6. Verbindungsbeschränkungen", "Network condition, Wi‑Fi quality, device performance, camera compatibility, and operating system restrictions may affect connection quality, delay, recording, or display behavior."], ["7. Haftungsausschluss", "ViewSide Link is provided as is to the extent permitted by applicable law. We do not guarantee that every device, network, or usage environment will work without interruption or error."], ["8. Kontakt", "For questions about these terms, contact natchrai75@Gmail.com."]], "es": [["1. Propósito de la app", "ViewSide Link se ofrece actualmente como servicio gratuito de prueba/prueba abierta. Según los resultados de las pruebas y los comentarios de los usuarios, algunas funciones podrán añadirse, modificarse o separarse como funciones Pro en el futuro, y podrán introducirse compras dentro de la app. Cualquier función de pago mostrará claramente su precio y condiciones antes de la compra, y los pagos se procesarán mediante el sistema oficial de pago de cada tienda de apps."], ["2. Uso seguro y legal", "You must use the app lawfully and respect other people’s privacy. Do not use ViewSide Link for hidden surveillance, harassment, unauthorized recording, or any illegal activity."], ["3. Permisos y archivos guardados", "The app requires camera permission for QR scanning, camera sharing, and magnifier features. Photos and videos are saved only when you choose to save them."], ["4. Prueba abierta y cambios del servicio", "During open or closed testing, some features may be limited, changed, interrupted, or removed as we improve the app. Test feedback may be used to improve connection quality, usability, and future features."], ["5. Uso gratuito, futuras funciones Pro y compras dentro de la app", "ViewSide Link se ofrece actualmente como servicio gratuito de prueba/prueba abierta. Según los resultados de las pruebas y los comentarios de los usuarios, algunas funciones podrán añadirse, modificarse o separarse como funciones Pro en el futuro, y podrán introducirse compras dentro de la app. Cualquier función de pago mostrará claramente su precio y condiciones antes de la compra, y los pagos se procesarán mediante el sistema oficial de pago de cada tienda de apps."], ["6. Limitaciones de conexión", "Network condition, Wi‑Fi quality, device performance, camera compatibility, and operating system restrictions may affect connection quality, delay, recording, or display behavior."], ["7. Descargo de responsabilidad", "ViewSide Link is provided as is to the extent permitted by applicable law. We do not guarantee that every device, network, or usage environment will work without interruption or error."], ["8. Contacto", "For questions about these terms, contact natchrai75@Gmail.com."]], "fr": [["1. Objectif de l’application", "ViewSide Link helps you connect two devices by QR code and view one device’s camera from another device in real time."], ["2. Utilisation sûre et légale", "You must use the app lawfully and respect other people’s privacy. Do not use ViewSide Link for hidden surveillance, harassment, unauthorized recording, or any illegal activity."], ["3. Autorisations et fichiers enregistrés", "The app requires camera permission for QR scanning, camera sharing, and magnifier features. Photos and videos are saved only when you choose to save them."], ["4. Test ouvert et modifications du service", "During open or closed testing, some features may be limited, changed, interrupted, or removed as we improve the app. Test feedback may be used to improve connection quality, usability, and future features."], ["5. Utilisation gratuite, futures fonctionnalités Pro et achats intégrés", "ViewSide Link est actuellement proposé comme service gratuit de test/test ouvert. Selon les résultats des tests et les retours des utilisateurs, certaines fonctionnalités pourront être ajoutées, modifiées ou séparées en fonctionnalités Pro à l’avenir, et des achats intégrés pourront être introduits. Toute fonctionnalité payante affichera clairement son prix et ses conditions avant l’achat, et les paiements seront traités via le système de paiement officiel de chaque boutique d’applications."], ["6. Limites de connexion", "Network condition, Wi‑Fi quality, device performance, camera compatibility, and operating system restrictions may affect connection quality, delay, recording, or display behavior."], ["7. Clause de non-responsabilité", "ViewSide Link is provided as is to the extent permitted by applicable law. We do not guarantee that every device, network, or usage environment will work without interruption or error."], ["8. Contact", "For questions about these terms, contact natchrai75@Gmail.com."]]};
-const UPDATED = {"en": "Last updated: June 28, 2026", "ko": "최종 업데이트: 2026년 6월 28일", "ja": "最終更新日: 2026年6月28日", "ar": "آخر تحديث: 28 يونيو 2026", "de": "Zuletzt aktualisiert: 28. Juni 2026", "es": "Última actualización: 28 de junio de 2026", "fr": "Dernière mise à jour : 28 juin 2026"};
+const INTROS = {
+  "ko": "본 약관은 ViewSide Link의 무료 기능, Pro 구매 및 구독 이용 조건을 안내합니다. 앱 이용 및 구매 전에 확인해 주세요.",
+  "en": "These terms describe use of ViewSide Link, its free features, Pro purchases and subscriptions. Please review them before using the app or buying.",
+  "ja": "ViewSide Linkの無料機能、Proの購入・購読の利用条件です。利用・購入前にご確認ください。",
+  "de": "Diese Bedingungen beschreiben die Nutzung von ViewSide Link, kostenlosen Funktionen, Pro-Käufen und Abonnements. Bitte vor Nutzung und Kauf lesen.",
+  "es": "Estas condiciones describen el uso de ViewSide Link, sus funciones gratuitas, compras Pro y suscripciones. Revísalas antes de usar o comprar.",
+  "fr": "Ces conditions décrivent l’utilisation de ViewSide Link, ses fonctions gratuites, achats Pro et abonnements. Consultez-les avant utilisation ou achat.",
+  "ar": "توضح هذه الشروط استخدام ViewSide Link وميزاته المجانية ومشتريات Pro والاشتراكات. يرجى مراجعتها قبل الاستخدام أو الشراء."
+};
+const SECTIONS = {
+  "ko": [
+    [
+      "1. 서비스와 적용 범위",
+      "본 약관은 Natchrai(이하 “운영자”)가 제공하는 ViewSide Link 앱과 관련 기능에 적용됩니다. 앱은 QR 연결을 통한 카메라·뷰어 실시간 화면 공유, 촬영·녹화와 원격 제어, 돋보기, 화면 그리기 및 기기 간 파일 전송 등을 제공합니다. 기능과 제공 범위는 운영체제, 앱 버전, 기기 및 판매 지역에 따라 다를 수 있습니다."
+    ],
+    [
+      "2. 이용 자격과 사용권",
+      "사용자는 본인이 소유하거나 사용 권한이 있는 기기에서 앱을 이용할 수 있는 비독점적 사용권을 갖습니다. 미성년자는 관련 법령에 따라 필요한 법정대리인의 동의를 받아 이용·구매해야 하며, 동의 없는 계약의 취소 등 법정 권리는 보장됩니다. 구매 권한 우회, 무단 재판매 또는 서비스 방해는 금지되며, 법령상 허용되는 행위는 제한하지 않습니다."
+    ],
+    [
+      "3. 촬영 동의와 연결 보안",
+      "촬영·녹화·화면 공유·파일 전송 전에 대상자와 권리자의 동의를 받는 등 관련 법령을 준수해야 합니다. 몰래 감시, 괴롭힘, 무단 촬영·녹음, 사생활 침해 또는 불법 콘텐츠 전송에 이용할 수 없습니다. QR 코드와 연결 정보를 신뢰하는 상대에게만 제공하고, 연결된 상대가 촬영·녹화를 요청하거나 공유 내용을 저장할 수 있음을 확인한 뒤 사용하며, 사용 후 연결을 종료하세요."
+    ],
+    [
+      "4. 권한, 저장 및 파일 전송",
+      "카메라, 사진·미디어·파일 접근 등은 해당 기능과 운영체제에 필요한 범위에서 권한을 요청합니다. 사용자가 직접 또는 연결된 기기에서 촬영·녹화·저장·전송을 요청하면 파일이 생성·저장·전송될 수 있습니다. 저장 위치, 여유 공간, 전송 상대와 완료 여부를 확인하고 중요한 파일은 별도로 백업하세요. 앱은 클라우드 백업·영구 보관 서비스가 아니며, 개인정보 처리는 개인정보처리방침을 따릅니다."
+    ],
+    [
+      "5. 무료 기능과 Pro 기능",
+      "기본 카메라·뷰어 연결, 기본 화질(720p), 파일 전송은 무료 기능으로 제공되며, Pro는 FHD 선택, 연속 촬영, 촬영 지연·녹화 시간, 워터마크 및 파일명 등 고급 설정을 제공합니다. 연결 촬영의 Pro 설정은 카메라로 사용하는 기기의 유효한 구매 권한을 기준으로 하며, 뷰어로만 사용하는 기기는 별도 Pro 구매가 필요하지 않습니다. 구매 전 해당 버전의 기능 안내를 확인하세요."
+    ],
+    [
+      "6. 상품, 가격 및 결제",
+      "판매가 가능한 지역·버전에서는 Pro 월간·연간 자동 갱신 구독 또는 일회성 평생 이용권을 제공할 수 있습니다. 실제 구매 가능한 상품, 현지 통화 가격, 세금, 결제 주기 및 적용 조건은 구매 화면과 스토어 결제 확인 화면에 표시됩니다. 결제는 Apple App Store 또는 Google Play의 공식 결제 시스템으로 처리되며, 승인 대기·결제 실패·구매 확인 오류 시 권한 부여가 지연될 수 있습니다."
+    ],
+    [
+      "7. 구독 자동 갱신과 해지",
+      "월간·연간 구독은 해지하지 않으면 각 결제 주기마다 자동 갱신됩니다. 갱신을 원하지 않으면 스토어가 표시하는 갱신일과 해지 기한 전에 해당 스토어의 구독 관리에서 해지하세요. Apple 구독은 현재 기간 종료 최소 24시간 전에 해지하는 것이 필요합니다. 통상 해지 후에도 이미 결제한 기간까지 이용할 수 있으며, 앱 삭제·연결 종료·사용 중단만으로 구독은 해지되지 않습니다. 가격 변경은 관련 법령과 스토어의 고지·동의 절차를 따릅니다."
+    ],
+    [
+      "8. 평생 이용권과 이용 기간",
+      "평생 이용권은 정기 결제 없이 해당 상품에 포함된 Pro 기능의 지속적 사용권을 제공하는 일회성 구매입니다. 운영자가 임의로 구독 상품으로 전환하거나 동일한 이용권에 반복 요금을 부과하지 않습니다. 기기 수명·모든 미래의 별도 상품·서비스의 무기한 운영까지 보장하는 의미는 아니며, 서비스 중단 시에는 아래 고지 및 유료 이용자 보호 절차를 적용합니다."
+    ],
+    [
+      "9. 구매 복원과 플랫폼별 범위",
+      "구매는 결제한 Apple 또는 Google 계정과 해당 스토어의 이용 규칙을 따릅니다. 재설치·기기 변경 시 같은 스토어 계정으로 구매 복원 또는 구매 상태 확인을 이용할 수 있으며, 인터넷 연결과 구매 재확인이 필요할 수 있습니다. Apple과 Google Play 간 구매 권한의 자동 이전·공유는 제공하지 않습니다. 만료·환불·구매 취소 등으로 권한이 끝나면 Pro 설정이 제한되고 무료 기본값이 적용되거나 진행 중 연결이 종료될 수 있습니다."
+    ],
+    [
+      "10. 청약철회, 환불 및 결제 문제",
+      "청약철회·환불은 적용 법령과 구매한 스토어의 절차에 따라 처리됩니다. 디지털콘텐츠 제공 개시만을 이유로 법정 요건과 필요한 고지·동의 없이 청약철회를 일률적으로 배제하지 않습니다. Apple 구매는 Apple 환불 요청을, Google Play 구매는 Play 환불 요청 또는 운영자 문의를 이용하세요. 구독 해지와 환불 요청은 별도이며, 환불 승인 시 해당 구매 권한이 종료될 수 있습니다. 중복 결제·기능 미제공·계약 불일치 문제는 구매 내역과 함께 문의해 주세요."
+    ],
+    [
+      "11. 이용 환경과 안전",
+      "Wi-Fi·모바일 네트워크, 통신요금, 기기 성능·발열·배터리·저장 공간, 카메라 및 운영체제 제한에 따라 연결, 실제 해상도, 지연, 촬영·녹화·전송 결과가 달라질 수 있습니다. FHD 선택이 모든 환경에서 FHD 결과를 보장하지는 않습니다. 앱은 의료 진단, 응급 대응 또는 안전이 보장되어야 하는 감시 장비를 대신하지 않으며, 운전·기계 조작 등 위험한 상황에서 화면 확인이나 촬영을 하지 마세요."
+    ],
+    [
+      "12. 콘텐츠와 지식재산권",
+      "앱과 관련 소프트웨어·상표의 권리는 운영자 또는 정당한 권리자에게 있습니다. 사용자가 촬영·작성·전송한 콘텐츠의 권리는 해당 권리자에게 남으며, 앱 이용만으로 운영자에게 콘텐츠 소유권이 이전되지 않습니다. 타인의 저작권·초상권·개인정보 등 권리를 침해하는 콘텐츠를 공유해서는 안 됩니다."
+    ],
+    [
+      "13. 업데이트, 서비스 및 약관 변경",
+      "보안·호환성·기능 개선을 위해 업데이트가 필요할 수 있습니다. 중요한 기능·가격·서비스 또는 약관 변경은 시행일과 내용을 앱이나 웹사이트 등으로 사전에 알리며, 약관 변경은 원칙적으로 최소 7일 전, 이용자에게 불리하거나 중요한 변경은 최소 30일 전에 알리고 법령상 필요한 동의를 받습니다. 개정 약관은 필요한 고지·동의 절차를 거쳐 적용하며 소급하여 유료 권리를 축소하지 않습니다. 유료 기능의 중대한 축소나 서비스 종료 시 잔여 이용 기간과 구매 조건에 따라 환불 등 법정 구제 절차를 안내·처리합니다."
+    ],
+    [
+      "14. 책임과 소비자 권리",
+      "모든 기기·네트워크에서 중단이나 오류 없는 동작을 보장하지는 않으나, 운영자는 관련 법령에 따른 서비스 제공 및 하자·채무불이행 책임을 부담합니다. 본 약관은 운영자의 고의·중과실에 대한 책임이나 법령상 제한할 수 없는 책임을 면제하지 않으며, 강행법규에 따른 소비자의 청약철회·환불·손해배상 권리를 제한하지 않습니다. 분쟁은 우선 문의를 통해 해결을 시도하고, 해결되지 않으면 관련 법령에 따른 분쟁조정 및 관할 법원을 이용할 수 있습니다."
+    ],
+    [
+      "15. 문의 및 스토어 약관",
+      "운영자: Natchrai. 약관, 기능, 구매 및 환불 문의: natchrai75@Gmail.com 또는 지원 페이지. 문의 시 운영체제, 앱 버전 및 필요한 주문 식별정보를 알려 주시고 비밀번호나 카드 전체 번호는 보내지 마세요. App Store 배포 앱의 사용권에는 Apple 표준 최종 사용자 사용권 계약(EULA)이 적용되며, 본 약관은 서비스 이용 조건을 보충합니다. 스토어 결제·구독에는 해당 스토어 약관도 적용되고 강행법규가 우선합니다."
+    ]
+  ],
+  "en": [
+    [
+      "1. Service and scope",
+      "These terms apply to ViewSide Link and related features provided by Natchrai (the “operator”). Features include QR pairing, live camera and viewer sharing, capture, recording and remote controls, magnifier, shared drawing and device-to-device file transfer. Availability varies by operating system, app version, device and region."
+    ],
+    [
+      "2. Eligibility and licence",
+      "You receive a non-exclusive licence to use the app on devices you own or are authorised to use. Minors must obtain any parental or guardian consent required by law for use and purchases; statutory cancellation rights remain available. Bypassing purchase access, unauthorised resale and disrupting the service are prohibited, without restricting activities permitted by law."
+    ],
+    [
+      "3. Consent and pairing security",
+      "Obtain required consent from people being recorded and other rights holders before capture, recording, sharing or transfer. Covert surveillance, harassment, unauthorised recording, privacy violations and illegal file sharing are prohibited. Share QR codes and connection details only with trusted people. A paired user may request capture or recording or save shared content; check the connection and disconnect after use."
+    ],
+    [
+      "4. Permissions, storage and file transfer",
+      "The app requests camera, photo, media or file permissions as needed for the feature and operating system. Capture, recording, saving or transfer requests made locally or from a paired device may create, save or send files. Check storage space, destination, recipient and completion, and back up important files. The app is not a cloud backup or permanent storage service. Personal data is handled under the Privacy Policy."
+    ],
+    [
+      "5. Free and Pro features",
+      "Basic camera/viewer pairing, standard quality (720p) and file transfer are free features. Pro offers FHD selection and advanced settings such as interval capture, capture delay, recording duration, watermarks and filenames. Pro settings for connected capture depend on the valid entitlement of the camera device; a device used only as a viewer does not need a separate Pro purchase. Review the feature description for your version before buying."
+    ],
+    [
+      "6. Products, prices and payment",
+      "Where available, Pro may be offered as a monthly or yearly auto-renewing subscription or a one-time lifetime purchase. Available products, local prices, taxes, billing periods and conditions appear in the purchase and store confirmation screens. Payments use Apple App Store or Google Play billing. Pending approval, payment failure or purchase verification issues may delay access."
+    ],
+    [
+      "7. Subscription renewal and cancellation",
+      "Monthly and yearly subscriptions renew automatically each billing period unless cancelled. Cancel through the purchasing store’s subscription settings before its renewal date and cancellation deadline; Apple subscriptions require cancellation at least 24 hours before the current period ends. Access normally continues through the paid period. Uninstalling the app, disconnecting or stopping use does not cancel a subscription. Price changes follow applicable law and store notice and consent procedures."
+    ],
+    [
+      "8. Lifetime purchase",
+      "A lifetime purchase provides ongoing access to the Pro features included in that product without recurring billing. We will not arbitrarily convert it into a subscription or charge repeatedly for the same entitlement. It does not guarantee the life of a device, every future separate product or indefinite service operation. Service closure is subject to the notice and paid-user protections below."
+    ],
+    [
+      "9. Restoration and platform scope",
+      "Purchases follow the rules of the purchasing Apple or Google account and store. After reinstalling or changing devices, use purchase restoration or entitlement checks with the same store account; internet access and verification may be required. Purchases do not automatically transfer or share between Apple and Google Play. Expiry, refund or revocation may restrict Pro settings, restore free defaults or end an active connection."
+    ],
+    [
+      "10. Withdrawal, refunds and billing issues",
+      "Withdrawal and refunds follow applicable law and the purchasing store’s procedures. Starting digital content does not automatically remove withdrawal rights without the legal requirements and required notices or consent. For Apple purchases, use Apple’s refund process; for Google Play, use Play’s refund process or contact the operator. Cancellation and refund requests are separate. An approved refund may end the entitlement. Contact us with purchase details for duplicate charges, missing features or non-conformity."
+    ],
+    [
+      "11. Operating conditions and safety",
+      "Wi-Fi or mobile networks, data charges, device performance, heat, battery, storage, camera and operating system limits can affect connection, actual resolution, latency, capture, recording and transfer. Selecting FHD does not guarantee FHD results in every environment. The app does not replace medical diagnosis, emergency response or safety-critical monitoring equipment. Do not view or capture while driving, operating machinery or in other hazardous situations."
+    ],
+    [
+      "12. Content and intellectual property",
+      "The app, software and trademarks belong to the operator or their respective rights holders. Rights to content you capture, create or transfer remain with the relevant rights holders; using the app does not transfer ownership to the operator. Do not share content that infringes copyright, image rights, privacy or other rights."
+    ],
+    [
+      "13. Updates and changes",
+      "Updates may be needed for security, compatibility and improvements. Material feature, price, service or terms changes will be announced in advance with their effective date through the app or website. Terms changes normally receive at least 7 days’ notice, or 30 days for adverse or material changes, with consent where legally required. Revised terms apply after required notice and consent and will not retroactively reduce paid rights. For substantial reductions of paid features or service closure, we will explain and provide statutory remedies, including refunds as appropriate to remaining access and purchase conditions."
+    ],
+    [
+      "14. Liability and consumer rights",
+      "Uninterrupted or error-free operation on every device and network is not guaranteed, but the operator remains responsible for service obligations, defects and non-performance under applicable law. These terms do not exclude liability for intentional misconduct, gross negligence or liability that cannot legally be excluded, or mandatory consumer rights to withdrawal, refunds and compensation. Contact us first to try to resolve disputes; statutory dispute resolution and competent courts remain available."
+    ],
+    [
+      "15. Contact and store terms",
+      "Operator: Natchrai. For terms, features, purchases or refunds, contact natchrai75@Gmail.com or the support page. Include your operating system, app version and necessary order identifiers, but never passwords or full card numbers. Apple’s Standard End User Licence Agreement (EULA) governs the licence for App Store apps; these terms supplement service conditions. The relevant store terms also apply to billing and subscriptions, subject to mandatory law."
+    ]
+  ],
+  "ja": [
+    [
+      "1. サービスと適用範囲",
+      "本規約は、Natchrai（以下「運営者」）が提供するViewSide Linkと関連機能に適用されます。QR接続、カメラ・ビューアーのリアルタイム共有、撮影・録画・遠隔操作、拡大鏡、描画共有、端末間ファイル転送などを提供します。提供範囲はOS、アプリのバージョン、端末、地域によって異なります。"
+    ],
+    [
+      "2. 利用資格と使用許諾",
+      "所有または使用権限のある端末でアプリを利用する非独占的な使用権を付与します。未成年者の利用・購入には、法令上必要な保護者の同意が必要です。同意のない契約の取消し等の法定権利は保護されます。購入権限の回避、無断転売、サービス妨害は禁止しますが、法令で認められる行為は制限しません。"
+    ],
+    [
+      "3. 撮影の同意と接続の安全",
+      "撮影・録画・共有・転送の前に、対象者や権利者の必要な同意を得て法令を遵守してください。秘密の監視、嫌がらせ、無断撮影・録音、プライバシー侵害、違法ファイルの転送は禁止します。QRコードや接続情報は信頼できる相手にのみ共有してください。接続相手は撮影・録画の要求や共有内容の保存ができるため、接続を確認し、使用後は切断してください。"
+    ],
+    [
+      "4. 権限、保存、ファイル転送",
+      "機能とOSに応じてカメラ、写真、メディア、ファイル等への権限を求めます。端末上または接続相手からの撮影・録画・保存・転送要求により、ファイルが作成・保存・送信される場合があります。保存先、容量、送信相手、完了を確認し、重要なファイルは別途バックアップしてください。クラウドバックアップや永久保管サービスではありません。個人情報はプライバシーポリシーに従って扱います。"
+    ],
+    [
+      "5. 無料機能とPro",
+      "基本のカメラ・ビューアー接続、標準画質（720p）、ファイル転送は無料です。ProではFHDの選択、連続撮影、撮影遅延・録画時間、ウォーターマーク、ファイル名等の詳細設定が利用できます。接続撮影のPro設定はカメラ側端末の有効な購入権限に基づき、ビューアー専用端末での別途購入は不要です。購入前に対象バージョンの説明をご確認ください。"
+    ],
+    [
+      "6. 商品、価格、決済",
+      "販売可能な地域・バージョンでは、Proの月額・年額自動更新サブスクリプションまたは買い切りの無期限利用権を提供する場合があります。販売商品、現地通貨価格、税金、請求周期、条件は購入画面とストアの確認画面に表示します。決済はApp StoreまたはGoogle Playを通じて処理し、承認待ち、決済失敗、購入確認の問題により利用開始が遅れる場合があります。"
+    ],
+    [
+      "7. 自動更新と解約",
+      "月額・年額プランは解約しない限り各周期で自動更新されます。購入したストアの更新日・解約期限前にサブスクリプション管理で解約してください。Appleでは現在の期間終了の少なくとも24時間前までの解約が必要です。通常は解約後も支払済み期間まで利用できます。アプリ削除、接続終了、利用停止では解約されません。価格変更は法令およびストアの通知・同意手続に従います。"
+    ],
+    [
+      "8. 買い切りの無期限利用権",
+      "買い切り商品は、含まれるPro機能を定期課金なしで継続利用する権利です。同じ権利を任意にサブスクリプションへ変更したり繰り返し請求したりしません。端末の寿命、将来の全ての別商品、サービスの永久運営を保証する意味ではありません。サービス終了には以下の通知と有料利用者保護を適用します。"
+    ],
+    [
+      "9. 購入復元とプラットフォーム",
+      "購入は決済したApple・Googleアカウントとストアの規則に従います。再インストールや機種変更時は同じストアアカウントで購入復元・購入状態確認を行えます。通信と再確認が必要になる場合があります。AppleとGoogle Play間で購入権限を自動移行・共有しません。期限切れ、返金、取消し等で権限が終了すると、Pro設定の制限、無料の初期値への復帰、接続終了が生じる場合があります。"
+    ],
+    [
+      "10. 撤回、返金、決済の問題",
+      "契約の撤回・返金は適用法令と購入ストアの手続に従います。法的要件や必要な説明・同意を満たさずに、デジタルコンテンツの提供開始のみを理由として撤回権を一律に排除しません。Appleの購入はAppleの返金手続、Google Playの購入はPlayの返金手続または運営者への連絡をご利用ください。解約と返金申請は別であり、返金後は購入権限が終了する場合があります。二重請求、機能未提供、契約不適合は購入情報とともにご連絡ください。"
+    ],
+    [
+      "11. 動作環境と安全",
+      "通信環境・通信料、端末性能、発熱、電池、容量、カメラ・OSの制限により、接続、実際の解像度、遅延、撮影・録画・転送の結果は変わります。FHDを選択しても全環境でFHDになる保証はありません。医療診断、緊急対応、安全性が必須の監視機器に代わるものではありません。運転中、機械操作中等の危険な状況で画面確認や撮影をしないでください。"
+    ],
+    [
+      "12. コンテンツと知的財産",
+      "アプリ、ソフトウェア、商標の権利は運営者または正当な権利者に帰属します。利用者が撮影・作成・転送したコンテンツの権利は該当権利者に残り、利用によって運営者に所有権が移転することはありません。著作権、肖像権、プライバシー等を侵害する共有は禁止します。"
+    ],
+    [
+      "13. 更新、サービス、規約の変更",
+      "安全性・互換性・改善のため更新が必要になる場合があります。重要な機能・価格・サービス・規約の変更は、実施日と内容をアプリやサイト等で事前通知します。規約変更は原則7日前、不利益または重要な変更は30日前までに通知し、法令上必要な同意を得ます。改定は必要な通知・同意後に適用し、有料の権利を遡って縮小しません。有料機能の重大な縮小や終了時は、残存期間・購入条件に応じた返金等の法定救済を案内・実施します。"
+    ],
+    [
+      "14. 責任と消費者の権利",
+      "全端末・通信環境で無停止・無エラーの動作は保証しませんが、運営者は法令に基づく提供義務、欠陥、債務不履行の責任を負います。故意・重過失や法令上免除できない責任、撤回・返金・損害賠償等の強行法規上の権利を制限しません。紛争はまずお問い合わせで解決を試み、未解決の場合は法令に基づく紛争解決手続・管轄裁判所を利用できます。"
+    ],
+    [
+      "15. お問い合わせとストア規約",
+      "運営者：Natchrai。規約・機能・購入・返金の連絡先：natchrai75@Gmail.comまたはサポートページ。OS、アプリのバージョン、必要な注文識別情報をお知らせください。パスワードやカード番号全体は送らないでください。App Storeアプリの使用許諾にはApple標準EULAが適用され、本規約はサービス条件を補足します。決済・購読にはストア規約も適用され、強行法規が優先します。"
+    ]
+  ],
+  "de": [
+    [
+      "1. Dienst und Geltungsbereich",
+      "Diese Bedingungen gelten für ViewSide Link und die zugehörigen Funktionen von Natchrai (dem „Betreiber“). Dazu gehören QR-Kopplung, Live-Kameraübertragung, Aufnahme und Fernsteuerung, Lupe, gemeinsames Zeichnen und Dateiübertragung zwischen Geräten. Der Umfang hängt von Betriebssystem, App-Version, Gerät und Region ab."
+    ],
+    [
+      "2. Berechtigung und Lizenz",
+      "Sie erhalten eine nicht ausschließliche Nutzungslizenz für eigene oder berechtigt verwendete Geräte. Minderjährige benötigen die gesetzlich erforderliche Zustimmung ihrer gesetzlichen Vertretung zur Nutzung und zum Kauf; gesetzliche Rechte zur Aufhebung bleiben erhalten. Das Umgehen von Kaufberechtigungen, unbefugter Weiterverkauf und Störungen des Dienstes sind untersagt. Gesetzlich erlaubte Handlungen bleiben zulässig."
+    ],
+    [
+      "3. Einwilligung und sichere Kopplung",
+      "Holen Sie vor Aufnahmen, Freigaben und Übertragungen erforderliche Einwilligungen der Betroffenen und Rechteinhaber ein. Heimliche Überwachung, Belästigung, unbefugte Bild- oder Tonaufnahmen, Datenschutzverletzungen und rechtswidrige Dateiübertragungen sind untersagt. Geben Sie QR-Codes und Verbindungsdaten nur vertrauenswürdigen Personen. Diese können Aufnahmen anfordern oder freigegebene Inhalte speichern. Prüfen und beenden Sie die Verbindung nach Gebrauch."
+    ],
+    [
+      "4. Berechtigungen, Speicherung und Übertragung",
+      "Die App fordert je nach Funktion und Betriebssystem Zugriff auf Kamera, Fotos, Medien oder Dateien an. Lokale oder vom gekoppelten Gerät gesendete Aufnahme-, Speicher- oder Übertragungsanfragen können Dateien erzeugen, speichern oder senden. Prüfen Sie Speicherplatz, Ziel, Empfänger und Abschluss und sichern Sie wichtige Dateien separat. Die App ist kein Cloud-Backup oder dauerhafter Archivdienst. Personenbezogene Daten unterliegen der Datenschutzerklärung."
+    ],
+    [
+      "5. Kostenlose Funktionen und Pro",
+      "Grundlegende Kamera-/Viewer-Kopplung, Standardqualität (720p) und Dateiübertragung sind kostenlos. Pro bietet FHD und erweiterte Einstellungen etwa für Serienaufnahmen, Aufnahmeverzögerung, Videodauer, Wasserzeichen und Dateinamen. Für Pro-Einstellungen bei verbundenen Aufnahmen ist die gültige Berechtigung des Kamerageräts maßgeblich; reine Viewer-Geräte benötigen keinen eigenen Pro-Kauf. Prüfen Sie vor dem Kauf die Funktionsbeschreibung Ihrer Version."
+    ],
+    [
+      "6. Produkte, Preise und Zahlung",
+      "Wo verfügbar, kann Pro als monatliches oder jährliches automatisch verlängerndes Abonnement oder als einmaliger Lifetime-Kauf angeboten werden. Verfügbare Produkte, lokale Preise, Steuern, Abrechnungszeiträume und Bedingungen stehen im Kaufdialog und in der Store-Bestätigung. Zahlungen erfolgen über App Store oder Google Play. Ausstehende Genehmigung, Zahlungsfehler oder Probleme bei der Kaufprüfung können den Zugang verzögern."
+    ],
+    [
+      "7. Verlängerung und Kündigung",
+      "Monats- und Jahresabonnements verlängern sich automatisch, sofern sie nicht gekündigt werden. Kündigen Sie in der Aboverwaltung des Kauf-Stores vor dessen Verlängerungstermin und Frist; Apple-Abos müssen mindestens 24 Stunden vor Ende des laufenden Zeitraums gekündigt werden. In der Regel bleibt der Zugang bis zum Ende des bezahlten Zeitraums bestehen. Deinstallation, Trennen oder Nichtnutzung kündigen kein Abo. Preisänderungen unterliegen gesetzlichen sowie storeseitigen Informations- und Zustimmungspflichten."
+    ],
+    [
+      "8. Lifetime-Kauf",
+      "Der einmalige Lifetime-Kauf gewährt fortlaufenden Zugang zu den enthaltenen Pro-Funktionen ohne wiederkehrende Gebühren. Wir wandeln ihn nicht willkürlich in ein Abo um und berechnen dieselbe Berechtigung nicht mehrfach. Er garantiert weder die Lebensdauer eines Geräts noch alle künftigen eigenständigen Produkte oder einen unbegrenzten Dienstbetrieb. Bei Einstellung gelten die nachstehenden Informationspflichten und Schutzrechte zahlender Nutzer."
+    ],
+    [
+      "9. Wiederherstellung und Plattformen",
+      "Käufe unterliegen dem verwendeten Apple- oder Google-Konto und den Store-Regeln. Nach Neuinstallation oder Gerätewechsel können Käufe mit demselben Store-Konto wiederhergestellt oder geprüft werden; Internet und erneute Prüfung können erforderlich sein. Zwischen Apple und Google Play werden Käufe nicht automatisch übertragen oder geteilt. Ablauf, Erstattung oder Widerruf einer Berechtigung können Pro einschränken, kostenlose Standardwerte wiederherstellen oder eine Verbindung beenden."
+    ],
+    [
+      "10. Widerruf, Erstattung und Zahlungsprobleme",
+      "Widerruf und Erstattung richten sich nach geltendem Recht und dem Verfahren des Kauf-Stores. Der Beginn digitaler Inhalte schließt das Widerrufsrecht nicht pauschal ohne gesetzliche Voraussetzungen sowie erforderliche Hinweise und Zustimmung aus. Nutzen Sie für Apple-Käufe Apples Erstattungsverfahren und für Play-Käufe das Play-Verfahren oder kontaktieren Sie uns. Kündigung und Erstattungsantrag sind getrennt. Eine Erstattung kann die Berechtigung beenden. Melden Sie doppelte Zahlungen, fehlende Funktionen oder Vertragswidrigkeit mit Kaufangaben."
+    ],
+    [
+      "11. Betrieb und Sicherheit",
+      "WLAN, Mobilfunk, Datenkosten, Geräteleistung, Wärme, Akku, Speicher sowie Kamera- und Systemgrenzen beeinflussen Verbindung, tatsächliche Auflösung, Verzögerung, Aufnahme und Übertragung. Die FHD-Auswahl garantiert kein FHD-Ergebnis in jeder Umgebung. Die App ersetzt weder medizinische Diagnose noch Notfallversorgung oder sicherheitskritische Überwachung. Betrachten oder erfassen Sie keine Bilder beim Fahren, Bedienen von Maschinen oder in anderen gefährlichen Situationen."
+    ],
+    [
+      "12. Inhalte und geistiges Eigentum",
+      "App, Software und Marken gehören dem Betreiber oder den jeweiligen Rechteinhabern. Rechte an aufgenommenen, erstellten oder übertragenen Inhalten verbleiben bei den jeweiligen Berechtigten; die Nutzung überträgt kein Eigentum an uns. Teilen Sie keine Inhalte, die Urheber-, Bildnis-, Datenschutz- oder andere Rechte verletzen."
+    ],
+    [
+      "13. Updates und Änderungen",
+      "Updates können für Sicherheit, Kompatibilität und Verbesserungen erforderlich sein. Wesentliche Änderungen an Funktionen, Preisen, Dienst oder Bedingungen werden mit Datum vorab in App oder Website angekündigt. Für Bedingungen gelten grundsätzlich mindestens 7 Tage Vorlauf, bei nachteiligen oder wesentlichen Änderungen 30 Tage, einschließlich gesetzlich nötiger Zustimmung. Änderungen gelten erst nach erforderlicher Information und Zustimmung und kürzen bezahlte Rechte nicht rückwirkend. Bei erheblicher Kürzung kostenpflichtiger Funktionen oder Einstellung informieren wir über gesetzliche Abhilfe, einschließlich angemessener Erstattungen nach Restlaufzeit und Kaufbedingungen, und leisten diese."
+    ],
+    [
+      "14. Haftung und Verbraucherrechte",
+      "Ein unterbrechungs- und fehlerfreier Betrieb auf allen Geräten und Netzen ist nicht garantiert. Gesetzliche Leistungs-, Mängel- und Nichterfüllungspflichten bleiben bestehen. Vorsatz, grobe Fahrlässigkeit, zwingende Haftung und gesetzliche Verbraucherrechte auf Widerruf, Erstattung oder Schadensersatz werden nicht ausgeschlossen. Kontaktieren Sie uns zur Klärung; gesetzliche Streitbeilegungsverfahren und zuständige Gerichte bleiben zugänglich."
+    ],
+    [
+      "15. Kontakt und Store-Bedingungen",
+      "Betreiber: Natchrai. Fragen zu Bedingungen, Funktionen, Käufen und Erstattungen: natchrai75@Gmail.com oder Supportseite. Nennen Sie Betriebssystem, App-Version und nötige Bestellkennungen, niemals Passwörter oder vollständige Kartennummern. Für App-Store-Apps gilt Apples Standard-EULA als Lizenzvereinbarung; diese Bedingungen ergänzen die Dienstnutzung. Für Zahlungen und Abos gelten zusätzlich die Store-Bedingungen, vorbehaltlich zwingenden Rechts."
+    ]
+  ],
+  "es": [
+    [
+      "1. Servicio y ámbito",
+      "Estas condiciones se aplican a ViewSide Link y las funciones de Natchrai (el «operador»). Incluyen enlace QR, cámara y visor en directo, capturas, grabación y control remoto, lupa, dibujo compartido y transferencia de archivos entre dispositivos. La disponibilidad depende del sistema, versión, dispositivo y región."
+    ],
+    [
+      "2. Requisitos y licencia",
+      "Recibes una licencia no exclusiva para usar la app en dispositivos propios o autorizados. Los menores deben obtener el consentimiento legalmente necesario de sus representantes para usarla y comprar; se mantienen los derechos legales de anulación. Se prohíbe eludir permisos de compra, la reventa no autorizada y perturbar el servicio, sin limitar actos permitidos por ley."
+    ],
+    [
+      "3. Consentimiento y seguridad",
+      "Obtén los consentimientos necesarios de las personas y titulares de derechos antes de captar, grabar, compartir o transferir. Se prohíben la vigilancia oculta, el acoso, grabaciones sin autorización, invasiones de privacidad y archivos ilegales. Comparte los códigos QR y datos de conexión solo con personas de confianza. La otra persona puede solicitar capturas o grabaciones o guardar contenido compartido. Comprueba la conexión y ciérrala al terminar."
+    ],
+    [
+      "4. Permisos, almacenamiento y archivos",
+      "Se solicitan permisos de cámara, fotos, medios o archivos según la función y el sistema. Las solicitudes locales o del dispositivo enlazado pueden crear, guardar o enviar archivos. Comprueba espacio, destino, destinatario y finalización y conserva copias de los archivos importantes. La app no es un servicio de copia en la nube ni de archivo permanente. Los datos personales se tratan según la Política de privacidad."
+    ],
+    [
+      "5. Funciones gratuitas y Pro",
+      "El enlace básico cámara/visor, la calidad estándar (720p) y la transferencia de archivos son gratuitos. Pro ofrece FHD y ajustes avanzados como capturas consecutivas, retardo, duración de grabación, marcas de agua y nombres de archivo. Los ajustes Pro de captura enlazada dependen del permiso válido del dispositivo cámara; un dispositivo usado solo como visor no necesita otra compra. Consulta las funciones de tu versión antes de comprar."
+    ],
+    [
+      "6. Productos, precios y pago",
+      "Cuando esté disponible, Pro puede ofrecerse como suscripción mensual o anual con renovación automática o compra única de por vida. Los productos, precios locales, impuestos, períodos y condiciones figuran en la compra y confirmación de la tienda. Se cobra mediante App Store o Google Play. La aprobación pendiente, los fallos de pago o de verificación pueden retrasar el acceso."
+    ],
+    [
+      "7. Renovación y cancelación",
+      "Las suscripciones mensuales y anuales se renuevan automáticamente salvo cancelación. Cancela en la gestión de suscripciones de la tienda de compra antes de la fecha y plazo indicados; Apple exige cancelar al menos 24 horas antes del fin del período actual. Normalmente mantienes acceso hasta terminar el período pagado. Desinstalar, desconectar o dejar de usar no cancela. Los cambios de precio siguen la ley y los procedimientos de aviso y consentimiento de la tienda."
+    ],
+    [
+      "8. Compra de por vida",
+      "La compra única permite seguir usando las funciones Pro incluidas sin cuotas recurrentes. No la convertiremos arbitrariamente en suscripción ni cobraremos repetidamente por el mismo derecho. No garantiza la vida del dispositivo, todos los futuros productos independientes ni el funcionamiento perpetuo del servicio. El cierre se rige por los avisos y la protección de usuarios de pago indicados abajo."
+    ],
+    [
+      "9. Restauración y plataformas",
+      "Las compras se rigen por la cuenta Apple o Google y las normas de su tienda. Tras reinstalar o cambiar de dispositivo, restaura o verifica la compra con la misma cuenta de tienda; pueden necesitarse internet y nueva verificación. No hay traslado ni uso compartido automático entre Apple y Google Play. El vencimiento, reembolso o revocación puede limitar Pro, restablecer los valores gratuitos o cerrar una conexión activa."
+    ],
+    [
+      "10. Desistimiento, reembolsos y cobros",
+      "El desistimiento y los reembolsos siguen la ley y los procedimientos de la tienda. El inicio de contenido digital no excluye automáticamente el desistimiento sin cumplir los requisitos legales y avisos o consentimientos necesarios. Para compras Apple usa su proceso de reembolso; para Play, el de Play o contacta al operador. Cancelar y pedir reembolso son acciones distintas. Un reembolso aprobado puede finalizar el acceso. Comunica cobros duplicados, funciones no prestadas o falta de conformidad con los datos de compra."
+    ],
+    [
+      "11. Entorno y seguridad",
+      "La red Wi-Fi o móvil, los costes de datos, rendimiento, calor, batería, espacio y límites de cámara o sistema afectan conexión, resolución real, retraso, capturas, grabaciones y transferencias. Elegir FHD no garantiza FHD en todos los entornos. La app no sustituye diagnóstico médico, emergencias ni vigilancia crítica para la seguridad. No mires ni captures imágenes al conducir, operar maquinaria o en situaciones peligrosas."
+    ],
+    [
+      "12. Contenido y propiedad intelectual",
+      "La app, software y marcas pertenecen al operador o sus titulares. Los derechos del contenido captado, creado o transferido permanecen en sus titulares; usar la app no transmite su propiedad al operador. No compartas contenido que vulnere derechos de autor, imagen, privacidad u otros derechos."
+    ],
+    [
+      "13. Actualizaciones y cambios",
+      "Pueden requerirse actualizaciones por seguridad, compatibilidad y mejoras. Los cambios importantes de funciones, precios, servicio o condiciones se anunciarán previamente con su fecha en la app o web. Las condiciones se avisarán normalmente con al menos 7 días, o 30 si son desfavorables o importantes, recabando el consentimiento exigido por ley. Se aplicarán tras el aviso y consentimiento necesarios, sin reducir retroactivamente derechos pagados. Ante una reducción importante de funciones de pago o cierre, informaremos y aplicaremos los remedios legales, incluidos reembolsos según el tiempo restante y las condiciones de compra."
+    ],
+    [
+      "14. Responsabilidad y derechos",
+      "No se garantiza funcionamiento sin interrupciones ni errores en todos los dispositivos y redes, pero el operador mantiene sus obligaciones legales de prestación, defectos e incumplimiento. No se excluyen el dolo, la negligencia grave, responsabilidades irrenunciables ni los derechos imperativos de desistimiento, reembolso e indemnización. Contacta para intentar resolver conflictos; siguen disponibles los procedimientos legales de resolución y tribunales competentes."
+    ],
+    [
+      "15. Contacto y condiciones de tienda",
+      "Operador: Natchrai. Consultas sobre condiciones, funciones, compras o reembolsos: natchrai75@Gmail.com o soporte. Indica sistema, versión e identificadores de pedido necesarios; no envíes contraseñas ni números completos de tarjeta. La licencia de apps de App Store se rige por el EULA estándar de Apple; estas condiciones complementan el servicio. Se aplican también las condiciones de pago y suscripción de la tienda, con prioridad de la ley imperativa."
+    ]
+  ],
+  "fr": [
+    [
+      "1. Service et champ d’application",
+      "Ces conditions s’appliquent à ViewSide Link et aux fonctions fournies par Natchrai (l’« opérateur ») : association QR, partage caméra/écran en direct, photos, enregistrement et commandes à distance, loupe, dessin partagé et transfert de fichiers entre appareils. La disponibilité dépend du système, de la version, de l’appareil et de la région."
+    ],
+    [
+      "2. Conditions d’accès et licence",
+      "Vous bénéficiez d’une licence non exclusive sur les appareils que vous possédez ou êtes autorisé à utiliser. Les mineurs doivent obtenir l’accord du représentant légal lorsque la loi l’exige pour l’usage et les achats ; les droits légaux d’annulation sont préservés. Le contournement des droits d’achat, la revente non autorisée et la perturbation du service sont interdits, sans limiter les actes autorisés par la loi."
+    ],
+    [
+      "3. Consentement et sécurité",
+      "Obtenez les consentements nécessaires des personnes et ayants droit avant de capturer, enregistrer, partager ou transférer. Surveillance clandestine, harcèlement, enregistrement non autorisé, atteinte à la vie privée et transfert illicite sont interdits. Ne partagez les codes QR et informations de connexion qu’avec des personnes de confiance. L’appareil associé peut demander une capture ou un enregistrement ou sauvegarder le contenu partagé. Vérifiez la connexion et fermez-la après utilisation."
+    ],
+    [
+      "4. Autorisations, stockage et fichiers",
+      "L’app demande les autorisations caméra, photos, médias ou fichiers nécessaires à la fonction et au système. Les demandes locales ou de l’appareil associé peuvent créer, enregistrer ou envoyer des fichiers. Vérifiez l’espace, la destination, le destinataire et la fin du transfert ; sauvegardez séparément les fichiers importants. L’app n’est pas un service de sauvegarde cloud ni d’archivage permanent. Les données personnelles relèvent de la Politique de confidentialité."
+    ],
+    [
+      "5. Fonctions gratuites et Pro",
+      "L’association caméra/écran de base, la qualité standard (720p) et le transfert de fichiers sont gratuits. Pro propose le FHD et des réglages avancés : prises successives, délai, durée d’enregistrement, filigranes et noms de fichiers. Les réglages Pro de capture connectée dépendent du droit valide de l’appareil caméra ; un appareil utilisé uniquement comme écran n’a pas besoin d’achat Pro distinct. Consultez les fonctions de votre version avant l’achat."
+    ],
+    [
+      "6. Produits, prix et paiement",
+      "Selon la disponibilité, Pro peut être proposé en abonnement mensuel ou annuel à renouvellement automatique ou en achat unique à vie. Les produits, prix locaux, taxes, périodes et conditions figurent dans l’écran d’achat et la confirmation de la boutique. Le paiement passe par l’App Store ou Google Play. Une approbation en attente, un échec de paiement ou de vérification peut retarder l’accès."
+    ],
+    [
+      "7. Renouvellement et résiliation",
+      "Les abonnements mensuels et annuels se renouvellent automatiquement sauf résiliation. Résiliez dans la gestion des abonnements de la boutique d’achat avant la date et le délai indiqués ; Apple impose au moins 24 heures avant la fin de la période en cours. L’accès reste normalement disponible jusqu’à la fin de la période payée. Désinstaller, déconnecter ou cesser l’utilisation ne résilie pas l’abonnement. Les modifications de prix suivent la loi et les procédures d’information et de consentement de la boutique."
+    ],
+    [
+      "8. Achat à vie",
+      "L’achat unique donne un accès continu aux fonctions Pro incluses sans facturation récurrente. Nous ne le transformerons pas arbitrairement en abonnement et ne refacturerons pas le même droit. Il ne garantit ni la durée de vie d’un appareil, ni tous les futurs produits distincts, ni une exploitation perpétuelle. Une fermeture est soumise aux préavis et protections des utilisateurs payants ci-dessous."
+    ],
+    [
+      "9. Restauration et plateformes",
+      "Les achats suivent les règles du compte Apple ou Google et de sa boutique. Après réinstallation ou changement d’appareil, utilisez la restauration ou la vérification avec le même compte de boutique ; internet et une nouvelle vérification peuvent être nécessaires. Les droits ne sont pas automatiquement transférés ou partagés entre Apple et Google Play. Expiration, remboursement ou révocation peuvent limiter Pro, rétablir les réglages gratuits ou interrompre une connexion."
+    ],
+    [
+      "10. Rétractation, remboursement et facturation",
+      "La rétractation et les remboursements suivent la loi applicable et les procédures de la boutique. Le début de fourniture d’un contenu numérique ne supprime pas automatiquement la rétractation sans respecter les conditions légales et les informations ou consentements requis. Utilisez la procédure Apple pour ses achats, celle de Play ou contactez l’opérateur pour Google Play. Résiliation et demande de remboursement sont distinctes. Un remboursement accordé peut mettre fin aux droits. Signalez les doubles débits, fonctions non fournies ou défauts de conformité avec les détails d’achat."
+    ],
+    [
+      "11. Environnement et sécurité",
+      "Réseaux Wi-Fi ou mobiles, frais de données, performances, chaleur, batterie, stockage et limites caméra ou système influent sur connexion, résolution réelle, délai, capture, enregistrement et transfert. Le choix FHD ne garantit pas ce résultat partout. L’app ne remplace ni diagnostic médical, ni intervention d’urgence, ni surveillance critique pour la sécurité. Ne consultez ni ne capturez d’images en conduisant, en utilisant des machines ou en situation dangereuse."
+    ],
+    [
+      "12. Contenus et propriété intellectuelle",
+      "L’app, les logiciels et les marques appartiennent à l’opérateur ou aux titulaires concernés. Les droits sur les contenus capturés, créés ou transférés restent à leurs titulaires ; l’usage ne transfère pas leur propriété à l’opérateur. Ne partagez aucun contenu portant atteinte au droit d’auteur, à l’image, à la vie privée ou à d’autres droits."
+    ],
+    [
+      "13. Mises à jour et modifications",
+      "Des mises à jour peuvent être nécessaires pour la sécurité, la compatibilité et les améliorations. Les modifications importantes des fonctions, prix, service ou conditions sont annoncées à l’avance avec leur date dans l’app ou sur le site. Les conditions font normalement l’objet d’un préavis d’au moins 7 jours, ou 30 pour les changements défavorables ou importants, avec le consentement légalement requis. Elles s’appliquent après les formalités nécessaires sans réduire rétroactivement les droits payés. En cas de réduction substantielle de fonctions payantes ou de fermeture, nous expliquerons et appliquerons les recours légaux, notamment les remboursements selon la durée restante et les conditions d’achat."
+    ],
+    [
+      "14. Responsabilité et droits des consommateurs",
+      "Le fonctionnement sans interruption ni erreur sur tout appareil et réseau n’est pas garanti, mais les obligations légales de prestation, de conformité et d’inexécution subsistent. Ces conditions n’excluent ni faute intentionnelle, ni faute lourde, ni responsabilité impérative, ni droits légaux de rétractation, remboursement ou indemnisation. Contactez-nous pour tenter une résolution ; les voies légales de règlement des litiges et les tribunaux compétents restent accessibles."
+    ],
+    [
+      "15. Contact et conditions des boutiques",
+      "Opérateur : Natchrai. Questions sur conditions, fonctions, achats ou remboursements : natchrai75@Gmail.com ou page d’assistance. Précisez système, version et identifiants de commande nécessaires, jamais de mot de passe ni de numéro complet de carte. La licence des apps App Store relève du contrat standard Apple (EULA) ; ces conditions complètent le service. Les conditions de la boutique régissent aussi paiement et abonnement, sous réserve du droit impératif."
+    ]
+  ],
+  "ar": [
+    [
+      "1. الخدمة ونطاق التطبيق",
+      "تسري هذه الشروط على ViewSide Link وميزاته المقدمة من Natchrai («المشغّل»). تشمل الميزات الاقتران برمز QR ومشاركة الكاميرا والعرض المباشر والتصوير والتسجيل والتحكم عن بُعد والمكبّر والرسم المشترك ونقل الملفات بين الأجهزة. يختلف التوفر حسب النظام وإصدار التطبيق والجهاز والمنطقة."
+    ],
+    [
+      "2. الأهلية والترخيص",
+      "يُمنح لك ترخيص غير حصري لاستخدام التطبيق على الأجهزة التي تملكها أو يحق لك استخدامها. يجب على القاصرين الحصول على موافقة الولي اللازمة قانوناً للاستخدام والشراء، مع حفظ حقوق إلغاء العقود القانونية. يُحظر تجاوز صلاحيات الشراء وإعادة البيع غير المصرح بها وتعطيل الخدمة، دون تقييد الأفعال المسموح بها قانوناً."
+    ],
+    [
+      "3. الموافقة وأمان الاقتران",
+      "احصل على الموافقات اللازمة من الأشخاص وأصحاب الحقوق قبل التصوير أو التسجيل أو المشاركة أو النقل. يُحظر التجسس الخفي والمضايقة والتسجيل دون إذن وانتهاك الخصوصية ونقل محتوى غير قانوني. شارك رموز QR وبيانات الاتصال مع أشخاص موثوقين فقط. يمكن للطرف المقترن طلب التصوير أو التسجيل أو حفظ المحتوى المشترك؛ تحقق من الاتصال وأنهِه بعد الاستخدام."
+    ],
+    [
+      "4. الأذونات والتخزين ونقل الملفات",
+      "يطلب التطبيق أذونات الكاميرا والصور والوسائط والملفات حسب حاجة الميزة والنظام. قد تؤدي طلبات التصوير أو التسجيل أو الحفظ أو النقل محلياً أو من الجهاز المقترن إلى إنشاء الملفات أو حفظها أو إرسالها. تحقق من المساحة والوجهة والمستلم واكتمال العملية واحتفظ بنسخة مستقلة للملفات المهمة. التطبيق ليس خدمة نسخ احتياطي سحابي أو تخزين دائم. تخضع البيانات الشخصية لسياسة الخصوصية."
+    ],
+    [
+      "5. الميزات المجانية وPro",
+      "الاقتران الأساسي للكاميرا والعرض والجودة القياسية (720p) ونقل الملفات مجانية. يتيح Pro اختيار FHD وإعدادات متقدمة للتصوير المتتابع وتأخير التصوير ومدة التسجيل والعلامات المائية وأسماء الملفات. تعتمد إعدادات Pro للتصوير المتصل على صلاحية الشراء في جهاز الكاميرا؛ لا يحتاج جهاز العرض فقط إلى شراء منفصل. راجع وصف ميزات إصدارك قبل الشراء."
+    ],
+    [
+      "6. المنتجات والأسعار والدفع",
+      "حيثما يتوفر البيع، قد يُعرض Pro باشتراك شهري أو سنوي يتجدد تلقائياً أو بشراء واحد مدى الحياة. تُعرض المنتجات والأسعار المحلية والضرائب ودورات الفوترة والشروط في شاشة الشراء وتأكيد المتجر. يُعالج الدفع عبر App Store أو Google Play. قد يتأخر الوصول عند انتظار الموافقة أو فشل الدفع أو التحقق من الشراء."
+    ],
+    [
+      "7. التجديد والإلغاء",
+      "تتجدد الاشتراكات الشهرية والسنوية تلقائياً ما لم تُلغَ. ألغِ عبر إدارة اشتراكات متجر الشراء قبل موعد التجديد والمهلة المعروضة؛ تتطلب اشتراكات Apple الإلغاء قبل نهاية الفترة الحالية بـ24 ساعة على الأقل. يستمر الوصول عادة حتى نهاية المدة المدفوعة. حذف التطبيق أو قطع الاتصال أو التوقف عن الاستخدام لا يلغي الاشتراك. تتبع تغييرات الأسعار القانون وإجراءات إخطار وموافقة المتجر."
+    ],
+    [
+      "8. الشراء مدى الحياة",
+      "يمنح الشراء الواحد وصولاً مستمراً إلى ميزات Pro المشمولة دون رسوم دورية. لن نحوله تعسفياً إلى اشتراك أو نكرر الرسوم على الحق نفسه. لا يضمن عمر الجهاز أو جميع المنتجات المستقلة المستقبلية أو تشغيل الخدمة إلى الأبد. يخضع إيقاف الخدمة للإخطار وحماية المستخدمين الدافعين الموضحين أدناه."
+    ],
+    [
+      "9. استعادة المشتريات والمنصات",
+      "تخضع المشتريات لحساب Apple أو Google المستخدم وقواعد متجره. بعد إعادة التثبيت أو تغيير الجهاز، استخدم الاستعادة أو التحقق بالحساب نفسه في المتجر؛ قد يلزم الإنترنت وإعادة التحقق. لا تنتقل الحقوق أو تُشارك تلقائياً بين Apple وGoogle Play. قد يؤدي الانتهاء أو رد المبلغ أو سحب الحق إلى تقييد Pro أو إعادة الإعدادات المجانية أو إنهاء اتصال قائم."
+    ],
+    [
+      "10. العدول ورد المبالغ ومشكلات الدفع",
+      "تخضع حقوق العدول ورد المبلغ للقانون وإجراءات متجر الشراء. بدء تقديم المحتوى الرقمي لا يسقط حق العدول تلقائياً دون استيفاء المتطلبات القانونية والإخطارات أو الموافقات اللازمة. استخدم إجراء Apple لمشترياتها وإجراء Play أو تواصل مع المشغّل لمشتريات Google Play. الإلغاء وطلب الرد إجراءان منفصلان، وقد ينتهي حق الاستخدام بعد الموافقة على الرد. تواصل مع تفاصيل الشراء عند تكرار الرسوم أو عدم توفير الميزات أو عدم المطابقة."
+    ],
+    [
+      "11. بيئة التشغيل والسلامة",
+      "قد تؤثر شبكة Wi-Fi أو الهاتف وتكاليف البيانات وأداء الجهاز والحرارة والبطارية والتخزين وحدود الكاميرا والنظام على الاتصال والدقة الفعلية والتأخير والتصوير والتسجيل والنقل. اختيار FHD لا يضمن نتيجة FHD في كل بيئة. لا يحل التطبيق محل التشخيص الطبي أو الطوارئ أو معدات المراقبة الحرجة للسلامة. لا تشاهد الشاشة أو تلتقط الصور أثناء القيادة أو تشغيل الآلات أو في ظروف خطرة."
+    ],
+    [
+      "12. المحتوى والملكية الفكرية",
+      "تعود حقوق التطبيق والبرمجيات والعلامات إلى المشغّل أو أصحابها. تبقى حقوق المحتوى الذي تصوره أو تنشئه أو تنقله لأصحابها، ولا ينقل استخدام التطبيق ملكيتها إلى المشغّل. لا تشارك محتوى ينتهك حقوق المؤلف أو الصورة أو الخصوصية أو غيرها."
+    ],
+    [
+      "13. التحديثات والتغييرات",
+      "قد تلزم تحديثات للأمان والتوافق والتحسين. نعلن مسبقاً عن التغييرات المهمة للميزات أو الأسعار أو الخدمة أو الشروط مع تاريخها عبر التطبيق أو الموقع. يكون إخطار تعديل الشروط عادة قبل 7 أيام على الأقل، و30 يوماً للتغييرات المهمة أو الضارة، مع الموافقة المطلوبة قانوناً. تُطبق التعديلات بعد الإجراءات اللازمة ولا تقلص الحقوق المدفوعة بأثر رجعي. عند تقليص جوهري للميزات المدفوعة أو إنهاء الخدمة نوضح وننفذ سبل الإنصاف القانونية، بما فيها رد المبالغ بحسب المدة المتبقية وشروط الشراء."
+    ],
+    [
+      "14. المسؤولية وحقوق المستهلك",
+      "لا نضمن التشغيل دون انقطاع أو خطأ على كل جهاز وشبكة، لكن تبقى التزامات المشغّل القانونية بتقديم الخدمة ومعالجة العيوب وعدم التنفيذ. لا تُستبعد مسؤولية التعمد أو الإهمال الجسيم أو المسؤولية غير القابلة للاستبعاد قانوناً، ولا حقوق المستهلك الإلزامية في العدول والرد والتعويض. تواصل معنا لمحاولة حل النزاع، مع بقاء إجراءات تسوية النزاعات والمحاكم المختصة متاحة وفق القانون."
+    ],
+    [
+      "15. التواصل وشروط المتاجر",
+      "المشغّل: Natchrai. للاستفسار عن الشروط والميزات والشراء والرد: natchrai75@Gmail.com أو صفحة الدعم. اذكر النظام وإصدار التطبيق ومعرّفات الطلب اللازمة، ولا ترسل كلمات مرور أو أرقام بطاقات كاملة. يحكم ترخيص تطبيقات App Store اتفاق Apple القياسي للمستخدم النهائي (EULA)، وتكمل هذه الشروط شروط الخدمة. تطبق أيضاً شروط المتجر للدفع والاشتراك مع أولوية القانون الإلزامي."
+    ]
+  ]
+};
+const UPDATED = {
+  "ko": "최종 업데이트: 2026년 12월 13일",
+  "en": "Last updated: December 13, 2026",
+  "ja": "最終更新：2026年12月13日",
+  "de": "Zuletzt aktualisiert: 13. Dezember 2026",
+  "es": "Última actualización: 13 de diciembre de 2026",
+  "fr": "Dernière mise à jour : 13 décembre 2026",
+  "ar": "آخر تحديث: 13 ديسمبر 2026"
+};
 const COMMON = {
   "en": {
     "home": "Home",
@@ -453,7 +909,98 @@ const COMMON = {
   }
 };
 const LANG_NAMES = {"en": "English", "ko": "한국어", "ja": "日本語", "ar": "العربية", "de": "Deutsch", "es": "Español", "fr": "Français"};
-const NOTICE = {"en": "ViewSide Link is currently provided as a free testing/open test service. Based on testing results and user feedback, some features may be added, changed, or separated as Pro features in the future, and in-app purchases may be introduced. Any paid feature will be clearly shown before purchase, and payments will be processed through the official app market payment system.", "ko": "ViewSide Link는 현재 무료 테스트/오픈 테스트 형태로 제공되고 있습니다. 향후 테스트 결과와 사용자 의견을 반영해 일부 기능이 추가, 변경되거나 Pro 기능으로 분리될 수 있으며, 인앱결제가 도입될 수 있습니다. 유료 기능은 구매 전 가격과 조건을 명확히 안내하며, 결제는 각 앱 마켓의 공식 결제 시스템을 통해 처리됩니다.", "ja": "ViewSide Linkは現在、無料テスト／オープンテストとして提供されています。今後、テスト結果やユーザーのフィードバックを反映し、一部機能が追加・変更されたり、Pro機能として分離されたり、アプリ内課金が導入される場合があります。有料機能は購入前に価格と条件を明確に表示し、決済は各アプリマーケットの公式決済システムを通じて処理されます。", "ar": "يُقدَّم ViewSide Link حاليًا كخدمة اختبار مجانية/اختبار مفتوح. وبناءً على نتائج الاختبار وملاحظات المستخدمين، قد تتم إضافة بعض الميزات أو تغييرها أو فصلها كميزات Pro في المستقبل، وقد يتم تقديم عمليات شراء داخل التطبيق. سيتم توضيح سعر وشروط أي ميزة مدفوعة قبل الشراء، وستتم معالجة المدفوعات من خلال نظام الدفع الرسمي لمتجر التطبيق.", "de": "ViewSide Link wird derzeit als kostenloser Test-/Open-Test-Dienst bereitgestellt. Auf Grundlage der Testergebnisse und des Nutzerfeedbacks können künftig einige Funktionen ergänzt, geändert oder als Pro-Funktionen getrennt werden; außerdem können In-App-Käufe eingeführt werden. Kostenpflichtige Funktionen werden vor dem Kauf klar mit Preis und Bedingungen angezeigt, und Zahlungen werden über das offizielle Zahlungssystem des jeweiligen App-Marktplatzes abgewickelt.", "es": "ViewSide Link se ofrece actualmente como servicio gratuito de prueba/prueba abierta. Según los resultados de las pruebas y los comentarios de los usuarios, algunas funciones podrán añadirse, modificarse o separarse como funciones Pro en el futuro, y podrán introducirse compras dentro de la app. Cualquier función de pago mostrará claramente su precio y condiciones antes de la compra, y los pagos se procesarán mediante el sistema oficial de pago de cada tienda de apps.", "fr": "ViewSide Link est actuellement proposé comme service gratuit de test/test ouvert. Selon les résultats des tests et les retours des utilisateurs, certaines fonctionnalités pourront être ajoutées, modifiées ou séparées en fonctionnalités Pro à l’avenir, et des achats intégrés pourront être introduits. Toute fonctionnalité payante affichera clairement son prix et ses conditions avant l’achat, et les paiements seront traités via le système de paiement officiel de chaque boutique d’applications."};
+const NOTICE = {
+  "ko": "Pro 구매 가능 여부와 제공 기능은 지역·스토어·앱 버전에 따라 다릅니다. 결제 전 실제 상품과 가격을 확인하세요. 자동 갱신 구독은 앱을 삭제해도 해지되지 않으며, 연결 촬영의 Pro 권한은 카메라 기기를 기준으로 합니다.",
+  "en": "Pro availability and features vary by region, store and app version. Check the actual product and price before paying. Uninstalling does not cancel an auto-renewing subscription. Pro access for connected capture is based on the camera device.",
+  "ja": "Proの販売・機能は地域、ストア、バージョンにより異なります。決済前に商品と価格をご確認ください。アプリ削除では自動更新購読は解約されません。接続撮影のPro権限はカメラ側端末が基準です。",
+  "de": "Pro-Verfügbarkeit und Funktionen hängen von Region, Store und App-Version ab. Prüfen Sie Produkt und Preis vor der Zahlung. Deinstallation kündigt kein automatisch verlängerndes Abo. Bei verbundenen Aufnahmen zählt die Pro-Berechtigung des Kamerageräts.",
+  "es": "Pro y sus funciones varían según región, tienda y versión. Comprueba producto y precio antes de pagar. Desinstalar no cancela una suscripción automática. En capturas enlazadas, el permiso Pro depende del dispositivo cámara.",
+  "fr": "Pro et ses fonctions varient selon région, boutique et version. Vérifiez produit et prix avant paiement. Désinstaller ne résilie pas un abonnement automatique. Pour la capture connectée, le droit Pro dépend de l’appareil caméra.",
+  "ar": "يختلف توفر Pro وميزاته حسب المنطقة والمتجر والإصدار. تحقق من المنتج والسعر قبل الدفع. حذف التطبيق لا يلغي الاشتراك المتجدد تلقائياً. تعتمد صلاحية Pro للتصوير المتصل على جهاز الكاميرا."
+};
+const RESOURCE_LABELS = {
+  "ko": [
+    "개인정보처리방침",
+    "Apple 구독 관리",
+    "Google Play 구독 관리",
+    "Apple 환불 요청",
+    "Google Play 환불 안내",
+    "지원 페이지",
+    "이메일 문의",
+    "Apple 표준 EULA"
+  ],
+  "en": [
+    "Privacy Policy",
+    "Apple subscription management",
+    "Google Play subscription management",
+    "Apple refund request",
+    "Google Play refunds",
+    "Support",
+    "Email support",
+    "Apple Standard EULA"
+  ],
+  "ja": [
+    "プライバシーポリシー",
+    "Appleの購読管理",
+    "Google Playの購読管理",
+    "Appleの返金申請",
+    "Google Playの返金案内",
+    "サポート",
+    "メールで問い合わせ",
+    "Apple標準EULA"
+  ],
+  "de": [
+    "Datenschutzerklärung",
+    "Apple-Abos verwalten",
+    "Google-Play-Abos verwalten",
+    "Apple-Erstattung",
+    "Google-Play-Erstattungen",
+    "Support",
+    "E-Mail-Kontakt",
+    "Apple Standard-EULA"
+  ],
+  "es": [
+    "Política de privacidad",
+    "Gestionar suscripción Apple",
+    "Gestionar suscripción Google Play",
+    "Solicitar reembolso Apple",
+    "Reembolsos Google Play",
+    "Soporte",
+    "Contacto por correo",
+    "EULA estándar de Apple"
+  ],
+  "fr": [
+    "Politique de confidentialité",
+    "Gérer l’abonnement Apple",
+    "Gérer l’abonnement Google Play",
+    "Demander un remboursement Apple",
+    "Remboursements Google Play",
+    "Assistance",
+    "Contact par e-mail",
+    "EULA standard Apple"
+  ],
+  "ar": [
+    "سياسة الخصوصية",
+    "إدارة اشتراك Apple",
+    "إدارة اشتراك Google Play",
+    "طلب رد من Apple",
+    "إرشادات رد Google Play",
+    "الدعم",
+    "التواصل بالبريد",
+    "اتفاق Apple القياسي"
+  ]
+};
+const RESOURCE_URLS = [
+  "./privacy.html",
+  "https://support.apple.com/118428",
+  "https://support.google.com/googleplay/answer/7018481",
+  "https://support.apple.com/118223",
+  "https://support.google.com/googleplay/answer/2479637",
+  "./support.html",
+  "mailto:natchrai75@Gmail.com",
+  "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+];
+const SECTION_RESOURCES = { 3: [0], 6: [1, 2], 9: [3, 4], 14: [5, 6, 7] };
 const DEFAULT_LANG = "en";
 const RTL_LANGS = new Set(["ar"]);
 
@@ -482,7 +1029,7 @@ function render(lang) {
 
   const content = document.getElementById("content");
   content.innerHTML = "";
-  SECTIONS[lang].forEach(([heading, body]) => {
+  SECTIONS[lang].forEach(([heading, body], index) => {
     const section = document.createElement("section");
     section.className = "policy-section";
     const h2 = document.createElement("h2");
@@ -491,6 +1038,18 @@ function render(lang) {
     p.textContent = body;
     section.appendChild(h2);
     section.appendChild(p);
+    if (SECTION_RESOURCES[index]) {
+      const links = document.createElement("p");
+      links.className = "policy-resources";
+      SECTION_RESOURCES[index].forEach((resource, position) => {
+        if (position) links.appendChild(document.createTextNode(" · "));
+        const link = document.createElement("a");
+        link.href = RESOURCE_URLS[resource];
+        link.textContent = RESOURCE_LABELS[lang][resource];
+        links.appendChild(link);
+      });
+      section.appendChild(links);
+    }
     content.appendChild(section);
   });
 

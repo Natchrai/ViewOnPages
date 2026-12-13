@@ -186,6 +186,11 @@ section.policy-section:last-child{border-bottom:0}
   font-weight:620;
   letter-spacing:-.03em;
 }
+.policy-section h2{margin:0 0 14px;font-size:clamp(21px,2.1vw,28px);line-height:1.35;letter-spacing:-.035em}
+.policy-section p{margin:0;max-width:860px;color:rgba(202,224,240,.94);font-size:16.5px;line-height:1.9;overflow-wrap:anywhere}
+.policy-section .policy-resources{margin-top:16px;font-size:14px}
+.policy-resources a{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.policy-resources a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 .back-row{margin-top:34px}
 .back-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(66,223,255,.12);font-weight:900;color:white}
 .footer{
@@ -375,8 +380,507 @@ html[dir="rtl"] .language-option:hover{transform:translateX(-2px)}
 const PAGE_KEY = "support";
 const TITLES = {"en": "Support", "ko": "지원", "ja": "サポート", "ar": "الدعم", "de": "Support", "es": "Soporte", "fr": "Assistance"};
 const INTROS = {"en": "Need help with ViewSide Link? Check the items below or contact us.", "ko": "ViewSide Link 사용 중 도움이 필요하면 아래 내용을 확인하거나 문의해 주세요.", "ja": "ViewSide Linkの使用中にサポートが必要な場合は、以下の内容をご確認いただくか、お問い合わせください。", "ar": "إذا كنت بحاجة إلى مساعدة في استخدام ViewSide Link، تحقق من العناصر أدناه أو تواصل معنا.", "de": "Benötigen Sie Hilfe mit ViewSide Link? Lesen Sie die folgenden Hinweise oder kontaktieren Sie uns.", "es": "¿Necesitas ayuda con ViewSide Link? Revisa los puntos siguientes o contáctanos.", "fr": "Besoin d’aide avec ViewSide Link ? Consultez les éléments ci-dessous ou contactez-nous."};
-const SECTIONS = {"en": [["1. Connection checklist", "Make sure both devices are connected to the same Wi‑Fi, allow camera permission, create the QR code on the Camera device, then scan it on the Viewer device."], ["2. QR scan does not work", "Check camera permission, screen brightness, focus, and distance from the QR code. If the QR code has expired or the connection does not start, create a new QR code and try again."], ["3. Viewer screen is delayed or unclear", "After connection, ViewSide Link may need a short time to adjust image quality based on network speed and device performance. If the screen is delayed or unclear, try a lower quality setting, move closer to the Wi‑Fi router, or close heavy apps running in the background."], ["4. Magnifier mode", "Magnifier mode can be used without connecting two devices. It is useful for small text, part numbers, small objects, and close-up checking."], ["5. Open test and feedback", "ViewSide Link is currently provided as a free testing/open test service. Based on testing results and user feedback, some features may be added, changed, or separated as Pro features in the future, and in-app purchases may be introduced. Any paid feature will be clearly shown before purchase, and payments will be processed through the official app market payment system."], ["6. Contact email", "Email: natchrai75@Gmail.com"]], "ko": [["1. 연결 전 확인", "두 기기가 같은 Wi‑Fi에 연결되어 있는지 확인하고, 카메라 권한을 허용해 주세요. Camera 기기에서 QR 코드를 생성한 뒤 Viewer 기기에서 QR 코드를 스캔하면 연결할 수 있습니다."], ["2. QR 스캔이 되지 않는 경우", "카메라 권한, 화면 밝기, 초점, QR 코드와의 거리를 확인해 주세요. QR 코드가 만료되었거나 연결이 시작되지 않으면 새 QR 코드를 생성해 다시 시도해 주세요."], ["3. Viewer 화면이 느리거나 선명하지 않은 경우", "연결 후에는 네트워크 속도와 기기 성능을 고려해 화질을 조정하는 시간이 잠시 필요할 수 있습니다. 화면이 지연되거나 선명하지 않으면 낮은 화질을 선택하거나, Wi‑Fi 공유기 가까이에서 사용하거나, 백그라운드의 무거운 앱을 종료해 주세요."], ["4. 돋보기 모드", "돋보기 모드는 두 기기를 연결하지 않아도 사용할 수 있습니다. 작은 글씨, 부품 번호, 작은 물체, 가까운 거리 확인에 사용할 수 있습니다."], ["5. 오픈 테스트와 사용자 의견", "ViewSide Link는 현재 무료 테스트/오픈 테스트 형태로 제공되고 있습니다. 향후 테스트 결과와 사용자 의견을 반영해 일부 기능이 추가, 변경되거나 Pro 기능으로 분리될 수 있으며, 인앱결제가 도입될 수 있습니다. 유료 기능은 구매 전 가격과 조건을 명확히 안내하며, 결제는 각 앱 마켓의 공식 결제 시스템을 통해 처리됩니다."], ["6. 문의 이메일", "이메일: natchrai75@Gmail.com"]], "ja": [["1. 接続前の確認", "2台の端末が同じWi‑Fiに接続され、カメラ権限が許可されていることを確認してください。Camera端末でQRコードを作成し、Viewer端末でスキャンします。"], ["2. QRスキャンができない場合", "カメラ権限、画面の明るさ、焦点、QRコードとの距離を確認してください。接続できない場合は新しいQRコードを作成してください。"], ["3. Viewer画面が遅い・不鮮明な場合", "接続後、ネットワーク速度と端末性能に応じて画質調整に短い時間が必要な場合があります。低い画質設定やWi‑Fiルーター付近での利用を試してください。"], ["4. 拡大鏡モード", "拡大鏡モードは2台の端末を接続しなくても使用できます。小さな文字や部品番号、小物の確認に便利です。"], ["5. オープンテストとフィードバック", "ViewSide Linkは現在、無料テスト／オープンテストとして提供されています。今後、テスト結果やユーザーのフィードバックを反映し、一部機能が追加・変更されたり、Pro機能として分離されたり、アプリ内課金が導入される場合があります。有料機能は購入前に価格と条件を明確に表示し、決済は各アプリマーケットの公式決済システムを通じて処理されます。"], ["6. お問い合わせメール", "メール: natchrai75@Gmail.com"]], "ar": [["1. قائمة تحقق الاتصال", "تأكد من اتصال الجهازين بنفس Wi‑Fi والسماح بالكاميرا. أنشئ رمز QR على جهاز Camera ثم امسحه على جهاز Viewer."], ["2. إذا لم يعمل مسح QR", "تحقق من صلاحية الكاميرا وسطوع الشاشة والتركيز والمسافة. إذا لم يبدأ الاتصال، أنشئ رمز QR جديداً."], ["3. إذا كانت شاشة Viewer متأخرة أو غير واضحة", "بعد الاتصال قد يحتاج ViewSide Link وقتاً قصيراً لضبط جودة الصورة حسب سرعة الشبكة وأداء الجهاز. جرّب جودة أقل أو الاقتراب من جهاز التوجيه."], ["4. وضع المكبّر", "يمكن استخدام وضع المكبّر دون ربط جهازين، وهو مفيد للنصوص الصغيرة وأرقام القطع والأشياء الصغيرة."], ["5. الاختبار المفتوح والملاحظات", "يُقدَّم ViewSide Link حاليًا كخدمة اختبار مجانية/اختبار مفتوح. وبناءً على نتائج الاختبار وملاحظات المستخدمين، قد تتم إضافة بعض الميزات أو تغييرها أو فصلها كميزات Pro في المستقبل، وقد يتم تقديم عمليات شراء داخل التطبيق. سيتم توضيح سعر وشروط أي ميزة مدفوعة قبل الشراء، وستتم معالجة المدفوعات من خلال نظام الدفع الرسمي لمتجر التطبيق."], ["6. بريد التواصل", "البريد الإلكتروني: natchrai75@Gmail.com"]], "de": [["1. Verbindungs-Checkliste", "Make sure both devices are connected to the same Wi‑Fi, allow camera permission, create the QR code on the Camera device, then scan it on the Viewer device."], ["2. QR-Scan funktioniert nicht", "Check camera permission, screen brightness, focus, and distance from the QR code. If the QR code has expired or the connection does not start, create a new QR code and try again."], ["3. Viewer-Bild ist verzögert oder unscharf", "After connection, ViewSide Link may need a short time to adjust image quality based on network speed and device performance. If the screen is delayed or unclear, try a lower quality setting, move closer to the Wi‑Fi router, or close heavy apps running in the background."], ["4. Lupe-Modus", "Magnifier mode can be used without connecting two devices. It is useful for small text, part numbers, small objects, and close-up checking."], ["5. Open Test und Feedback", "ViewSide Link wird derzeit als kostenloser Test-/Open-Test-Dienst bereitgestellt. Auf Grundlage der Testergebnisse und des Nutzerfeedbacks können künftig einige Funktionen ergänzt, geändert oder als Pro-Funktionen getrennt werden; außerdem können In-App-Käufe eingeführt werden. Kostenpflichtige Funktionen werden vor dem Kauf klar mit Preis und Bedingungen angezeigt, und Zahlungen werden über das offizielle Zahlungssystem des jeweiligen App-Marktplatzes abgewickelt."], ["6. Kontakt-E-Mail", "Email: natchrai75@Gmail.com"]], "es": [["1. Lista de conexión", "Make sure both devices are connected to the same Wi‑Fi, allow camera permission, create the QR code on the Camera device, then scan it on the Viewer device."], ["2. El escaneo QR no funciona", "Check camera permission, screen brightness, focus, and distance from the QR code. If the QR code has expired or the connection does not start, create a new QR code and try again."], ["3. La pantalla Viewer se retrasa o no es clara", "After connection, ViewSide Link may need a short time to adjust image quality based on network speed and device performance. If the screen is delayed or unclear, try a lower quality setting, move closer to the Wi‑Fi router, or close heavy apps running in the background."], ["4. Modo lupa", "Magnifier mode can be used without connecting two devices. It is useful for small text, part numbers, small objects, and close-up checking."], ["5. Prueba abierta y comentarios", "ViewSide Link se ofrece actualmente como servicio gratuito de prueba/prueba abierta. Según los resultados de las pruebas y los comentarios de los usuarios, algunas funciones podrán añadirse, modificarse o separarse como funciones Pro en el futuro, y podrán introducirse compras dentro de la app. Cualquier función de pago mostrará claramente su precio y condiciones antes de la compra, y los pagos se procesarán mediante el sistema oficial de pago de cada tienda de apps."], ["6. Correo de contacto", "Email: natchrai75@Gmail.com"]], "fr": [["1. Liste de vérification de connexion", "Make sure both devices are connected to the same Wi‑Fi, allow camera permission, create the QR code on the Camera device, then scan it on the Viewer device."], ["2. Le scan QR ne fonctionne pas", "Check camera permission, screen brightness, focus, and distance from the QR code. If the QR code has expired or the connection does not start, create a new QR code and try again."], ["3. L’écran Viewer est retardé ou peu clair", "After connection, ViewSide Link may need a short time to adjust image quality based on network speed and device performance. If the screen is delayed or unclear, try a lower quality setting, move closer to the Wi‑Fi router, or close heavy apps running in the background."], ["4. Mode loupe", "Magnifier mode can be used without connecting two devices. It is useful for small text, part numbers, small objects, and close-up checking."], ["5. Test ouvert et retours utilisateur", "ViewSide Link est actuellement proposé comme service gratuit de test/test ouvert. Selon les résultats des tests et les retours des utilisateurs, certaines fonctionnalités pourront être ajoutées, modifiées ou séparées en fonctionnalités Pro à l’avenir, et des achats intégrés pourront être introduits. Toute fonctionnalité payante affichera clairement son prix et ses conditions avant l’achat, et les paiements seront traités via le système de paiement officiel de chaque boutique d’applications."], ["6. E-mail de contact", "Email: natchrai75@Gmail.com"]]};
-const UPDATED = {"en": "Last updated: June 28, 2026", "ko": "최종 업데이트: 2026년 6월 28일", "ja": "最終更新日: 2026年6月28日", "ar": "آخر تحديث: 28 يونيو 2026", "de": "Zuletzt aktualisiert: 28. Juni 2026", "es": "Última actualización: 28 de junio de 2026", "fr": "Dernière mise à jour : 28 juin 2026"};
+const SECTIONS = {
+  "ko": [
+    [
+      "1. 연결 전 확인",
+      "두 기기를 최신 앱 버전으로 업데이트하고, 먼저 같은 Wi-Fi에서 연결해 보세요. 기본 네트워크 설정은 Wi-Fi이며, 모바일 데이터 사용 여부는 해당 기기의 Pro 설정과 지원 범위를 확인해야 합니다. 인터넷 연결과 카메라 권한, 운영체제에서 요청하는 로컬 네트워크 권한을 확인한 뒤 카메라 기기에서 QR을 생성하고 뷰어 기기에서 스캔하세요. 공유기의 기기 간 통신 차단, 게스트 Wi-Fi 또는 VPN이 영향을 줄 수 있습니다."
+    ],
+    [
+      "2. QR 스캔·연결이 되지 않을 때",
+      "카메라 권한, QR 표시 화면의 밝기, 초점과 거리를 확인하세요. 카메라 연결용 QR과 파일 전송용 QR은 서로 다르므로 해당 메뉴에서 스캔해야 합니다. 종료되었거나 이미 사용 중인 연결 정보는 새 QR을 생성해 다시 시도하세요. 두 기기의 앱을 다시 열고 네트워크를 확인하되 QR이나 연결 정보를 공개 게시하지 마세요."
+    ],
+    [
+      "3. 화면 지연·화질·연결 끊김",
+      "연결 직후에는 화질이 조정될 수 있습니다. 공유기 가까이에서 사용하고 무거운 앱을 종료한 뒤 화질을 낮춰 보세요. 절전 모드, 화면 잠금, 앱의 백그라운드 전환, 발열과 배터리 상태도 확인하세요. 기본 720p는 무료이며 FHD 선택은 Pro 기능입니다. 실제 해상도와 연결 품질은 양쪽 기기와 네트워크에 따라 달라집니다."
+    ],
+    [
+      "4. 사진·녹화·저장 문제",
+      "연결 상태와 촬영·녹화 카운트다운, 남은 저장 공간, 사진·미디어 접근 권한을 확인하세요. 뷰어에서 카메라 촬영을 요청하는 기능과 뷰어 자체 화면 캡처는 저장되는 기기가 다를 수 있으므로 화면의 저장 안내를 확인하세요. 촬영 지연, 연속 촬영, 녹화 시간 등 연결 촬영 설정은 카메라 기기의 유효한 Pro 설정을 따릅니다. 녹화와 저장 완료를 확인한 뒤 연결을 종료하고 중요한 파일은 별도 백업하세요."
+    ],
+    [
+      "5. 파일 보내기·받기",
+      "홈의 ‘파일 전송’에서 보내는 기기는 파일을 선택하고 ‘보내기용 QR 생성’을, 받는 기기는 ‘QR 스캔 · 받기’를 사용하세요. 파일 전송은 기본 기능으로 Pro 구매가 필요하지 않습니다. 두 기기에서 네트워크, 파일 접근 권한, 저장 공간과 저장 위치를 확인하고 완료될 때까지 앱과 연결을 유지하세요. 실패·취소 후에는 저장 완료 파일을 확인하고 새 QR로 다시 시작하세요. 카메라 연결용 QR로는 파일 전송을 시작할 수 없습니다."
+    ],
+    [
+      "6. 돋보기와 텍스트 추출",
+      "돋보기는 다른 기기에 연결하지 않고 작은 글씨나 물체를 확대해 확인하는 기능입니다. 카메라 권한을 허용하고 초점·거리·조명을 조절하세요. 화면을 정지한 뒤 읽을 글자 영역을 드래그해 선택하면 해당 영역의 텍스트를 추출할 수 있습니다. 인식 결과를 확인·수정하고 복사해 활용하세요. 글자가 인식되지 않으면 선택 영역, 초점과 조명을 조절해 다시 시도하세요. 돋보기에는 화면 그리기 공유 기능이 없습니다."
+    ],
+    [
+      "7. 영상 공유 · 화면 그리기",
+      "카메라와 뷰어가 연결되어 영상을 공유하는 동안 그리기 도구로 화면에 표시를 하고 상대 기기와 공유할 수 있습니다. 펜 색상과 굵기를 선택해 설명할 부분을 표시하세요. 표시가 전달되지 않으면 두 기기의 앱 버전과 연결 상태를 확인하세요."
+    ],
+    [
+      "8. 영상 공유 · 화면 정지",
+      "영상 공유 중 화면 정지 도구로 현재 화면을 멈춰 자세히 확인할 수 있습니다. 정지 화면 저장과 영상 재개 기능을 이용할 수 있으며, 다시 실시간으로 확인하려면 영상을 재개하세요. 화면 정지와 동영상 녹화 종료는 별도 기능이므로 녹화 상태도 확인하세요."
+    ],
+    [
+      "9. 영상 공유 · 움직임 감지",
+      "영상 공유 중 움직임 감지를 사용해 카메라 화면의 움직임을 확인할 수 있습니다. 카메라와 뷰어 화면을 모두 열어 두고, 감지 시작 시간과 화면의 상태 안내를 확인하세요. 감지 중에는 카메라를 고정하고 조명 변화를 줄이면 도움이 됩니다. 화면의 안내에 따라 감지를 종료할 수 있습니다."
+    ],
+    [
+      "10. 영상 공유 · 사진 촬영",
+      "영상 공유 화면의 사진 촬영 기능으로 사진을 찍을 수 있습니다. 촬영 전 카운트다운과 저장 안내를 확인하세요. 카메라 기기로 보내는 촬영 요청과 뷰어 자체 화면 캡처는 저장되는 기기가 다를 수 있습니다. 연속 촬영과 촬영 지연 등 고급 설정은 카메라 기기의 유효한 Pro 설정을 따릅니다. Pro 환경설정에서 인터벌 간격 시간과 촬영 횟수를 조정해 최대 100회까지 인터벌 촬영을 해보세요."
+    ],
+    [
+      "11. 영상 공유 · 영상 촬영",
+      "영상 공유 화면의 녹화 기능으로 영상을 촬영할 수 있습니다. 시작 카운트다운, 녹화 상태와 남은 시간을 확인하고 녹화·저장이 완료될 때까지 연결을 유지하세요. 촬영 지연과 사용자 지정 녹화 시간 등 고급 설정은 카메라 기기의 유효한 Pro 설정을 따릅니다. 저장 공간·미디어 권한·배터리도 확인하세요."
+    ],
+    [
+      "12. 무료 기능과 Pro 적용 기기",
+      "기본 카메라·뷰어 연결, 기본 화질(720p), 파일 전송은 무료입니다. Pro는 FHD, 연속 촬영, 촬영 지연·녹화 시간, 워터마크·파일명 등 고급 설정을 제공합니다. 연결 촬영에서는 카메라로 사용하는 기기만 유효한 Pro 권한이 필요하며 뷰어로만 사용하는 기기는 별도 구매가 필요하지 않습니다. 구매 전 해당 버전의 기능 안내를 확인하세요."
+    ],
+    [
+      "13. 가격이 안 보이거나 구매할 수 없을 때",
+      "Pro는 판매 가능한 지역·스토어·버전에서 월간·연간 구독 또는 평생 이용권으로 제공될 수 있습니다. 가격이 표시되지 않거나 구매 버튼이 비활성화되면 인터넷, 스토어 로그인 계정, 앱 업데이트와 구매 제한 설정을 확인한 뒤 다시 시도하세요. 상품 제공 여부에 따라 구매가 불가능할 수 있습니다. 이미 결제했거나 승인 대기 중이라면 반복 구매하지 말고 구매 내역과 상태를 확인하세요. 실제 가격과 조건은 스토어 결제 화면을 기준으로 확인하세요."
+    ],
+    [
+      "14. 구매 복원·기기 변경·Pro 잠금",
+      "결제한 것과 같은 Apple 또는 Google 스토어 계정으로 로그인하고 인터넷에 연결한 뒤 앱의 구매 복원 또는 구매 상태 확인을 이용하세요. 연결 촬영 시에는 카메라 기기의 권한을 확인해야 합니다. Apple과 Google Play 간 구매 권한은 자동 이전·공유되지 않습니다. 만료·환불·취소로 권한이 종료되면 무료 기본값이 적용되거나 연결이 종료될 수 있습니다. 결제 내역은 유효한데 잠금이 계속되면 주문 식별정보와 함께 문의하세요."
+    ],
+    [
+      "15. 자동 갱신과 구독 해지",
+      "iPhone·iPad는 설정 → Apple 계정 → 구독에서, Android는 Google Play → 프로필 → 결제 및 정기 결제 → 정기 결제에서 관리하세요. 월간·연간 구독은 해지하지 않으면 자동 갱신됩니다. 다음 갱신일과 스토어의 해지 기한을 확인하고 미리 해지하세요. 통상 결제한 기간까지 이용할 수 있으며 앱 삭제나 사용 중단으로는 해지되지 않습니다. 평생 이용권은 일회성 구매로 자동 갱신되지 않습니다."
+    ],
+    [
+      "16. 환불·중복 결제",
+      "Apple 구매는 Apple 환불 요청 페이지를, Google Play 구매는 Play 환불 안내 또는 지원 이메일을 이용하세요. 구독 해지와 환불 요청은 별도 절차입니다. 환불 가능 여부와 처리 기간은 적용 법령, 스토어, 지역 및 구매 상태에 따라 다르며 환불 승인 후 Pro 권한이 종료될 수 있습니다. 중복 결제·결제 후 기능 미제공은 주문 식별정보와 증상을 알려 주세요."
+    ],
+    [
+      "17. 문의와 오류 제보",
+      "이메일: natchrai75@Gmail.com. 기기 모델, Android·iOS 버전, 앱 버전, 카메라·뷰어 또는 파일 송수신 역할, 오류 발생 시각과 재현 순서, 오류 메시지를 보내 주세요. 구매 문제는 구매한 스토어, 상품명, 주문 식별정보를 포함하면 확인에 도움이 됩니다. 스크린샷에서 QR·연결 코드와 불필요한 개인정보는 가리고 비밀번호나 카드 전체 번호는 보내지 마세요."
+    ]
+  ],
+  "en": [
+    [
+      "1. Before connecting",
+      "Update both devices and first try the same Wi-Fi network. Wi-Fi is the default network setting; mobile data depends on the device’s Pro settings and support. Check internet access, camera permission and local network permission if requested by the operating system. Create a QR on the camera device and scan it with the viewer. Router client isolation, guest Wi-Fi or a VPN may interfere."
+    ],
+    [
+      "2. QR or pairing problems",
+      "Check camera permission, QR screen brightness, focus and distance. Camera pairing and file transfer use different QR codes: scan from the matching menu. Generate a new QR if the connection has ended or is already in use. Reopen the apps and check networking. Do not post QR codes or connection details publicly."
+    ],
+    [
+      "3. Delay, image quality or disconnections",
+      "Quality may adjust just after pairing. Move closer to the router, close demanding apps and try a lower quality. Check power saving, screen lock, backgrounding, heat and battery. Standard 720p is free; FHD selection requires Pro. Actual resolution and stability depend on both devices and the network."
+    ],
+    [
+      "4. Photos, recordings and saving",
+      "Check the connection, capture or recording countdown, free storage and photo/media permissions. Requesting a capture on the camera and capturing the viewer’s own screen may save on different devices; check the save message. Connected capture settings such as delay, interval capture and recording duration follow the camera device’s valid Pro settings. Wait for recording and saving to finish before disconnecting and back up important files."
+    ],
+    [
+      "5. Sending and receiving files",
+      "Open File Transfer on the home screen. On the sender, select files and use Create Send QR; on the receiver, use Scan QR · Receive. File transfer is a basic feature and does not require Pro. Check network, file access, storage space and destination on both devices. Keep the apps and connection open until completion. After failure or cancellation, check files already saved and restart with a new QR. Camera pairing QR codes cannot start a file transfer."
+    ],
+    [
+      "6. Magnifier and text extraction",
+      "Use the magnifier without pairing another device to enlarge small text or objects. Allow camera access and adjust focus, distance and lighting. Freeze the image, then drag to select the text area and extract its text. Review, edit and copy the result. If recognition fails, adjust the selection, focus and lighting and retry. The magnifier does not include shared drawing."
+    ],
+    [
+      "7. Video sharing · Drawing",
+      "While the camera and viewer are connected for video sharing, use drawing tools to mark the screen and share marks with the other device. Select a pen colour and width to highlight details. If marks do not appear on the other device, check both app versions and the connection."
+    ],
+    [
+      "8. Video sharing · Freeze",
+      "Freeze the current shared video image for closer inspection. You can save the frozen frame and resume video; resume to return to the live view. Freezing the image and stopping a recording are separate actions, so also check recording status."
+    ],
+    [
+      "9. Video sharing · Motion detection",
+      "Use motion detection during video sharing to check for movement in the camera image. Keep both camera and viewer screens open and check the start delay and on-screen status. Keep the camera steady and reduce lighting changes. Follow the on-screen instructions to stop detection."
+    ],
+    [
+      "10. Video sharing · Photos",
+      "Use the photo capture feature on the video sharing screen. Check the countdown and save message before capture. Camera capture requests and viewer screen captures may save on different devices. Advanced settings such as interval capture and capture delay follow the camera device’s valid Pro settings. In Pro settings, adjust the interval and shot count to take up to 100 interval photos."
+    ],
+    [
+      "11. Video sharing · Video recording",
+      "Use recording on the video sharing screen to capture video. Check the start countdown, recording status and time remaining. Keep the connection until recording and saving finish. Advanced delay and custom duration settings follow the camera device’s valid Pro settings. Check storage space, media permissions and battery."
+    ],
+    [
+      "12. Free features and which device needs Pro",
+      "Basic camera/viewer pairing, standard quality (720p) and file transfer are free. Pro offers FHD and advanced settings for interval capture, delay, recording duration, watermarks and filenames. For connected capture, only the camera device needs a valid Pro entitlement; a viewer-only device needs no separate purchase. Review your version’s feature guide before buying."
+    ],
+    [
+      "13. Missing prices or unavailable purchases",
+      "Where supported by region, store and version, Pro may offer monthly or yearly subscriptions or a lifetime purchase. If prices are missing or buying is disabled, check internet, the signed-in store account, app updates and purchase restrictions, then retry. Products may not be available in your configuration. If charged or awaiting approval, check purchase history and status before trying to buy again. Confirm actual price and conditions in the store payment screen."
+    ],
+    [
+      "14. Restore, change devices or unlock Pro",
+      "Sign in with the same Apple or Google store account used to pay, connect to the internet and use purchase restoration or entitlement checks in the app. For connected capture, check the camera device’s entitlement. Purchases do not automatically transfer or share between Apple and Google Play. Expiry, refunds or revocation may restore free defaults or end a connection. If a valid purchase stays locked, contact us with its order identifier."
+    ],
+    [
+      "15. Auto-renewal and cancellation",
+      "On iPhone/iPad, open Settings → Apple Account → Subscriptions. On Android, open Google Play → profile → Payments & subscriptions → Subscriptions. Monthly and yearly plans auto-renew unless cancelled. Check the next renewal date and the store’s deadline and cancel in advance. Access normally continues for the paid period. Uninstalling or stopping use does not cancel. A lifetime purchase is a one-time payment without auto-renewal."
+    ],
+    [
+      "16. Refunds and duplicate charges",
+      "Use Apple’s refund request page for Apple purchases, or Play’s refund guidance or our support email for Google Play purchases. Cancelling and requesting a refund are separate. Eligibility and processing times depend on law, store, region and purchase status. Approved refunds may end Pro access. Send the order identifier and issue description for duplicate charges or paid features not received."
+    ],
+    [
+      "17. Contact and bug reports",
+      "Email: natchrai75@Gmail.com. Include device models, Android/iOS version, app version, camera/viewer or sender/receiver role, issue time, steps to reproduce and error messages. For purchase issues, include the store, product and order identifier. Hide QR/connection codes and unnecessary personal details in screenshots. Never send passwords or full card numbers."
+    ]
+  ],
+  "ja": [
+    [
+      "1. 接続前の確認",
+      "両端末を最新版にし、まず同じWi-Fiでお試しください。初期設定はWi-Fiです。モバイル通信は各端末のPro設定と対応範囲をご確認ください。インターネット、カメラ権限、OSが求めるローカルネットワーク権限を確認し、カメラ側でQRを作成してビューアー側で読み取ります。ルーターの端末間通信遮断、ゲストWi-Fi、VPNが影響する場合があります。"
+    ],
+    [
+      "2. QR・接続の問題",
+      "カメラ権限、QR表示の明るさ、ピント、距離を確認してください。カメラ接続用とファイル転送用のQRは別です。対応メニューで読み取り、終了済み・使用中なら新しいQRでやり直してください。アプリを開き直して通信を確認し、QRや接続情報は公開しないでください。"
+    ],
+    [
+      "3. 遅延・画質・切断",
+      "接続直後は画質を調整する場合があります。ルーターに近づき、負荷の高いアプリを終了して画質を下げてください。省電力、画面ロック、バックグラウンド移行、発熱、電池も確認します。標準720pは無料、FHD選択はProです。実際の解像度と安定性は両端末と通信環境によります。"
+    ],
+    [
+      "4. 写真・録画・保存",
+      "接続、撮影・録画のカウントダウン、空き容量、写真・メディア権限を確認してください。カメラへの撮影要求とビューアー自身の画面保存では保存端末が異なる場合があるため、保存案内を確認します。接続撮影の遅延・連続撮影・録画時間等はカメラ側の有効なPro設定に従います。録画・保存完了後に切断し、重要なファイルは別途バックアップしてください。"
+    ],
+    [
+      "5. ファイルの送受信",
+      "ホームの「ファイル転送」で、送信側はファイルを選び「送信用QRを作成」、受信側は「QRをスキャン・受信」を使います。Pro購入は不要です。両端末の通信、ファイル権限、容量、保存先を確認し、完了までアプリと接続を維持します。失敗・取消し後は保存済みファイルを確認し、新しいQRで再開してください。カメラ接続用QRは使用できません。"
+    ],
+    [
+      "6. 拡大鏡と文字抽出",
+      "拡大鏡は他端末に接続せず、小さな文字や物を拡大して確認できます。カメラ権限を許可し、ピント・距離・照明を調整してください。画面を停止して文字の範囲をドラッグで選ぶと、その範囲の文字を抽出できます。結果を確認・修正してコピーできます。認識できない場合は範囲、ピント、照明を調整して再試行してください。拡大鏡に描画共有機能はありません。"
+    ],
+    [
+      "7. 映像共有 · 描画",
+      "カメラとビューアーで映像を共有している間、描画ツールで画面に印を付け、相手の端末と共有できます。ペンの色と太さを選んで説明箇所を示してください。反映されない場合は両端末のアプリバージョンと接続を確認してください。"
+    ],
+    [
+      "8. 映像共有 · 画面停止",
+      "共有中の画面を停止して詳しく確認できます。停止画面の保存や映像の再開が可能です。リアルタイム表示に戻るには再開してください。画面停止と録画終了は別機能なので録画状態も確認してください。"
+    ],
+    [
+      "9. 映像共有 · 動き検知",
+      "映像共有中にカメラ画像の動きを検知できます。カメラとビューアーの両画面を開いたまま、開始までの時間と状態表示を確認してください。カメラを固定し照明の変化を抑えると役立ちます。画面の案内に従って終了できます。"
+    ],
+    [
+      "10. 映像共有 · 写真撮影",
+      "映像共有画面の写真撮影機能を使用できます。カウントダウンと保存案内を確認してください。カメラへの撮影要求とビューアーの画面保存は保存端末が異なる場合があります。連続撮影や遅延等の詳細設定はカメラ側の有効なPro設定に従います。 Pro設定で撮影間隔と回数を調整し、最大100回のインターバル撮影をお試しください。"
+    ],
+    [
+      "11. 映像共有 · 動画撮影",
+      "映像共有画面の録画機能を使用できます。開始カウントダウン、録画状態、残り時間を確認し、録画・保存が完了するまで接続を維持してください。遅延や録画時間の詳細設定はカメラ側の有効なPro設定に従います。空き容量、メディア権限、電池も確認してください。"
+    ],
+    [
+      "12. 無料機能とProが必要な端末",
+      "基本のカメラ・ビューアー接続、標準720p、ファイル転送は無料です。ProはFHD、連続撮影、遅延、録画時間、ウォーターマーク、ファイル名等の詳細設定を提供します。接続撮影ではカメラ側だけに有効なPro権限が必要で、ビューアー専用端末での別途購入は不要です。購入前に対象バージョンの説明を確認してください。"
+    ],
+    [
+      "13. 価格が表示されない・購入できない",
+      "対応する地域・ストア・バージョンで月額・年額または買い切りを提供する場合があります。価格が出ない、購入が無効の場合は通信、ストアのアカウント、更新、購入制限を確認して再試行してください。販売状況により購入できない場合があります。決済済み・承認待ちなら再購入せず履歴と状態を確認します。価格と条件はストア決済画面をご確認ください。"
+    ],
+    [
+      "14. 復元・機種変更・Proのロック",
+      "購入時と同じApple・Googleストアアカウントでログインし、通信可能な状態でアプリの購入復元・購入状態確認を使ってください。接続撮影ではカメラ側の権限を確認します。AppleとGoogle Play間で購入は自動移行・共有されません。期限切れ・返金・取消しでは無料の初期値に戻ったり切断されたりする場合があります。有効な購入が解除されない場合は注文識別情報を添えてお問い合わせください。"
+    ],
+    [
+      "15. 自動更新と解約",
+      "iPhone・iPadは「設定 → Apple Account → サブスクリプション」、Androidは「Google Play → プロフィール → お支払いと定期購入 → 定期購入」で管理します。月額・年額は解約しない限り自動更新されます。更新日とストアの期限を確認し、事前に解約してください。通常は支払済み期間まで利用でき、削除や利用停止では解約されません。買い切りは自動更新しません。"
+    ],
+    [
+      "16. 返金・二重請求",
+      "Apple購入はAppleの返金申請、Google Play購入はPlayの返金案内またはサポートメールをご利用ください。解約と返金申請は別手続です。可否と処理期間は法令、ストア、地域、購入状態で異なり、返金後はPro権限が終了する場合があります。二重請求や購入機能が使えない場合は注文識別情報と症状をお知らせください。"
+    ],
+    [
+      "17. お問い合わせ・不具合報告",
+      "メール：natchrai75@Gmail.com。端末名、Android・iOSとアプリのバージョン、カメラ・ビューアーまたは送信・受信の役割、発生日時、再現手順、エラーをお知らせください。購入関連はストア、商品、注文識別情報も記載してください。画像のQR・接続コードや不要な個人情報は隠し、パスワードやカード番号全体は送らないでください。"
+    ]
+  ],
+  "de": [
+    [
+      "1. Vor der Verbindung",
+      "Aktualisieren Sie beide Apps und versuchen Sie zunächst dasselbe WLAN. WLAN ist die Voreinstellung; mobile Daten hängen von Pro-Einstellungen und Unterstützung ab. Prüfen Sie Internet, Kamera- und gegebenenfalls lokale Netzwerkberechtigung. Erstellen Sie den QR am Kameragerät und scannen Sie ihn am Viewer. Client-Isolation, Gast-WLAN oder VPN können stören."
+    ],
+    [
+      "2. QR- und Kopplungsprobleme",
+      "Prüfen Sie Kameraberechtigung, QR-Helligkeit, Fokus und Abstand. Kamera und Dateiübertragung nutzen unterschiedliche QR-Codes und Menüs. Erstellen Sie einen neuen QR, wenn die Verbindung beendet oder belegt ist. Öffnen Sie die Apps erneut und prüfen Sie das Netz. Veröffentlichen Sie keine QR-Codes oder Verbindungsdaten."
+    ],
+    [
+      "3. Verzögerung, Qualität oder Abbrüche",
+      "Direkt nach der Kopplung kann sich die Qualität anpassen. Gehen Sie näher an den Router, schließen Sie aufwendige Apps und reduzieren Sie die Qualität. Prüfen Sie Energiesparen, Bildschirmsperre, Hintergrundbetrieb, Wärme und Akku. Standard-720p ist kostenlos, FHD erfordert Pro. Tatsächliche Auflösung und Stabilität hängen von beiden Geräten und dem Netz ab."
+    ],
+    [
+      "4. Fotos, Videos und Speicherung",
+      "Prüfen Sie Verbindung, Countdown, freien Speicher und Foto-/Medienberechtigungen. Eine Aufnahme am Kameragerät und ein Screenshot des Viewers können auf unterschiedlichen Geräten gespeichert werden; beachten Sie die Speichermeldung. Verzögerung, Serienaufnahmen und Videodauer bei verbundener Aufnahme folgen den gültigen Pro-Einstellungen der Kamera. Warten Sie vor dem Trennen auf das Speicherende und sichern Sie wichtige Dateien separat."
+    ],
+    [
+      "5. Dateien senden und empfangen",
+      "Öffnen Sie „Dateiübertragung“. Wählen Sie am Sender Dateien und „Sende-QR erstellen“, am Empfänger „QR scannen · Empfangen“. Pro ist nicht erforderlich. Prüfen Sie Netz, Dateizugriff, Speicher und Ziel auf beiden Geräten. Lassen Sie Apps und Verbindung bis zum Abschluss offen. Prüfen Sie nach Abbruch bereits gespeicherte Dateien und starten Sie mit neuem QR. Kamera-QR-Codes sind dafür ungeeignet."
+    ],
+    [
+      "6. Lupe und Texterkennung",
+      "Vergrößern Sie kleine Schrift oder Objekte ohne ein zweites Gerät. Erlauben Sie die Kamera und passen Sie Fokus, Abstand und Licht an. Frieren Sie das Bild ein und ziehen Sie einen Auswahlbereich um den Text, um ihn zu extrahieren. Prüfen, bearbeiten und kopieren Sie das Ergebnis. Bei Problemen Auswahl, Fokus und Licht anpassen. Die Lupe bietet kein gemeinsames Zeichnen."
+    ],
+    [
+      "7. Videoübertragung · Zeichnen",
+      "Bei verbundener Kamera und Viewer können Sie mit Zeichenwerkzeugen Markierungen setzen und mit dem anderen Gerät teilen. Wählen Sie Farbe und Strichstärke. Fehlen die Markierungen beim Gegenüber, prüfen Sie beide App-Versionen und die Verbindung."
+    ],
+    [
+      "8. Videoübertragung · Standbild",
+      "Frieren Sie das übertragene Bild zur genaueren Betrachtung ein. Sie können das Standbild speichern oder das Video fortsetzen. Setzen Sie es fort, um wieder live zu sehen. Standbild und Aufnahmeende sind getrennte Funktionen; prüfen Sie zusätzlich den Aufnahmestatus."
+    ],
+    [
+      "9. Videoübertragung · Bewegungserkennung",
+      "Erkennen Sie während der Übertragung Bewegungen im Kamerabild. Halten Sie Kamera- und Viewer-Bildschirm offen und prüfen Sie Startverzögerung und Statusanzeige. Eine feste Kamera und gleichmäßiges Licht helfen. Beenden Sie die Erkennung gemäß Bildschirmanweisung."
+    ],
+    [
+      "10. Videoübertragung · Fotos",
+      "Nutzen Sie die Fotofunktion im Übertragungsbildschirm. Prüfen Sie Countdown und Speichermeldung. Kamera-Aufnahmeanfragen und Viewer-Screenshots können auf verschiedenen Geräten gespeichert werden. Erweiterte Serien- und Verzögerungseinstellungen folgen den gültigen Pro-Einstellungen der Kamera. Stellen Sie in den Pro-Einstellungen Intervall und Aufnahmeanzahl ein und machen Sie bis zu 100 Intervallaufnahmen."
+    ],
+    [
+      "11. Videoübertragung · Videoaufnahme",
+      "Nutzen Sie die Aufnahmefunktion im Übertragungsbildschirm. Prüfen Sie Start-Countdown, Aufnahmestatus und Restzeit. Halten Sie die Verbindung bis zum Abschluss von Aufnahme und Speicherung. Erweiterte Verzögerungs- und Dauereinstellungen folgen den gültigen Pro-Einstellungen der Kamera. Prüfen Sie Speicher, Medienberechtigungen und Akku."
+    ],
+    [
+      "12. Kostenlose Funktionen und Pro-Gerät",
+      "Grundlegende Kamera-/Viewer-Verbindung, 720p und Dateiübertragung sind kostenlos. Pro bietet FHD sowie Einstellungen für Serienaufnahmen, Verzögerung, Videodauer, Wasserzeichen und Dateinamen. Bei verbundener Aufnahme benötigt nur das Kameragerät eine gültige Pro-Berechtigung; reine Viewer brauchen keinen eigenen Kauf. Lesen Sie vor dem Kauf die Funktionsbeschreibung Ihrer Version."
+    ],
+    [
+      "13. Fehlende Preise oder Kaufprobleme",
+      "Je nach Region, Store und Version kann Pro monatlich, jährlich oder als Lifetime-Kauf verfügbar sein. Fehlen Preise oder ist der Kauf deaktiviert, prüfen Sie Internet, Store-Konto, App-Update und Kaufsperren und versuchen Sie es erneut. Produkte können in Ihrer Konfiguration fehlen. Prüfen Sie bei erfolgter Zahlung oder ausstehender Freigabe den Kaufstatus, statt erneut zu kaufen. Maßgeblich sind Preis und Bedingungen im Store-Kaufdialog."
+    ],
+    [
+      "14. Wiederherstellung und gesperrtes Pro",
+      "Melden Sie sich im selben Apple- oder Google-Store-Konto wie beim Kauf an. Nutzen Sie mit Internet die Wiederherstellung oder Kaufprüfung der App. Für verbundene Aufnahmen zählt das Kameragerät. Käufe werden zwischen Apple und Google Play nicht automatisch übertragen oder geteilt. Ablauf, Erstattung oder Widerruf können Standardwerte wiederherstellen oder Verbindungen beenden. Bleibt ein gültiger Kauf gesperrt, senden Sie uns die Bestellkennung."
+    ],
+    [
+      "15. Verlängerung und Kündigung",
+      "iPhone/iPad: Einstellungen → Apple Account → Abonnements. Android: Google Play → Profil → Zahlungen & Abos → Abos. Monats- und Jahrespläne verlängern sich automatisch, sofern nicht gekündigt. Prüfen Sie Verlängerungsdatum und Store-Frist und kündigen Sie rechtzeitig. Der Zugang bleibt normalerweise bis Ende des bezahlten Zeitraums. Deinstallation oder Nichtnutzung kündigen nicht. Lifetime-Käufe verlängern sich nicht automatisch."
+    ],
+    [
+      "16. Erstattungen und Doppelzahlungen",
+      "Nutzen Sie für Apple-Käufe Apples Erstattungsantrag, für Play-Käufe die Play-Hilfe oder unsere Support-E-Mail. Kündigung und Erstattungsantrag sind getrennte Schritte. Anspruch und Dauer hängen von Recht, Store, Region und Kaufstatus ab. Eine Erstattung kann Pro beenden. Melden Sie doppelte Zahlungen oder fehlende bezahlte Funktionen mit Bestellkennung und Fehlerbeschreibung."
+    ],
+    [
+      "17. Kontakt und Fehlermeldungen",
+      "E-Mail: natchrai75@Gmail.com. Nennen Sie Gerätemodell, Android-/iOS- und App-Version, Kamera-/Viewer- oder Sende-/Empfangsrolle, Zeitpunkt, Schritte und Fehlermeldung. Für Kaufprobleme helfen Store, Produkt und Bestellkennung. Verdecken Sie QR-/Verbindungscodes und unnötige persönliche Daten in Bildern. Senden Sie niemals Passwörter oder vollständige Kartennummern."
+    ]
+  ],
+  "es": [
+    [
+      "1. Antes de conectar",
+      "Actualiza ambas apps y prueba primero en la misma red Wi-Fi. Wi-Fi es el ajuste predeterminado; los datos móviles dependen de los ajustes Pro y la compatibilidad. Comprueba internet, permiso de cámara y de red local si el sistema lo pide. Crea el QR en la cámara y escanéalo en el visor. El aislamiento del router, una red de invitados o VPN pueden interferir."
+    ],
+    [
+      "2. Problemas con QR o conexión",
+      "Comprueba permiso de cámara, brillo del QR, enfoque y distancia. La cámara y los archivos usan QR y menús distintos. Genera uno nuevo si la conexión terminó o está ocupada. Vuelve a abrir las apps y comprueba la red. No publiques códigos QR ni datos de conexión."
+    ],
+    [
+      "3. Retraso, calidad o desconexiones",
+      "La calidad puede ajustarse al conectar. Acércate al router, cierra apps exigentes y baja la calidad. Revisa ahorro de energía, bloqueo de pantalla, segundo plano, calor y batería. El 720p estándar es gratuito; FHD requiere Pro. La resolución real y estabilidad dependen de ambos dispositivos y de la red."
+    ],
+    [
+      "4. Fotos, grabación y guardado",
+      "Comprueba conexión, cuenta atrás, espacio y permisos de fotos o medios. Solicitar una foto a la cámara y capturar la pantalla del visor puede guardar en dispositivos diferentes; revisa el aviso de guardado. El retardo, capturas consecutivas y duración conectados siguen los ajustes Pro válidos de la cámara. Espera al final de grabación y guardado antes de desconectar y respalda archivos importantes."
+    ],
+    [
+      "5. Enviar y recibir archivos",
+      "Abre «Transferencia de archivos». En el emisor selecciona archivos y «Crear QR de envío»; en el receptor, «Escanear QR · Recibir». No requiere Pro. Revisa red, acceso a archivos, espacio y destino en ambos dispositivos. Mantén apps y conexión hasta terminar. Tras fallo o cancelación comprueba lo ya guardado y reinicia con nuevo QR. El QR de cámara no sirve para transferir archivos."
+    ],
+    [
+      "6. Lupa y extracción de texto",
+      "Amplía letras pequeñas u objetos sin enlazar otro dispositivo. Permite la cámara y ajusta enfoque, distancia y luz. Congela la imagen y arrastra para seleccionar el área de texto y extraerlo. Revisa, edita y copia el resultado. Si falla, ajusta selección, enfoque e iluminación y reintenta. La lupa no incluye dibujo compartido."
+    ],
+    [
+      "7. Vídeo compartido · Dibujo",
+      "Con la cámara y el visor conectados, usa las herramientas de dibujo para marcar la pantalla y compartir marcas con el otro dispositivo. Elige color y grosor del lápiz. Si no llegan las marcas, revisa ambas versiones y la conexión."
+    ],
+    [
+      "8. Vídeo compartido · Congelar",
+      "Congela la imagen compartida para verla con detalle. Puedes guardar el fotograma y reanudar el vídeo para volver a la imagen en directo. Congelar y detener una grabación son funciones distintas: comprueba también el estado de grabación."
+    ],
+    [
+      "9. Vídeo compartido · Detección de movimiento",
+      "Detecta movimiento en la imagen de cámara durante el vídeo compartido. Mantén abiertas ambas pantallas y revisa el retardo de inicio y estado. Fija la cámara y reduce los cambios de luz. Sigue las indicaciones en pantalla para detener la detección."
+    ],
+    [
+      "10. Vídeo compartido · Fotos",
+      "Usa la captura de fotos de la pantalla de vídeo compartido. Revisa cuenta atrás y aviso de guardado. Las solicitudes a la cámara y las capturas del visor pueden guardarse en dispositivos distintos. Los ajustes avanzados de capturas consecutivas y retardo siguen los ajustes Pro válidos de la cámara. Ajusta el intervalo y el número de fotos en los ajustes Pro para realizar hasta 100 capturas por intervalos."
+    ],
+    [
+      "11. Vídeo compartido · Grabación",
+      "Usa la grabación de la pantalla de vídeo compartido. Comprueba cuenta atrás, estado y tiempo restante y mantén la conexión hasta terminar grabación y guardado. Los ajustes avanzados de retardo y duración siguen los ajustes Pro válidos de la cámara. Revisa espacio, permisos de medios y batería."
+    ],
+    [
+      "12. Funciones gratuitas y dispositivo Pro",
+      "El enlace básico cámara/visor, 720p y archivos son gratuitos. Pro ofrece FHD y ajustes de capturas consecutivas, retardo, duración, marcas de agua y nombres. En captura conectada solo la cámara necesita un permiso Pro válido; el visor exclusivo no necesita otra compra. Consulta las funciones de tu versión antes de comprar."
+    ],
+    [
+      "13. Faltan precios o no puedes comprar",
+      "Según región, tienda y versión, Pro puede ofrecer planes mensuales, anuales o compra de por vida. Si faltan precios o la compra está desactivada, revisa internet, cuenta de tienda, actualizaciones y restricciones y reintenta. Algunos productos pueden no estar disponibles. Si ya pagaste o esperas aprobación, consulta historial y estado antes de repetir. Confirma precio y condiciones en la pantalla de pago de la tienda."
+    ],
+    [
+      "14. Restauración y Pro bloqueado",
+      "Inicia sesión con la misma cuenta Apple o Google de compra y usa la restauración o verificación de la app con internet. En captura conectada revisa el derecho de la cámara. Las compras no se trasladan ni comparten automáticamente entre Apple y Google Play. Vencimiento, reembolso o revocación pueden restaurar valores gratuitos o cerrar conexiones. Si una compra válida sigue bloqueada, contacta con su identificador de pedido."
+    ],
+    [
+      "15. Renovación y cancelación",
+      "iPhone/iPad: Ajustes → cuenta de Apple → Suscripciones. Android: Google Play → perfil → Pagos y suscripciones → Suscripciones. Los planes mensuales y anuales se renuevan salvo cancelación. Revisa fecha y plazo de la tienda y cancela con antelación. Normalmente conservas acceso durante el período pagado. Desinstalar o dejar de usar no cancela. La compra de por vida no se renueva."
+    ],
+    [
+      "16. Reembolsos y cobros duplicados",
+      "Para Apple usa su solicitud de reembolso; para Google Play, la ayuda de Play o nuestro correo. Cancelar y solicitar reembolso son pasos distintos. Elegibilidad y plazos dependen de ley, tienda, región y estado de compra. Un reembolso puede finalizar Pro. Para cobros duplicados o funciones pagadas no recibidas, indica identificador y problema."
+    ],
+    [
+      "17. Contacto y errores",
+      "Correo: natchrai75@Gmail.com. Incluye modelo, versión Android/iOS y app, papel de cámara/visor o emisor/receptor, hora, pasos y error. Para compras añade tienda, producto e identificador. Oculta códigos QR o de conexión y datos personales innecesarios en capturas. Nunca envíes contraseñas ni números completos de tarjeta."
+    ]
+  ],
+  "fr": [
+    [
+      "1. Avant la connexion",
+      "Mettez les deux apps à jour et essayez d’abord le même Wi-Fi. Le Wi-Fi est le réglage par défaut ; les données mobiles dépendent des réglages Pro et de la compatibilité. Vérifiez internet, l’accès caméra et au réseau local si demandé. Créez le QR sur la caméra et scannez-le sur l’écran récepteur. Isolation des clients, Wi-Fi invité ou VPN peuvent gêner."
+    ],
+    [
+      "2. Problèmes de QR ou d’association",
+      "Vérifiez autorisation caméra, luminosité du QR, mise au point et distance. Caméra et fichiers utilisent des QR et menus distincts. Générez un nouveau QR si la connexion est terminée ou occupée. Rouvrez les apps et vérifiez le réseau. Ne publiez pas les QR ni les informations de connexion."
+    ],
+    [
+      "3. Retard, qualité ou déconnexions",
+      "La qualité peut s’ajuster après connexion. Rapprochez-vous du routeur, fermez les apps gourmandes et réduisez la qualité. Vérifiez économie d’énergie, verrouillage, arrière-plan, chaleur et batterie. Le 720p standard est gratuit ; le FHD nécessite Pro. Résolution réelle et stabilité dépendent des deux appareils et du réseau."
+    ],
+    [
+      "4. Photos, enregistrement et sauvegarde",
+      "Vérifiez connexion, compte à rebours, espace et autorisations photos/médias. Une demande de capture sur la caméra et une capture de l’écran récepteur peuvent être sauvegardées sur des appareils différents : consultez le message de sauvegarde. Délai, prises successives et durée de capture connectée suivent les réglages Pro valides de la caméra. Attendez la fin d’enregistrement et de sauvegarde avant de déconnecter et sauvegardez séparément les fichiers importants."
+    ],
+    [
+      "5. Envoyer et recevoir des fichiers",
+      "Ouvrez « Transfert de fichiers ». Côté expéditeur, choisissez les fichiers et « Créer un QR d’envoi » ; côté destinataire, « Scanner le QR · Recevoir ». Pro n’est pas nécessaire. Vérifiez réseau, accès fichiers, espace et destination sur les deux appareils. Gardez apps et connexion actives jusqu’à la fin. Après échec ou annulation, vérifiez les fichiers sauvegardés et recommencez avec un nouveau QR. Un QR caméra ne convient pas."
+    ],
+    [
+      "6. Loupe et extraction de texte",
+      "Agrandissez petits caractères ou objets sans autre appareil associé. Autorisez la caméra et ajustez mise au point, distance et éclairage. Figez l’image puis sélectionnez la zone de texte en faisant glisser pour en extraire le texte. Vérifiez, modifiez et copiez le résultat. En cas d’échec, ajustez zone, netteté et lumière. La loupe ne propose pas de dessin partagé."
+    ],
+    [
+      "7. Partage vidéo · Dessin",
+      "Quand caméra et écran récepteur sont connectés, utilisez les outils de dessin pour marquer l’image et partager les marques avec l’autre appareil. Choisissez couleur et épaisseur du stylo. Si elles ne passent pas, vérifiez les versions des deux apps et la connexion."
+    ],
+    [
+      "8. Partage vidéo · Image figée",
+      "Figez l’image partagée pour l’examiner. Vous pouvez sauvegarder l’image figée et reprendre la vidéo pour revenir au direct. Figer l’image et arrêter un enregistrement sont deux fonctions distinctes : vérifiez aussi l’état d’enregistrement."
+    ],
+    [
+      "9. Partage vidéo · Détection de mouvement",
+      "Détectez les mouvements dans l’image caméra pendant le partage vidéo. Gardez les deux écrans ouverts et vérifiez délai de démarrage et état affiché. Stabilisez la caméra et limitez les variations de lumière. Suivez les indications pour arrêter la détection."
+    ],
+    [
+      "10. Partage vidéo · Photos",
+      "Utilisez la capture photo de l’écran de partage vidéo. Vérifiez compte à rebours et message de sauvegarde. Les demandes à la caméra et les captures de l’écran récepteur peuvent être enregistrées sur des appareils différents. Prises successives et délai avancés suivent les réglages Pro valides de la caméra. Dans les réglages Pro, ajustez l’intervalle et le nombre de prises pour réaliser jusqu’à 100 photos à intervalles."
+    ],
+    [
+      "11. Partage vidéo · Enregistrement vidéo",
+      "Utilisez l’enregistrement de l’écran de partage vidéo. Vérifiez compte à rebours, état et temps restant. Maintenez la connexion jusqu’à la fin de l’enregistrement et de la sauvegarde. Délai et durée avancés suivent les réglages Pro valides de la caméra. Vérifiez espace, autorisations médias et batterie."
+    ],
+    [
+      "12. Fonctions gratuites et appareil Pro",
+      "L’association caméra/écran de base, le 720p et les fichiers sont gratuits. Pro propose FHD et réglages de prises successives, délai, durée, filigranes et noms de fichiers. Pour la capture connectée, seule la caméra nécessite un droit Pro valide ; un appareil uniquement récepteur n’a pas besoin d’achat distinct. Consultez les fonctions de votre version avant d’acheter."
+    ],
+    [
+      "13. Prix absents ou achat impossible",
+      "Selon région, boutique et version, Pro peut proposer un abonnement mensuel, annuel ou un achat à vie. Si les prix manquent ou l’achat est désactivé, vérifiez internet, compte de boutique, mises à jour et restrictions, puis réessayez. Certains produits peuvent être indisponibles. Si vous avez payé ou attendez une approbation, vérifiez historique et statut avant de racheter. Confirmez prix et conditions sur l’écran de paiement de la boutique."
+    ],
+    [
+      "14. Restauration et Pro verrouillé",
+      "Connectez-vous au même compte Apple ou Google que pour l’achat et utilisez la restauration ou vérification dans l’app avec internet. Pour la capture connectée, vérifiez la caméra. Les achats ne sont pas transférés ni partagés automatiquement entre Apple et Google Play. Expiration, remboursement ou révocation peuvent rétablir les réglages gratuits ou fermer une connexion. Si un achat valide reste verrouillé, contactez-nous avec l’identifiant de commande."
+    ],
+    [
+      "15. Renouvellement et résiliation",
+      "iPhone/iPad : Réglages → compte Apple → Abonnements. Android : Google Play → profil → Paiements et abonnements → Abonnements. Les plans mensuels et annuels se renouvellent sauf résiliation. Vérifiez date et délai de la boutique et résiliez à l’avance. L’accès reste normalement valable durant la période payée. Désinstaller ou ne plus utiliser ne résilie pas. L’achat à vie ne se renouvelle pas."
+    ],
+    [
+      "16. Remboursement et doubles débits",
+      "Pour Apple, utilisez sa demande de remboursement ; pour Google Play, l’aide Play ou notre e-mail. Résiliation et remboursement sont distincts. Éligibilité et délais dépendent de la loi, boutique, région et statut d’achat. Un remboursement peut terminer Pro. Signalez doubles débits ou fonctions payées non fournies avec identifiant de commande et description."
+    ],
+    [
+      "17. Contact et signalement",
+      "E-mail : natchrai75@Gmail.com. Indiquez modèles, versions Android/iOS et app, rôle caméra/écran ou expéditeur/destinataire, heure, étapes et message d’erreur. Pour un achat, ajoutez boutique, produit et identifiant de commande. Masquez QR, codes de connexion et données personnelles inutiles dans les captures. N’envoyez jamais de mot de passe ni de numéro complet de carte."
+    ]
+  ],
+  "ar": [
+    [
+      "1. قبل الاتصال",
+      "حدّث التطبيق على الجهازين وجرّب أولاً شبكة Wi-Fi نفسها. Wi-Fi هو الإعداد الافتراضي؛ تعتمد بيانات الهاتف على إعدادات Pro والدعم. تحقق من الإنترنت وإذن الكاميرا والشبكة المحلية إذا طلبه النظام. أنشئ QR على جهاز الكاميرا وامسحه بجهاز العرض. قد يؤثر عزل أجهزة الراوتر أو شبكة الضيوف أو VPN."
+    ],
+    [
+      "2. مشكلات QR والاقتران",
+      "تحقق من إذن الكاميرا وسطوع شاشة QR والتركيز والمسافة. تستخدم الكاميرا ونقل الملفات رموزاً وقوائم مختلفة. أنشئ رمزاً جديداً إذا انتهى الاتصال أو كان مستخدماً. أعد فتح التطبيقين وتحقق من الشبكة. لا تنشر QR أو معلومات الاتصال علناً."
+    ],
+    [
+      "3. التأخير والجودة والانقطاع",
+      "قد تتكيف الجودة بعد الاقتران. اقترب من الراوتر وأغلق التطبيقات الثقيلة وخفّض الجودة. تحقق من توفير الطاقة وقفل الشاشة والخلفية والحرارة والبطارية. جودة 720p الأساسية مجانية واختيار FHD يتطلب Pro. تعتمد الدقة الفعلية والاستقرار على الجهازين والشبكة."
+    ],
+    [
+      "4. الصور والتسجيل والحفظ",
+      "تحقق من الاتصال والعد التنازلي والمساحة وأذونات الصور والوسائط. طلب التصوير من الكاميرا والتقاط شاشة جهاز العرض قد يحفظان على جهازين مختلفين؛ راجع رسالة الحفظ. تتبع إعدادات التأخير والتصوير المتتابع والمدة أثناء الاتصال إعدادات Pro الصالحة للكاميرا. انتظر اكتمال التسجيل والحفظ قبل الفصل واحتفظ بنسخ مستقلة للملفات المهمة."
+    ],
+    [
+      "5. إرسال الملفات واستلامها",
+      "افتح «نقل الملفات». اختر الملفات على المرسل ثم «إنشاء رمز QR للإرسال»، وعلى المستقبل «مسح QR · استلام». لا يلزم Pro. تحقق من الشبكة والوصول للملفات والمساحة والوجهة على الجهازين. أبقِ التطبيقين والاتصال حتى الاكتمال. بعد الفشل أو الإلغاء راجع الملفات المحفوظة وأعد البدء برمز جديد. لا يصلح QR الكاميرا لنقل الملفات."
+    ],
+    [
+      "6. المكبّر واستخراج النص",
+      "كبّر الحروف الصغيرة أو الأشياء دون اقتران جهاز آخر. اسمح بالكاميرا واضبط التركيز والمسافة والإضاءة. جمّد الصورة ثم اسحب لتحديد منطقة النص واستخراجه. راجع النتيجة وعدّلها وانسخها. عند الفشل اضبط المنطقة والتركيز والضوء وحاول مجدداً. لا يتضمن المكبّر مشاركة الرسم."
+    ],
+    [
+      "7. مشاركة الفيديو · الرسم",
+      "أثناء اتصال الكاميرا والعرض لمشاركة الفيديو، استخدم أدوات الرسم لوضع علامات ومشاركتها مع الجهاز الآخر. اختر لون القلم وسماكته. إن لم تصل العلامات فتحقق من إصداري التطبيق والاتصال."
+    ],
+    [
+      "8. مشاركة الفيديو · تجميد الشاشة",
+      "جمّد الصورة المشتركة لفحصها بالتفصيل. يمكنك حفظ الإطار واستئناف الفيديو للعودة إلى العرض المباشر. التجميد وإيقاف التسجيل وظيفتان منفصلتان، لذا تحقق أيضاً من حالة التسجيل."
+    ],
+    [
+      "9. مشاركة الفيديو · كشف الحركة",
+      "اكشف الحركة في صورة الكاميرا أثناء مشاركة الفيديو. أبقِ شاشتي الكاميرا والعرض مفتوحتين وتحقق من تأخير البدء والحالة. ثبّت الكاميرا وقلّل تغيّر الإضاءة. اتبع إرشادات الشاشة لإنهاء الكشف."
+    ],
+    [
+      "10. مشاركة الفيديو · الصور",
+      "استخدم التقاط الصور في شاشة مشاركة الفيديو. تحقق من العد التنازلي ورسالة الحفظ. قد تُحفظ طلبات تصوير الكاميرا ولقطات شاشة العرض على جهازين مختلفين. تتبع إعدادات التصوير المتتابع والتأخير المتقدمة إعدادات Pro الصالحة للكاميرا. اضبط الفاصل الزمني وعدد اللقطات في إعدادات Pro لالتقاط ما يصل إلى 100 صورة بفواصل زمنية."
+    ],
+    [
+      "11. مشاركة الفيديو · التسجيل",
+      "استخدم التسجيل في شاشة مشاركة الفيديو. تحقق من عد البدء وحالة التسجيل والوقت المتبقي وأبقِ الاتصال حتى اكتمال التسجيل والحفظ. تتبع إعدادات التأخير والمدة المتقدمة إعدادات Pro الصالحة للكاميرا. تحقق من المساحة وأذونات الوسائط والبطارية."
+    ],
+    [
+      "12. الميزات المجانية وجهاز Pro",
+      "اقتران الكاميرا والعرض الأساسي و720p ونقل الملفات مجانية. يوفر Pro اختيار FHD وإعدادات التصوير المتتابع والتأخير والمدة والعلامات المائية وأسماء الملفات. في التصوير المتصل تحتاج الكاميرا وحدها إلى صلاحية Pro، ولا يلزم شراء مستقل لجهاز العرض فقط. راجع ميزات إصدارك قبل الشراء."
+    ],
+    [
+      "13. غياب السعر أو تعذر الشراء",
+      "قد يتوفر Pro شهرياً أو سنوياً أو بشراء مدى الحياة حسب المنطقة والمتجر والإصدار. عند غياب السعر أو تعطيل الشراء تحقق من الإنترنت وحساب المتجر والتحديثات وقيود الشراء ثم حاول مجدداً. قد لا تتوفر بعض المنتجات. إذا دفعت أو تنتظر الموافقة، راجع السجل والحالة قبل تكرار الشراء. تحقق من السعر والشروط في شاشة دفع المتجر."
+    ],
+    [
+      "14. الاستعادة وقفل Pro",
+      "سجّل بحساب متجر Apple أو Google نفسه المستخدم للدفع واستعمل استعادة المشتريات أو التحقق داخل التطبيق مع الإنترنت. في التصوير المتصل تحقق من صلاحية جهاز الكاميرا. لا تنتقل المشتريات أو تُشارك تلقائياً بين Apple وGoogle Play. قد يعيد الانتهاء أو الرد أو السحب الإعدادات المجانية أو ينهي الاتصال. إذا بقي شراء صالح مقفلاً تواصل بمعرّف الطلب."
+    ],
+    [
+      "15. التجديد والإلغاء",
+      "على iPhone/iPad: الإعدادات ← حساب Apple ← الاشتراكات. على Android: Google Play ← الملف الشخصي ← الدفعات والاشتراكات ← الاشتراكات. تتجدد الخطط الشهرية والسنوية ما لم تُلغَ. تحقق من تاريخ التجديد ومهلة المتجر وألغِ مسبقاً. يستمر الوصول عادة خلال المدة المدفوعة. حذف التطبيق أو تركه لا يلغي الاشتراك. الشراء مدى الحياة لا يتجدد."
+    ],
+    [
+      "16. رد المبالغ وتكرار الرسوم",
+      "استخدم طلب رد Apple لمشترياتها، وإرشادات Play أو بريد الدعم لمشتريات Google Play. الإلغاء وطلب الرد منفصلان. تعتمد الأهلية والمدة على القانون والمتجر والمنطقة وحالة الشراء. قد ينتهي Pro بعد الرد. أرسل معرّف الطلب ووصف المشكلة عند تكرار الرسوم أو غياب الميزات المدفوعة."
+    ],
+    [
+      "17. التواصل والإبلاغ عن الأخطاء",
+      "البريد: natchrai75@Gmail.com. اذكر طراز الجهاز وإصداري النظام والتطبيق ودور الكاميرا أو العرض أو الإرسال أو الاستلام ووقت الخطأ وخطواته ورسالته. للمشتريات أضف المتجر والمنتج ومعرّف الطلب. أخفِ رموز QR والاتصال والمعلومات الشخصية غير اللازمة من الصور. لا ترسل كلمات المرور أو أرقام البطاقات الكاملة."
+    ]
+  ]
+};
+const UPDATED = {
+  "ko": "최종 업데이트: 2026년 12월 13일",
+  "en": "Last updated: December 13, 2026",
+  "ja": "最終更新：2026年12月13日",
+  "de": "Zuletzt aktualisiert: 13. Dezember 2026",
+  "es": "Última actualización: 13 de diciembre de 2026",
+  "fr": "Dernière mise à jour : 13 décembre 2026",
+  "ar": "آخر تحديث: 13 ديسمبر 2026"
+};
 const COMMON = {
   "en": {
     "home": "Home",
@@ -471,7 +975,106 @@ const COMMON = {
   }
 };
 const LANG_NAMES = {"en": "English", "ko": "한국어", "ja": "日本語", "ar": "العربية", "de": "Deutsch", "es": "Español", "fr": "Français"};
-const NOTICE = {"en": "ViewSide Link is currently provided as a free testing/open test service. Based on testing results and user feedback, some features may be added, changed, or separated as Pro features in the future, and in-app purchases may be introduced. Any paid feature will be clearly shown before purchase, and payments will be processed through the official app market payment system.", "ko": "ViewSide Link는 현재 무료 테스트/오픈 테스트 형태로 제공되고 있습니다. 향후 테스트 결과와 사용자 의견을 반영해 일부 기능이 추가, 변경되거나 Pro 기능으로 분리될 수 있으며, 인앱결제가 도입될 수 있습니다. 유료 기능은 구매 전 가격과 조건을 명확히 안내하며, 결제는 각 앱 마켓의 공식 결제 시스템을 통해 처리됩니다.", "ja": "ViewSide Linkは現在、無料テスト／オープンテストとして提供されています。今後、テスト結果やユーザーのフィードバックを反映し、一部機能が追加・変更されたり、Pro機能として分離されたり、アプリ内課金が導入される場合があります。有料機能は購入前に価格と条件を明確に表示し、決済は各アプリマーケットの公式決済システムを通じて処理されます。", "ar": "يُقدَّم ViewSide Link حاليًا كخدمة اختبار مجانية/اختبار مفتوح. وبناءً على نتائج الاختبار وملاحظات المستخدمين، قد تتم إضافة بعض الميزات أو تغييرها أو فصلها كميزات Pro في المستقبل، وقد يتم تقديم عمليات شراء داخل التطبيق. سيتم توضيح سعر وشروط أي ميزة مدفوعة قبل الشراء، وستتم معالجة المدفوعات من خلال نظام الدفع الرسمي لمتجر التطبيق.", "de": "ViewSide Link wird derzeit als kostenloser Test-/Open-Test-Dienst bereitgestellt. Auf Grundlage der Testergebnisse und des Nutzerfeedbacks können künftig einige Funktionen ergänzt, geändert oder als Pro-Funktionen getrennt werden; außerdem können In-App-Käufe eingeführt werden. Kostenpflichtige Funktionen werden vor dem Kauf klar mit Preis und Bedingungen angezeigt, und Zahlungen werden über das offizielle Zahlungssystem des jeweiligen App-Marktplatzes abgewickelt.", "es": "ViewSide Link se ofrece actualmente como servicio gratuito de prueba/prueba abierta. Según los resultados de las pruebas y los comentarios de los usuarios, algunas funciones podrán añadirse, modificarse o separarse como funciones Pro en el futuro, y podrán introducirse compras dentro de la app. Cualquier función de pago mostrará claramente su precio y condiciones antes de la compra, y los pagos se procesarán mediante el sistema oficial de pago de cada tienda de apps.", "fr": "ViewSide Link est actuellement proposé comme service gratuit de test/test ouvert. Selon les résultats des tests et les retours des utilisateurs, certaines fonctionnalités pourront être ajoutées, modifiées ou séparées en fonctionnalités Pro à l’avenir, et des achats intégrés pourront être introduits. Toute fonctionnalité payante affichera clairement son prix et ses conditions avant l’achat, et les paiements seront traités via le système de paiement officiel de chaque boutique d’applications."};
+const NOTICE = {
+  "ko": "연결·촬영·파일 전송부터 Pro 구매·복원·구독 관리까지 안내합니다. 카메라용 QR과 파일 전송용 QR을 구분하고, 연결 촬영의 Pro 설정은 카메라 기기에서 확인하세요. 판매 가능 여부와 메뉴는 지역·스토어·앱 버전에 따라 다릅니다.",
+  "en": "Find help with pairing, capture, file transfer, Pro purchases, restoration and subscriptions. Use the correct QR type and check Pro settings on the camera device for connected capture. Availability and menus vary by region, store and app version.",
+  "ja": "接続・撮影・ファイル転送・Pro購入と復元・購読管理をご案内します。QRの種類を区別し、接続撮影のPro設定はカメラ側で確認してください。販売状況とメニューは地域・ストア・バージョンで異なります。",
+  "de": "Hilfe zu Verbindung, Aufnahme, Dateien, Pro-Kauf, Wiederherstellung und Abos. Verwenden Sie den richtigen QR-Typ und prüfen Sie Pro am Kameragerät. Verfügbarkeit und Menüs variieren nach Region, Store und Version.",
+  "es": "Ayuda con conexión, captura, archivos, compra Pro, restauración y suscripciones. Usa el QR correcto y revisa Pro en la cámara. Disponibilidad y menús varían según región, tienda y versión.",
+  "fr": "Aide pour connexion, capture, fichiers, achats Pro, restauration et abonnements. Utilisez le bon QR et vérifiez Pro sur la caméra. Disponibilité et menus varient selon région, boutique et version.",
+  "ar": "مساعدة للاتصال والتصوير والملفات وشراء Pro والاستعادة والاشتراكات. استخدم نوع QR الصحيح وتحقق من Pro على الكاميرا. يختلف التوفر والقوائم حسب المنطقة والمتجر والإصدار."
+};
+const RESOURCE_LABELS = {
+  "ko": [
+    "개인정보처리방침",
+    "Apple 구독 관리",
+    "Google Play 구독 관리",
+    "Apple 환불 요청",
+    "Google Play 환불 안내",
+    "지원 페이지",
+    "이메일 문의",
+    "Apple 표준 EULA",
+    "이용약관"
+  ],
+  "en": [
+    "Privacy Policy",
+    "Apple subscription management",
+    "Google Play subscription management",
+    "Apple refund request",
+    "Google Play refunds",
+    "Support",
+    "Email support",
+    "Apple Standard EULA",
+    "Terms of Use"
+  ],
+  "ja": [
+    "プライバシーポリシー",
+    "Appleの購読管理",
+    "Google Playの購読管理",
+    "Appleの返金申請",
+    "Google Playの返金案内",
+    "サポート",
+    "メールで問い合わせ",
+    "Apple標準EULA",
+    "利用規約"
+  ],
+  "de": [
+    "Datenschutzerklärung",
+    "Apple-Abos verwalten",
+    "Google-Play-Abos verwalten",
+    "Apple-Erstattung",
+    "Google-Play-Erstattungen",
+    "Support",
+    "E-Mail-Kontakt",
+    "Apple Standard-EULA",
+    "Nutzungsbedingungen"
+  ],
+  "es": [
+    "Política de privacidad",
+    "Gestionar suscripción Apple",
+    "Gestionar suscripción Google Play",
+    "Solicitar reembolso Apple",
+    "Reembolsos Google Play",
+    "Soporte",
+    "Contacto por correo",
+    "EULA estándar de Apple",
+    "Términos de uso"
+  ],
+  "fr": [
+    "Politique de confidentialité",
+    "Gérer l’abonnement Apple",
+    "Gérer l’abonnement Google Play",
+    "Demander un remboursement Apple",
+    "Remboursements Google Play",
+    "Assistance",
+    "Contact par e-mail",
+    "EULA standard Apple",
+    "Conditions d’utilisation"
+  ],
+  "ar": [
+    "سياسة الخصوصية",
+    "إدارة اشتراك Apple",
+    "إدارة اشتراك Google Play",
+    "طلب رد من Apple",
+    "إرشادات رد Google Play",
+    "الدعم",
+    "التواصل بالبريد",
+    "اتفاق Apple القياسي",
+    "شروط الاستخدام"
+  ]
+};
+const RESOURCE_URLS = [
+  "./privacy.html",
+  "https://support.apple.com/118428",
+  "https://support.google.com/googleplay/answer/7018481",
+  "https://support.apple.com/118223",
+  "https://support.google.com/googleplay/answer/2479637",
+  "./support.html",
+  "mailto:natchrai75@Gmail.com",
+  "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "./terms.html"
+];
+const SECTION_RESOURCES = { 11: [8], 14: [1, 2], 15: [3, 4], 16: [6, 0, 8] };
 const DEFAULT_LANG = "en";
 const RTL_LANGS = new Set(["ar"]);
 
@@ -500,7 +1103,7 @@ function render(lang) {
 
   const content = document.getElementById("content");
   content.innerHTML = "";
-  SECTIONS[lang].forEach(([heading, body]) => {
+  SECTIONS[lang].forEach(([heading, body], index) => {
     const section = document.createElement("section");
     section.className = "policy-section";
     const h2 = document.createElement("h2");
@@ -509,6 +1112,18 @@ function render(lang) {
     p.textContent = body;
     section.appendChild(h2);
     section.appendChild(p);
+    if (SECTION_RESOURCES[index]) {
+      const links = document.createElement("p");
+      links.className = "policy-resources";
+      SECTION_RESOURCES[index].forEach((resource, position) => {
+        if (position) links.appendChild(document.createTextNode(" · "));
+        const link = document.createElement("a");
+        link.href = RESOURCE_URLS[resource];
+        link.textContent = RESOURCE_LABELS[lang][resource];
+        links.appendChild(link);
+      });
+      section.appendChild(links);
+    }
     content.appendChild(section);
   });
 

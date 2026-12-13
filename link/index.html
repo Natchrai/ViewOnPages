@@ -261,7 +261,7 @@ main{position:relative;z-index:3;background:linear-gradient(to bottom,#020817,#0
 @media(max-width:960px){
   .steps{
     grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-template-areas:"video-qr video-scan" "file-qr file-scan" "file-track file-track" "result result";
+    grid-template-areas:"video-qr file-qr" "video-scan file-scan" "file-track file-track" "result result";
   }
   .step-track{inset-inline:25%}
   .step-track-file{position:static;grid-area:file-track;width:50%;justify-self:center}
@@ -610,7 +610,7 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
       </article>
       <article class="case-card" id="case-panel-8" role="tabpanel" aria-labelledby="case-tab-8" tabindex="0" hidden>
         <img src="./assets/info1.webp" loading="lazy" alt="작은 글씨와 초소형 물체를 확대해서 확인하는 돋보기 모드">
-        <div class="case-caption"><div class="case-chip" data-i18n="case8.chip">Magnifier mode</div><h3 data-i18n="case8.title">See small text and part numbers <br>large and clear</h3><p data-i18n="case8.text">Enlarge fine print, part numbers, and tiny objects on your phone screen.</p></div>
+        <div class="case-caption"><div class="case-chip" data-i18n="case8.chip">Magnifier mode</div><h3 data-i18n="case8.title">See small text and part numbers <br>large and clear</h3><p data-i18n="case8.text">Enlarge fine print, part numbers, and tiny objects on your phone screen.<br>Freeze the image, then select a block of text to extract it.</p></div>
       </article>
     </div>
   </section>
@@ -663,7 +663,7 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
         <details class="faq-item"><summary><h3 data-i18n="faq5.q">Can I send files as well as video?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq5.a">Yes. Select files on the sending device to create a QR code. Scan it on the receiving device and accept the transfer. File transfer is a basic feature.</p></div></details>
         <details class="faq-item"><summary><h3 data-i18n="faq6.q">Can I zoom in or freeze the screen?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq6.a">Yes. Zoom and freeze help you inspect details or a particular moment, and you can save a frozen frame as a photo. Tools such as a magnifier, crosshair and drawing are also available.</p></div></details>
         <details class="faq-item"><summary><h3 data-i18n="faq7.q">Can Android and iPhone connect to each other?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq7.a">Yes. Install the app on each Android or iPhone device to connect them. Keep both apps up to date. Available settings and behavior may vary by device and operating system.</p></div></details>
-        <details class="faq-item"><summary><h3 data-i18n="faq8.q">What is included in basic and Pro features?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq8.a">The Viewer and file transfer are basic features. All Pro features are available until in-app purchases are introduced. After that, some features in Pro Settings will require an in-app purchase. See Pro Features & Purchases in the app for details.</p></div></details>
+        <details class="faq-item"><summary><h3 data-i18n="faq8.q">What is included in basic and Pro features?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq8.a">Basic camera/viewer pairing, standard quality (720p) and file transfer are free. Pro offers FHD (1080p) and advanced settings for interval capture, capture delay, recording duration, watermarks and filenames. For connected capture, only the camera device needs Pro; a viewer-only device needs no separate purchase.<br><br>Pro is available as a monthly or yearly auto-renewing subscription or a one-time lifetime purchase. Subscriptions renew each selected billing period unless cancelled. The lifetime purchase provides ongoing access to the Pro features included in that product without recurring payments.<br><br>Product availability may vary by region, store and app version. Check actual prices and purchase conditions in the app and the App Store or Google Play payment screen.</p></div></details>
       </div>
     </div>
   </section>
@@ -752,7 +752,7 @@ const I18N = {
     "case7.text": "Clearly check areas that are hard to see alone, such as the jawline, sideburns, and side lines.",
     "case8.chip": "Magnifier mode",
     "case8.title": "See small text and part numbers <br>large and clear",
-    "case8.text": "Enlarge fine print, part numbers, and tiny objects on your phone screen.",
+    "case8.text": "Enlarge fine print, part numbers, and tiny objects on your phone screen.<br>Freeze the image, then select a block of text to extract it.",
     "features.title": "Simple features that matter",
     "feature1.title": "Real-time camera sharing",
     "feature1.text": "View the Camera device’s screen in real time on the Viewer device.",
@@ -791,7 +791,7 @@ const I18N = {
     "faq7.q": "Can Android and iPhone connect to each other?",
     "faq7.a": "Yes. Install the app on each Android or iPhone device to connect them. Keep both apps up to date. Available settings and behavior may vary by device and operating system.",
     "faq8.q": "What is included in basic and Pro features?",
-    "faq8.a": "The Viewer and file transfer are basic features. All Pro features are available until in-app purchases are introduced. After that, some features in Pro Settings will require an in-app purchase. See Pro Features & Purchases in the app for details.",
+    "faq8.a": "Basic camera/viewer pairing, standard quality (720p) and file transfer are free. Pro offers FHD (1080p) and advanced settings for interval capture, capture delay, recording duration, watermarks and filenames. For connected capture, only the camera device needs Pro; a viewer-only device needs no separate purchase.<br><br>Pro is available as a monthly or yearly auto-renewing subscription or a one-time lifetime purchase. Subscriptions renew each selected billing period unless cancelled. The lifetime purchase provides ongoing access to the Pro features included in that product without recurring payments.<br><br>Product availability may vary by region, store and app version. Check actual prices and purchase conditions in the app and the App Store or Google Play payment screen.",
     "footer.slogan": "See what you couldn’t see before.",
     "footer.tagline": "Real-time camera sharing",
     "footer.top": "Back to top",
@@ -853,7 +853,7 @@ const I18N = {
     "case7.text": "턱선, 구레나룻, 옆 라인처럼 혼자 보기 어려운 부분을 선명하게 확인하세요.",
     "case8.chip": "돋보기 모드",
     "case8.title": "작은 글씨와 부품 번호를 <br>크고 선명하게",
-    "case8.text": "미세한 글씨, 부품 번호, 작은 물체를 휴대폰 화면으로 크게 확인할 수 있습니다.",
+    "case8.text": "미세한 글씨, 부품 번호, 작은 물체를 휴대폰 화면으로 크게 확인할 수 있습니다.<br>화면을 정지한 뒤 글씨 영역을 블록으로 선택해서 텍스트를 추출해 보세요.",
     "features.title": "쉽고 빠르고 안전한 연결",
     "feature1.title": "실시간 카메라 공유",
     "feature1.text": "Camera 기기의 화면을 Viewer 기기에서 실시간으로 확인합니다.",
@@ -892,7 +892,7 @@ const I18N = {
     "faq7.q": "Android와 iPhone을 함께 사용할 수 있나요?",
     "faq7.a": "네. Android와 iPhone에 각각 앱을 설치해 함께 연결할 수 있습니다. 두 기기 모두 최신 버전으로 업데이트해 사용해 주세요. 기기와 운영체제에 따라 제공되는 설정이나 동작은 다를 수 있습니다.",
     "faq8.q": "무료 기능과 Pro 기능은 어떻게 다른가요?",
-    "faq8.a": "뷰어와 파일 전송은 기본 기능입니다. 인앱결제 도입 전까지는 모든 Pro 기능도 사용할 수 있습니다. 결제가 도입되면 Pro 환경설정의 일부 기능은 인앱결제 후 이용할 수 있으며, 자세한 안내는 앱의 Pro 기능 및 결제 안내에서 확인할 수 있습니다.",
+    "faq8.a": "기본 카메라·뷰어 연결, 기본 화질(720p), 파일 전송은 무료입니다. Pro는 FHD(1080p), 인터벌 촬영, 촬영 지연·녹화 시간, 워터마크·파일명 등 고급 설정을 제공합니다. 연결 촬영에서는 카메라로 사용하는 기기만 Pro가 필요하며, 뷰어로만 사용하는 기기는 별도 구매가 필요하지 않습니다.<br><br>Pro는 월간·연간 자동 갱신 구독 또는 일회성 평생 이용권으로 구매할 수 있습니다. 월간·연간 구독은 해지하지 않으면 선택한 주기마다 자동 갱신되며, 평생 이용권은 정기 결제 없이 해당 상품에 포함된 Pro 기능을 계속 이용하는 방식입니다.<br><br>상품 제공 여부는 지역·스토어·앱 버전에 따라 다를 수 있습니다. 실제 가격과 구매 조건은 앱의 구매 화면과 App Store 또는 Google Play 결제 화면에서 확인하세요.",
     "footer.slogan": "보이지 않던 것을, 이제 확인하세요.",
     "footer.tagline": "실시간 카메라 공유",
     "footer.top": "맨 위로",
@@ -954,7 +954,7 @@ const I18N = {
     "case7.text": "Sieh Kieferlinie, Koteletten und Seitenlinien klarer, die allein schwer zu erkennen sind.",
     "case8.chip": "Lupe",
     "case8.title": "Kleine Schrift und Teilenummern <br>groß und klar",
-    "case8.text": "Vergrößere feine Schrift, Teilenummern und kleine Objekte auf dem Smartphone-Bildschirm.",
+    "case8.text": "Vergrößere feine Schrift, Teilenummern und kleine Objekte auf dem Smartphone-Bildschirm.<br>Halte das Bild an und wähle einen Textbereich aus, um den Text zu extrahieren.",
     "features.title": "Nur die Funktionen, die zählen",
     "feature1.title": "Kamera in Echtzeit teilen",
     "feature1.text": "Sieh den Bildschirm des Camera-Geräts in Echtzeit auf dem Viewer-Gerät.",
@@ -993,7 +993,7 @@ const I18N = {
     "faq7.q": "Können Android und iPhone miteinander verbunden werden?",
     "faq7.a": "Ja. Installiere die App auf beiden Geräten und halte sie aktuell. Einstellungen und Verhalten können je nach Gerät und Betriebssystem variieren.",
     "faq8.q": "Was unterscheidet Grundfunktionen und Pro?",
-    "faq8.a": "Viewer und Dateiübertragung sind Grundfunktionen. Bis zur Einführung von In-App-Käufen sind alle Pro-Funktionen verfügbar. Danach erfordern einige Funktionen in den Pro-Einstellungen einen Kauf. Details findest du in der App unter Pro-Funktionen und Käufe.",
+    "faq8.a": "Grundlegende Kamera-/Viewer-Verbindung, Standardqualität (720p) und Dateiübertragung sind kostenlos. Pro bietet FHD (1080p) und erweiterte Einstellungen für Intervallaufnahmen, Verzögerung, Videodauer, Wasserzeichen und Dateinamen. Bei verbundenen Aufnahmen benötigt nur das Kameragerät Pro; reine Viewer brauchen keinen eigenen Kauf.<br><br>Pro ist als monatliches oder jährliches automatisch verlängerndes Abo oder einmaliger Lifetime-Kauf erhältlich. Abos verlängern sich im gewählten Rhythmus, sofern sie nicht gekündigt werden. Der Lifetime-Kauf ermöglicht die fortlaufende Nutzung der enthaltenen Pro-Funktionen ohne wiederkehrende Zahlungen.<br><br>Verfügbarkeit variiert nach Region, Store und App-Version. Prüfen Sie Preise und Kaufbedingungen in der App und im Zahlungsdialog von App Store oder Google Play.",
     "footer.slogan": "Sieh, was du vorher nicht sehen konntest.",
     "footer.tagline": "Kamera in Echtzeit teilen",
     "footer.top": "Nach oben",
@@ -1055,7 +1055,7 @@ const I18N = {
     "case7.text": "Ve claramente mandíbula, patillas y líneas laterales que son difíciles de revisar solo.",
     "case8.chip": "Modo lupa",
     "case8.title": "Texto pequeño y números de pieza <br>grandes y claros",
-    "case8.text": "Amplía letras pequeñas, números de pieza y objetos diminutos en la pantalla del teléfono.",
+    "case8.text": "Amplía letras pequeñas, números de pieza y objetos diminutos en la pantalla del teléfono.<br>Congela la imagen y selecciona un bloque de texto para extraerlo.",
     "features.title": "Funciones simples y necesarias",
     "feature1.title": "Cámara en tiempo real",
     "feature1.text": "Ve la pantalla del dispositivo Camera en tiempo real en el dispositivo Viewer.",
@@ -1094,7 +1094,7 @@ const I18N = {
     "faq7.q": "¿Pueden conectarse Android y iPhone?",
     "faq7.a": "Sí. Instala la app en ambos dispositivos y mantenla actualizada. Los ajustes y el funcionamiento pueden variar según el dispositivo y el sistema operativo.",
     "faq8.q": "¿Qué diferencia hay entre las funciones básicas y Pro?",
-    "faq8.a": "El visor y el envío de archivos son funciones básicas. Todas las funciones Pro están disponibles hasta que se introduzcan las compras dentro de la app. Después, algunas funciones de los ajustes Pro requerirán una compra. Consulta la información sobre funciones Pro y compras en la app.",
+    "faq8.a": "El enlace básico cámara/visor, la calidad estándar (720p) y la transferencia de archivos son gratuitos. Pro ofrece FHD (1080p) y ajustes avanzados de capturas por intervalos, retardo, duración de grabación, marcas de agua y nombres de archivo. En captura conectada solo la cámara necesita Pro; el visor exclusivo no requiere otra compra.<br><br>Pro se compra como suscripción mensual o anual con renovación automática o compra única de por vida. Las suscripciones se renuevan cada período elegido salvo cancelación. La compra de por vida permite seguir usando las funciones Pro incluidas en ese producto sin pagos recurrentes.<br><br>La disponibilidad varía según región, tienda y versión. Consulta precios y condiciones en la app y la pantalla de pago de App Store o Google Play.",
     "footer.slogan": "Mira lo que antes no podías ver.",
     "footer.tagline": "Cámara compartida en tiempo real",
     "footer.top": "Arriba",
@@ -1156,7 +1156,7 @@ const I18N = {
     "case7.text": "Voyez clairement la mâchoire, les pattes et les lignes latérales difficiles à vérifier seul.",
     "case8.chip": "Mode loupe",
     "case8.title": "Petits textes et numéros de pièce <br>grands et nets",
-    "case8.text": "Agrandissez petits caractères, numéros de pièce et objets minuscules sur l’écran du téléphone.",
+    "case8.text": "Agrandissez petits caractères, numéros de pièce et objets minuscules sur l’écran du téléphone.<br>Figez l’image puis sélectionnez un bloc de texte pour l’extraire.",
     "features.title": "Des fonctions simples et utiles",
     "feature1.title": "Partage de caméra en temps réel",
     "feature1.text": "Affichez l’écran de l’appareil Camera en temps réel sur l’appareil Viewer.",
@@ -1195,7 +1195,7 @@ const I18N = {
     "faq7.q": "Android et iPhone peuvent-ils se connecter ?",
     "faq7.a": "Oui. Installez l’app sur chaque appareil et gardez les deux versions à jour. Les réglages et le fonctionnement peuvent varier selon l’appareil et le système.",
     "faq8.q": "Quelle différence entre les fonctions de base et Pro ?",
-    "faq8.a": "Le mode écran et le transfert de fichiers sont des fonctionnalités de base. Toutes les fonctions Pro sont disponibles jusqu’à l’introduction des achats intégrés. Ensuite, certaines fonctions des réglages Pro nécessiteront un achat. Consultez les informations sur les fonctionnalités Pro et les achats dans l’app.",
+    "faq8.a": "L’association caméra/écran de base, la qualité standard (720p) et le transfert de fichiers sont gratuits. Pro propose le FHD (1080p) et des réglages avancés de prises à intervalles, délai, durée d’enregistrement, filigranes et noms de fichiers. Pour la capture connectée, seule la caméra nécessite Pro ; un appareil uniquement récepteur n’a pas besoin d’achat distinct.<br><br>Pro est proposé en abonnement mensuel ou annuel à renouvellement automatique ou en achat unique à vie. Les abonnements se renouvellent selon la période choisie sauf résiliation. L’achat à vie permet l’utilisation continue des fonctions Pro incluses dans ce produit sans paiement récurrent.<br><br>La disponibilité varie selon région, boutique et version. Vérifiez prix et conditions dans l’app et l’écran de paiement App Store ou Google Play.",
     "footer.slogan": "Voyez ce que vous ne pouviez pas voir auparavant.",
     "footer.tagline": "Partage de caméra en temps réel",
     "footer.top": "Haut de page",
@@ -1257,7 +1257,7 @@ const I18N = {
     "case7.text": "あごのライン、もみあげ、横のラインなど、ひとりでは見えにくい部分を鮮明に確認できます。",
     "case8.chip": "拡大モード",
     "case8.title": "小さな文字や部品番号を <br>大きく鮮明に",
-    "case8.text": "細かな文字、部品番号、小さな物をスマートフォン画面で大きく確認できます。",
+    "case8.text": "細かな文字、部品番号、小さな物をスマートフォン画面で大きく確認できます。<br>画面を停止して文字の範囲をブロックで選択し、文字を抽出してみてください。",
     "features.title": "必要な機能だけをシンプルに",
     "feature1.title": "リアルタイムカメラ共有",
     "feature1.text": "Camera端末の映像をViewer端末でリアルタイムに確認できます。",
@@ -1296,7 +1296,7 @@ const I18N = {
     "faq7.q": "AndroidとiPhoneを一緒に使えますか？",
     "faq7.a": "はい。それぞれにアプリをインストールして接続できます。両方とも最新バージョンをご利用ください。設定や動作は端末とOSによって異なる場合があります。",
     "faq8.q": "基本機能とPro機能の違いは？",
-    "faq8.a": "ビューアーとファイル転送は基本機能です。アプリ内購入の導入まではすべてのPro機能も利用できます。導入後はPro設定の一部に購入が必要となります。詳しくはアプリ内のPro機能と購入についてをご確認ください。",
+    "faq8.a": "基本のカメラ・ビューアー接続、標準画質（720p）、ファイル転送は無料です。ProではFHD（1080p）、インターバル撮影、撮影遅延・録画時間、ウォーターマーク・ファイル名等の詳細設定を利用できます。接続撮影ではカメラ側だけにProが必要で、ビューアー専用端末での別途購入は不要です。<br><br>Proは月額・年額の自動更新サブスクリプション、または買い切りの無期限利用権で購入できます。購読は解約しない限り選択した周期で自動更新されます。買い切りは定期課金なしで、その商品に含まれるPro機能を継続利用する方式です。<br><br>販売状況は地域・ストア・バージョンによって異なります。実際の価格と購入条件はアプリおよびApp Store・Google Playの決済画面で確認してください。",
     "footer.slogan": "これまで見えなかったものを、見えるように。",
     "footer.tagline": "リアルタイムカメラ共有",
     "footer.top": "トップへ",
@@ -1358,7 +1358,7 @@ const I18N = {
     "case7.text": "شاهد خط الفك والسوالف والخطوط الجانبية بوضوح، وهي مناطق يصعب فحصها وحدك.",
     "case8.chip": "وضع المكبر",
     "case8.title": "النصوص الصغيرة وأرقام القطع <br>كبيرة وواضحة",
-    "case8.text": "كبّر النصوص الدقيقة وأرقام القطع والأشياء الصغيرة على شاشة الهاتف.",
+    "case8.text": "كبّر النصوص الدقيقة وأرقام القطع والأشياء الصغيرة على شاشة الهاتف.<br>جمّد الصورة ثم حدّد كتلة نصية لاستخراج النص.",
     "features.title": "ميزات بسيطة ومفيدة",
     "feature1.title": "مشاركة الكاميرا مباشرة",
     "feature1.text": "شاهد شاشة جهاز Camera مباشرة على جهاز Viewer.",
@@ -1397,7 +1397,7 @@ const I18N = {
     "faq7.q": "هل يمكن توصيل Android وiPhone معًا؟",
     "faq7.a": "نعم. ثبّت التطبيق على الجهازين وحدّثهما إلى أحدث إصدار. قد تختلف الإعدادات وطريقة العمل حسب الجهاز ونظام التشغيل.",
     "faq8.q": "ما الفرق بين الميزات الأساسية وPro؟",
-    "faq8.a": "العارض ونقل الملفات ميزتان أساسيتان. تتوفر جميع ميزات Pro حتى تقديم الشراء داخل التطبيق. بعد ذلك ستتطلب بعض ميزات إعدادات Pro عملية شراء. راجع معلومات ميزات Pro والشراء داخل التطبيق للتفاصيل.",
+    "faq8.a": "اقتران الكاميرا والعرض الأساسي وجودة 720p ونقل الملفات مجانية. يوفر Pro جودة FHD ‏(1080p) وإعدادات متقدمة للتصوير بفواصل زمنية والتأخير ومدة التسجيل والعلامات المائية وأسماء الملفات. في التصوير المتصل تحتاج الكاميرا فقط إلى Pro ولا يحتاج جهاز العرض وحده إلى شراء منفصل.<br><br>يمكن شراء Pro باشتراك شهري أو سنوي يتجدد تلقائياً أو بشراء واحد مدى الحياة. تتجدد الاشتراكات حسب الفترة المختارة ما لم تُلغَ. يتيح الشراء مدى الحياة استخدام ميزات Pro المشمولة في المنتج باستمرار دون دفعات دورية.<br><br>قد يختلف التوفر حسب المنطقة والمتجر وإصدار التطبيق. تحقق من الأسعار والشروط الفعلية في التطبيق وشاشة دفع App Store أو Google Play.",
     "footer.slogan": "شاهد ما لم يكن بإمكانك رؤيته من قبل.",
     "footer.tagline": "مشاركة الكاميرا في الوقت الفعلي",
     "footer.top": "إلى الأعلى",
