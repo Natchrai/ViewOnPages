@@ -1,399 +1,94 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoreRak — Crafting Utility and Delight for Your Daily Life</title>
+  <meta name="description" content="Meet MoreRak’s everyday apps: ViewSide Link, FindArrow, and Memosy.">
+  <meta property="og:title" content="MoreRak">
+  <meta property="og:description" content="Crafting Utility and Delight for Your Daily Life">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/morerak-home.css">
+  <script src="assets/morerak-language.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="./">Natchrai</a>
+      <nav aria-label="Apps" data-label="navigation">
+        <a href="https://morerak.kr/link/">ViewSide Link</a>
+        <a href="https://morerak.kr/findarrow/">FindArrow</a>
+        <a href="https://morerak.kr/memosy/">Memosy</a>
+      </nav>
+      <select class="language-select" id="site-language" aria-label="Language" hidden>
+        <option value="en" lang="en">English</option>
+        <option value="ar" lang="ar">العربية</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+      </select>
+    </header>
 
-  <title>ViewOn | Natchrai Apps</title>
-  <link rel="icon" href="/link/assets/viewside-link-favicon.png" type="image/png" sizes="48x48" />
-  <link rel="apple-touch-icon" href="/link/assets/viewside-link-touch-icon.png" sizes="180x180" />
-
-  <meta
-    name="description"
-    content="개인 개발자 Natchrai가 만드는 ViewOn 앱 시리즈. ViewSide Link, FindArrow, Memosy를 소개합니다."
-  />
-
-  <meta property="og:title" content="ViewOn | Natchrai Apps" />
-
-  <meta
-    property="og:description"
-    content="Crafting Utility for Your Daily Life — ViewSide Link, FindArrow and Memosy."
-  />
-
-  <meta property="og:type" content="website" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <link rel="stylesheet" href="styles.css" />
-
-  <style>
-    /* FindArrow Windows 다운로드 배지 */
-    .windows-download-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 11px;
-      width: 190px;
-      height: 56px;
-      padding: 0 17px;
-      border: 1.5px solid rgba(255, 255, 255, .72);
-      border-radius: 10px;
-      background: #111;
-      color: #fff;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
-      transition:
-        transform .2s ease,
-        background-color .2s ease,
-        box-shadow .2s ease;
-    }
-
-    .windows-download-badge:hover {
-      transform: translateY(-2px);
-      background: #1b1b1b;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, .24);
-    }
-
-    .windows-download-badge:focus-visible {
-      outline: 3px solid rgba(53, 151, 255, .48);
-      outline-offset: 3px;
-    }
-
-    .windows-logo {
-      flex: 0 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 10px);
-      gap: 2px;
-      transform: skewY(-5deg);
-    }
-
-    .windows-logo i {
-      display: block;
-      width: 10px;
-      height: 10px;
-      background: #fff;
-    }
-
-    .windows-badge-text {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .windows-badge-text small {
-      margin: 0 0 4px;
-      font-family: Inter, "Noto Sans KR", sans-serif;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: .01em;
-      opacity: .78;
-    }
-
-    .windows-badge-text strong {
-      font-family: Inter, "Noto Sans KR", sans-serif;
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -.02em;
-    }
-
-    @media (max-width: 480px) {
-      .windows-download-badge {
-        width: 174px;
-        height: 52px;
-        gap: 9px;
-        padding: 0 14px;
-      }
-
-      .windows-logo {
-        grid-template-columns: repeat(2, 9px);
-      }
-
-      .windows-logo i {
-        width: 9px;
-        height: 9px;
-      }
-
-      .windows-badge-text strong {
-        font-size: 17px;
-      }
-    }
-
-    /* More樂 브랜드명 가로축 플립 */
-    .brand-flip {
-      display: inline-block;
-      min-width: 5.6em;
-      text-align: center;
-      white-space: nowrap;
-      transform: rotateX(0deg);
-      transform-origin: 50% 50%;
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-      transition: transform .42s cubic-bezier(.55, 0, .2, 1);
-      will-change: transform;
-    }
-
-    .brand-flip.is-flipping-out {
-      transform: rotateX(90deg);
-    }
-
-    .brand-flip.is-flip-reset {
-      transform: rotateX(-90deg);
-      transition: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .brand-flip {
-        transition: none;
-      }
-    }
-  </style>
-<style>
-html,body{height:100%;overflow:hidden}.page{width:min(1120px,calc(100% - 36px));height:100svh;min-height:0;padding-bottom:0}.site-header{position:relative;z-index:5;margin:0;pointer-events:none}.brand{pointer-events:auto}.tree-experience{position:fixed;inset:0;z-index:2}.tree-experience canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.tree-experience canvas:active{cursor:grabbing}.tree-ground{position:absolute;left:50%;top:70%;width:min(440px,65vw);height:45px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#83e8ff35,#ba8aff12 45%,transparent 72%);filter:blur(9px);pointer-events:none}.tree-tools{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:4;white-space:nowrap;font-size:14px;color:#e5f3ffba}.tree-tools button{border:1px solid #d5edff45;border-radius:50px;background:#13273b80;color:#edf8ff;padding:7px 12px;font:inherit;cursor:pointer}.tree-tools button:hover{background:#24435a}.orb-dock{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:clamp(28px,6vw,85px);z-index:4}.orb-button{padding:0;border:0;background:none;color:white;font:600 14px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}.glass-orb{position:relative;width:110px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1px solid #d9f7ffaa;background:radial-gradient(ellipse at 26% 17%,#ffffff80,transparent 28%),radial-gradient(circle at 50% 43%,#d8edff08 45%,#a5dcff55 95%);box-shadow:inset 2px 3px 8px #ffffff50,inset -4px -5px 12px #70bbff45,0 0 25px #7bccff20;transition:transform .25s,box-shadow .25s}.glass-orb::before{content:'';position:absolute;left:20%;top:12%;width:32%;height:15%;background:linear-gradient(#fffc,#fff1);transform:rotate(-35deg);border-radius:50%}.glass-orb::after{content:'✦';position:absolute;right:9%;top:18%;color:#fff8d5;font-size:21px;animation:orb-twinkle 3s ease-in-out infinite}.orb-button:nth-child(2) .glass-orb::after{animation-delay:1s}.orb-button:nth-child(3) .glass-orb::after{animation-delay:2s}.glass-orb img{width:52%;height:52%;object-fit:contain;border-radius:18%;position:relative}.orb-button:hover .glass-orb{transform:translateY(-5px);box-shadow:inset 2px 3px 8px #fff8,0 0 35px #a9daff65}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #c8f0ff;outline-offset:6px}@keyframes orb-twinkle{50%{opacity:.3;transform:scale(.6)}}
-dialog{padding:0;width:min(650px,calc(100% - 32px));border:1px solid #a8dbff55;border-radius:26px;background:#102338;color:white;max-height:85svh;overflow:auto}dialog::backdrop{background:#020b19b8;backdrop-filter:blur(8px)}dialog .app-card{display:flex;flex-direction:column;align-items:stretch;margin:0;border:0;border-radius:24px;gap:20px;min-height:0}dialog .app-icon{width:84px;height:84px}dialog .app-icon img{width:100%;height:100%;object-fit:contain}dialog .app-card h2{font-size:28px}dialog .app-card p{font-size:16px}dialog .store-badge img{max-width:155px;height:46px;object-fit:contain}.close-dialog{position:sticky;float:right;top:10px;margin:10px 10px -46px 0;z-index:5;border:1px solid #ffffff50;border-radius:50%;width:34px;height:34px;background:#071a2be0;color:white;font-size:24px;cursor:pointer}.tree-error{position:absolute;top:46%;width:100%;text-align:center;color:#e0efff;padding:20px;font-size:16px}.tree-error[hidden]{display:none}
-@media(max-width:600px){.orb-dock{bottom:22px;gap:25px}.glass-orb{width:80px}.orb-button{font-size:12px}.tree-tools{bottom:147px;font-size:12px;gap:8px}.tree-ground{top:66%}.page{padding-top:25px}.brand{font-size:34px}.brand img{width:46px;height:46px}}
-@media(max-height:550px) and (min-width:601px){.orb-dock{left:auto;right:25px;bottom:24px;transform:none;flex-direction:column;gap:16px}.glass-orb{width:65px}.orb-button{font-size:12px}.tree-tools{bottom:15px}.brand{font-size:30px}.brand img{width:42px;height:42px}.page{padding-top:20px}}
-@media(prefers-reduced-motion:reduce){.glass-orb::after{animation:none}}
-
-#falling-snow{position:fixed;inset:0;z-index:3;pointer-events:none;cursor:default}.tree-experience #snowflake-tree{position:relative;z-index:2}.tree-experience .tree-ground{z-index:1}
-
-.restored-copy{position:fixed;left:max(28px,6vw);top:36%;width:36%;padding:0;margin:0;z-index:4;pointer-events:none}.restored-copy .hero-inner{text-align:left}.restored-copy .viewon-hero-title{font-size:clamp(38px,5vw,70px);line-height:1.12;letter-spacing:-.065em}.restored-copy .brand-flip{min-width:0;text-align:left}.restored-copy .hero-divider{width:90%;margin:20px 0 0}.restored-copy .hero-tagline{justify-content:flex-start;flex-wrap:wrap;white-space:normal;font-size:clamp(18px,2vw,27px);line-height:1.55;gap:0 .3em;margin-top:22px;max-width:410px;letter-spacing:-.035em}.tree-ground{left:69%}
-@media(max-width:600px){.restored-copy{left:24px;top:115px;width:calc(100% - 48px)}.restored-copy .viewon-hero-title{font-size:36px}.restored-copy .hero-divider{width:220px;margin-top:12px}.restored-copy .hero-tagline{font-size:16px;margin-top:12px;max-width:320px;line-height:1.45}.tree-ground{left:55%;top:71%}}
-@media(max-height:550px) and (min-width:601px){.restored-copy{top:34%;width:32%;left:5%}.restored-copy .viewon-hero-title{font-size:40px}.restored-copy .hero-tagline{font-size:17px;margin-top:15px}.restored-copy .hero-divider{margin-top:12px}.tree-ground{left:64%}}
-
-/* Center the tree behind the copy and dock the app orbs on the right. */
-.tree-ground{left:50%}.orb-dock{left:auto;right:clamp(22px,4vw,65px);top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:28px}.tree-tools{bottom:28px}.restored-copy{z-index:4}
-@media(max-width:600px){.orb-dock{right:14px;top:53%;bottom:auto;gap:20px}.glass-orb{width:65px}.orb-button{font-size:11px;gap:7px}.tree-tools{bottom:24px;font-size:12px}.tree-ground{left:50%;top:71%}}
-@media(max-height:550px) and (min-width:601px){.orb-dock{right:25px;top:50%;bottom:auto;transform:translateY(-50%);gap:16px}.tree-ground{left:50%}.tree-tools{bottom:15px}}
-
-/* Ground the centered tree; small screens place the app dock below it. */
-.tree-ground{top:82%;left:50%}
-@media(max-width:760px){.orb-dock{left:50%;right:auto;top:auto;bottom:22px;transform:translateX(-50%);flex-direction:row;gap:clamp(22px,6vw,42px)}.glass-orb{width:clamp(65px,12vw,88px)}.orb-button{font-size:12px;gap:8px}.tree-tools{bottom:148px;font-size:12px;gap:8px}.tree-ground{top:71%}}
-@media(max-height:550px) and (min-width:761px){.tree-ground{top:80%}}
-</style></head><body><main class="page">    <div class="ambient ambient-blue" aria-hidden="true"></div>
-    <div class="ambient ambient-mint" aria-hidden="true"></div>
-    <div class="light-curve" aria-hidden="true"></div>
-
-<header class="site-header">
-      <a class="brand" href="./index.html" aria-label="Natchrai home">
-        <span>Natchrai</span>
-        <img src="assets/kkamang.png" alt="Natchrai icon" />
-      </a>
-    </header><section class="hero restored-copy" aria-label="More樂 introduction">
-      <div class="hero-inner">
-        <h1 class="viewon-hero-title">
-          <span
-            id="brand-flip"
-            class="title-glow title-word brand-flip"
-            aria-live="polite"
-          >모어 락</span>
-        </h1>
-
-        <div class="hero-divider" aria-hidden="true"></div>
-
-        <p class="hero-tagline">
-          <span>Crafting</span>
-          <span class="gradient-word">Utility</span>
-          <span>and</span>
-          <span class="gradient-word">Delight</span>
-          <span>for Your</span>
-          <span class="life-word">Daily Life</span>
-        </p>
-      </div>
-    </section><section class="tree-experience" aria-label="색색의 눈송이로 만든 3D 크리스마스 트리"><div class="tree-ground"></div><canvas id="falling-snow" aria-hidden="true"></canvas><canvas id="snowflake-tree" tabindex="0" aria-label="3D 눈송이 트리. 드래그 또는 방향키로 회전, 휠 또는 더하기 빼기 키로 확대 축소"></canvas><p class="tree-error" hidden>이 브라우저에서는 3D 화면을 표시할 수 없습니다. 아래에서 앱을 만나보세요.</p></section><div class="tree-tools"><span>드래그로 360° 회전 · 휠로 확대</span><button id="tree-reset" type="button">처음 시점</button><button id="tree-motion" type="button" aria-pressed="false">회전 멈춤</button></div><nav class="orb-dock" aria-label="앱과 프로그램"><button type="button" class="orb-button" data-dialog="app-0" aria-haspopup="dialog" aria-label="ViewSide Link 소개 열기"><span class="glass-orb"><img src="assets/viewon-link.png" alt=""></span><span>ViewSide Link</span></button><button type="button" class="orb-button" data-dialog="app-1" aria-haspopup="dialog" aria-label="FindArrow 소개 열기"><span class="glass-orb"><img src="assets/findarrow-icon-window-on.png" alt=""></span><span>FindArrow</span></button><button type="button" class="orb-button" data-dialog="app-2" aria-haspopup="dialog" aria-label="Memosy 소개 열기"><span class="glass-orb"><img src="assets/memosy.png" alt=""></span><span>Memosy</span></button></nav></main><dialog id="app-0" aria-label="ViewSide Link 소개"><button type="button" class="close-dialog" aria-label="닫기">×</button><article class="app-card app-card-blue magic-border-beam">
-        <a
-          class="app-icon blue-glow app-icon-link icon-beam"
-          href="https://morerak.kr/link/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="ViewSide Link 소개 페이지 새창으로 열기"
-        >
-          <img
-            src="assets/viewon-link.png"
-            alt="ViewSide Link app icon"
-          />
-        </a>
-
-        <div class="app-body">
-          <div class="app-title-row">
-            <div>
-              <p class="app-kicker">Live camera sharing</p>
-              <h2>ViewSide Link</h2>
-            </div>
-
-            <a
-              href="https://morerak.kr/link/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="chip">Camera Relay</span>
-            </a>
-          </div>
-
-          <p>
-            한 기기의 카메라 화면을 다른 기기에서 실시간으로 확인할 수 있는 연결 앱입니다.
-            QR로 빠르게 연결하고, 같은 Wi-Fi 환경에서 필요한 순간 보조 화면처럼 사용할 수 있습니다.
-            스마트폰이 하나일 때는 돋보기 기능을 사용하세요.
-          </p>
-
-          <div style="display: flex; gap: 10px; align-items: center;">
-            <a
-              class="store-badge"
-              href="https://play.google.com/store/apps/details?id=com.natchrai.viewonlink"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="ViewSide Link Google Play로 이동"
-            >
-              <img
-                src="assets/badge-google-play.png"
-                alt="Get it on Google Play"
-              />
-            </a>
-
-            <a
-              id="viewon-link-app-store"
-              class="store-badge"
-              href="https://apps.apple.com/us/app/viewon-link/id6787559105"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="ViewSide Link App Store로 이동"
-            >
-              <img
-                src="assets/app_store_badge.svg"
-                alt="Download on the App Store"
-                style="height: 56px; width: auto; display: block;"
-              />
-            </a>
-          </div>
+    <main>
+      <section class="hero" aria-labelledby="morerak">
+        <div class="hero-copy">
+          <h1 id="morerak">MoreRak</h1>
+          <p data-copy="tagline">Crafting Utility and Delight for Your Daily Life</p>
         </div>
-      </article></dialog><dialog id="app-1" aria-label="FindArrow 소개"><button type="button" class="close-dialog" aria-label="닫기">×</button><article class="app-card app-card-blue magic-border-beam">
-        <a
-          class="app-icon blue-glow app-icon-link icon-beam"
-          href="https://morerak.kr/findarrow/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="FindArrow 소개 페이지 새창으로 열기"
-        >
-          <img
-            src="./assets/findarrow-icon-window-on.png"
-            alt="FindArrow app icon"
-          />
-        </a>
+        <div class="hero-art">
+          <img src="assets/morerak-desk.webp" width="1536" height="1024" alt="">
+        </div>
+      </section>
 
-        <div class="app-body">
-          <div class="app-title-row">
+      <section class="apps" aria-label="MoreRak apps" data-label="apps">
+        <article class="app">
+          <a class="app-link" href="https://morerak.kr/link/" aria-labelledby="viewside-title">
+            <img src="assets/morerak-viewside.webp" width="176" height="176" alt="">
             <div>
-              <p class="app-kicker">Windows pointer utility</p>
-              <h2>FindArrow</h2>
+              <h2 id="viewside-title">ViewSide Link</h2>
+              <p data-copy="viewside">Live camera viewing and file sharing.</p>
             </div>
-
-            <a
-              href="https://morerak.kr/findarrow/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="chip">Cursor Finder</span>
-            </a>
-          </div>
-
-          <p>
-            화면에서 마우스 포인터를 놓쳤을 때 빠르게 다시 찾도록 도와주는 Windows 유틸리티입니다.
-            마우스를 빠르게 흔들거나 Ctrl 키를 두 번 빠르게 누르면 포인터를 크게 표시하며,
-            Windows 시작 시 자동 실행하도록 설정할 수 있습니다.
-          </p>
-
-          <a
-            class="windows-download-badge"
-            href="https://morerak.kr/findarrow/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="FindArrow Windows용 다운로드 페이지로 이동"
-          >
-            <span class="windows-logo" aria-hidden="true">
-              <i></i>
-              <i></i>
-              <i></i>
-              <i></i>
-            </span>
-
-            <span class="windows-badge-text">
-              <small>Windows용</small>
-              <strong>다운로드</strong>
-            </span>
+            <span class="arrow" aria-hidden="true">→</span>
           </a>
-        </div>
-      </article></dialog><dialog id="app-2" aria-label="Memosy 소개"><button type="button" class="close-dialog" aria-label="닫기">×</button><article class="app-card app-card-green magic-border-beam">
-        <a
-          class="app-icon green-glow app-icon-link icon-beam"
-          href="https://morerak.kr/memosy/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Memosy 소개 페이지 새창으로 열기"
-        >
-          <img
-            src="assets/memosy.png"
-            alt="Memosy app icon"
-          />
-        </a>
-
-        <div class="app-body">
-          <div class="app-title-row">
-            <div>
-              <p class="app-kicker">Quick notes &amp; todos</p>
-              <h2>Memosy</h2>
-            </div>
-
-            <a
-              href="https://morerak.kr/memosy/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="chip">Memo &amp; Todo</span>
-            </a>
+          <div class="downloads">
+            <a href="https://play.google.com/store/apps/details?id=com.natchrai.viewonlink">Google Play</a>
+            <a id="viewside-app-store" href="https://apps.apple.com/us/app/viewon-link/id6787559105">App Store</a>
           </div>
-
-          <p>
-            생각나는 순간 바로 기록하고, 메모와 할 일을 한 곳에서 가볍게 정리할 수 있는 심플한 기록 앱입니다.
-            자동 저장, 빠른 메모, 잠금, 고정, 체크리스트 기능으로 광고 없이 기록에만 집중할 수 있습니다.
-          </p>
-
-          <a
-            class="store-badge"
-            href="https://play.google.com/store/apps/details?id=com.natchrai.memosy"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Memosy Google Play로 이동"
-          >
-            <img
-              src="assets/badge-google-play.png"
-              alt="Get it on Google Play"
-            />
+        </article>
+        <article class="app">
+          <a class="app-link" href="https://morerak.kr/findarrow/" aria-labelledby="findarrow-title">
+            <img src="assets/morerak-findarrow.webp" width="176" height="176" alt="">
+            <div>
+              <h2 id="findarrow-title">FindArrow</h2>
+              <p data-copy="findarrow">Find your mouse pointer on Windows.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
           </a>
-        </div>
-      </article></dialog><script>
-document.querySelector('.brand').addEventListener('click',e=>e.preventDefault());
-document.querySelectorAll('.orb-button').forEach(button=>button.addEventListener('click',()=>document.getElementById(button.dataset.dialog).showModal()));
-document.querySelectorAll('dialog').forEach(dialog=>{dialog.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});});
-const store=document.getElementById('viewon-link-app-store');if(store&&navigator.language.toLowerCase().startsWith('ko'))store.href='https://apps.apple.com/kr/app/viewon-link/id6787559105';
-</script><script src="assets/snowflake-tree.js"></script><script src="assets/falling-snow.js"></script><script>
-(function(){
-const title=document.getElementById('brand-flip');
-const names=['모어 락','모락~ 모락~','More 樂'];
-const preference=matchMedia('(prefers-reduced-motion: reduce)');
-let index=0;
-setInterval(()=>{
-  if(preference.matches||document.hidden||document.querySelector('dialog[open]'))return;
-  title.classList.add('is-flipping-out');
-  setTimeout(()=>{index=(index+1)%names.length;title.textContent=names[index];title.classList.remove('is-flipping-out');title.classList.add('is-flip-reset');void title.offsetWidth;requestAnimationFrame(()=>title.classList.remove('is-flip-reset'));},420);
-},2600);
-})();
-</script></body></html>
+        </article>
+        <article class="app">
+          <a class="app-link" href="https://morerak.kr/memosy/" aria-labelledby="memosy-title">
+            <img src="assets/morerak-memosy.webp" width="176" height="176" alt="">
+            <div>
+              <h2 id="memosy-title">Memosy</h2>
+              <p data-copy="memosy">Quick notes and to-dos.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="downloads">
+            <a href="https://play.google.com/store/apps/details?id=com.natchrai.memosy">Google Play</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>morerak.kr</footer>
+  </div>
+</body>
+</html>
