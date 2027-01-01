@@ -7,9 +7,10 @@
 <title>ViewSide Link - Real-time Camera Sharing</title>
 <link rel="icon" href="/link/assets/viewside-link-favicon.png" type="image/png" sizes="48x48" />
 <link rel="apple-touch-icon" href="/link/assets/viewside-link-touch-icon.png" sizes="180x180" />
-<meta name="description" content="ViewSide Link connects two phones with a QR code so you can view one device’s camera in real time on another device." />
+<meta name="description" content="ViewSide Link connects two devices with a QR code so you can view one device’s camera in real time on another device." />
 <link rel="canonical" href="https://morerak.kr/link/" />
 <meta property="og:url" content="https://morerak.kr/link/" />
+<link rel="stylesheet" crossorigin href="https://cdnjs.cloudflare.com/ajax/libs/pretendard/1.3.9/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
 :root{
   --bg:#020817;
@@ -28,7 +29,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;background:var(--bg);font-family:Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--text);overflow-x:hidden}
+body{margin:0;background:var(--bg);font-family:"Pretendard Variable",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--text);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
@@ -324,7 +325,44 @@ html[lang="ko"] #cases-title{font-size:clamp(14px,5.2vw,48px);white-space:nowrap
   .case-caption p{font-size:14px}
 }
 
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{min-height:190px}.feature-card b{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:17px;background:rgba(126,232,255,.1);border:1px solid var(--line);margin-bottom:18px;font-size:24px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#features .feature-card {
+  isolation: isolate;
+  border-color: rgba(126, 232, 255, .21);
+  background: linear-gradient(150deg, #111e2e, #090f1c 72%);
+}
+#features .feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    18rem circle at var(--spot-x, 22%) var(--spot-y, 0%),
+    rgba(58, 182, 231, .34),
+    rgba(33, 104, 162, .14) 46%,
+    transparent 75%
+  );
+  opacity: .55;
+}
+@media (hover: hover) and (pointer: fine) {
+  #features .feature-card:hover {
+    border-color: rgba(126, 232, 255, .56);
+  }
+  #features .feature-card:hover::before {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #features .feature-card::before {
+    transition: opacity .22s ease;
+  }
+}
+
+@media (max-width:700px){
+  html[lang="ko"] #features .section-title h2{font-size:clamp(1.2rem,7vw,2rem);word-break:keep-all}
+  html[lang="ko"] #features .feature-card p{word-break:keep-all}
+}
 
 .download{padding:0;background:none;border:0;box-shadow:none}
 .download-copy{max-width:820px;margin:0 auto 48px;text-align:center}
@@ -353,7 +391,7 @@ html[lang="ko"] #cases-title{font-size:clamp(14px,5.2vw,48px);white-space:nowrap
 .language-option.is-active{background:linear-gradient(135deg,rgba(66,223,255,.18),rgba(125,247,212,.10));color:#fff}
 .language-option .language-check{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(126,232,255,.30);color:transparent;font-size:12px;flex:0 0 auto}
 .language-option.is-active .language-check{color:#7df7d4;border-color:rgba(125,247,212,.55);background:rgba(125,247,212,.12)}
-html[dir="rtl"] body{font-family:Arial,"Noto Sans Arabic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+html[dir="rtl"] body{font-family:"Pretendard Variable",Arial,"Noto Sans Arabic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 html[dir="rtl"] .topbar,html[dir="rtl"] .nav,html[dir="rtl"] .brand,html[dir="rtl"] .store-row,html[dir="rtl"] .footer{direction:rtl}
 html[dir="rtl"] .section-title,html[dir="rtl"] .intro-copy,html[dir="rtl"] .download,html[dir="rtl"] .case-caption,html[dir="rtl"] .feature-card,html[dir="rtl"] .faq-item{text-align:right}
 html[dir="rtl"] .language-trigger{padding:0 12px 0 36px}
@@ -407,18 +445,18 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="ViewSide Link 홈"><img src="./assets/viewon-link-icon.webp" alt="ViewSide Link 아이콘"><span>ViewSide Link</span></a>
-  <nav class="nav" aria-label="주요 메뉴">
+  <a class="brand" href="#top" aria-label="ViewSide Link home" data-i18n-label="access.home"><img src="./assets/viewon-link-icon.webp" alt=""><span>ViewSide Link</span></a>
+  <nav class="nav" aria-label="Main menu" data-i18n-label="access.nav">
     <a href="#how" data-i18n="nav.how">How</a>
     <a href="#cases" data-i18n="nav.cases">Use cases</a>
     <a href="#features" data-i18n="nav.features">Features</a>
     
     <div class="language-control" id="languageControl">
-      <button class="language-trigger" id="languageTrigger" type="button" aria-label="Language" aria-haspopup="listbox" aria-expanded="false">
+      <button class="language-trigger" id="languageTrigger" type="button" aria-label="Language" data-i18n-label="access.language" aria-haspopup="listbox" aria-expanded="false">
         <span class="language-globe" aria-hidden="true">🌐</span>
         <span id="languageCurrent">English</span>
       </button>
-      <div class="language-menu" id="languageMenu" role="listbox" aria-label="Language">
+      <div class="language-menu" id="languageMenu" role="listbox" aria-label="Language" data-i18n-label="access.language">
         <button class="language-option" type="button" data-lang-option="en" role="option"><span>English</span><span class="language-check">✓</span></button>
         <button class="language-option" type="button" data-lang-option="ar" role="option"><span>العربية</span><span class="language-check">✓</span></button>
         <button class="language-option" type="button" data-lang-option="de" role="option"><span>Deutsch</span><span class="language-check">✓</span></button>
@@ -435,10 +473,10 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
   </nav>
 </header>
 
-<section class="hero" id="top" aria-label="ViewSide Link 첫 화면">
+<section class="hero" id="top" aria-labelledby="hero-title">
   <div class="bg"></div>
   <div class="title">
-    <h1>ViewSide Link</h1>
+    <h1 id="hero-title">ViewSide Link</h1>
     <p data-i18n="hero.subtitle">Real-time camera sharing</p>
   </div>
   <div class="wrap" aria-hidden="true">
@@ -465,9 +503,9 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
       <div class="intro-grid">
         <div class="intro-copy">
           <h2 data-i18n="intro.title">View one device’s camera<br>on another device.</h2>
-          <p data-i18n="intro.text">ViewSide Link connects two phones with a QR code, letting one work as the Camera and the other as the Viewer. Use it whenever you need a second screen for classes, work, assisted shooting, or close-up checking.</p>
+          <p data-i18n="intro.text">ViewSide Link connects two devices with a QR code, letting one work as the Camera and the other as the Viewer. Use it whenever you need a second screen for classes, work, assisted shooting, or close-up checking.</p>
         </div>
-        <div class="intro-visual"><img src="./assets/hero-viewon-link.webp" alt="두 대의 휴대폰이 연결되는 ViewSide Link 이미지"></div>
+        <div class="intro-visual"><img src="./assets/hero-viewon-link.webp" alt="Two phones connected through ViewSide Link" data-i18n-alt="access.introImage"></div>
       </div>
     </div>
   </section>
@@ -476,7 +514,7 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
     <div class="section-title reveal-up">
       <h2 data-i18n="how.title">Connect in two taps, with no sign-up or complicated setup.</h2>
     </div>
-    <div class="steps" id="howSteps" data-share-mode="video" data-active-step="0" data-transfer="ready" aria-label="ViewSide Link connection steps">
+    <div class="steps" id="howSteps" data-share-mode="video" data-active-step="0" data-transfer="ready" aria-label="ViewSide Link connection steps" data-i18n-label="access.steps">
       <div class="step-track step-track-video" aria-hidden="true"></div>
       <div class="step-track step-track-file" aria-hidden="true"></div>
       <article class="step-card reveal-up is-active" data-step="0" data-mode="video" tabindex="0" role="button" aria-pressed="true"><div class="step-num">1</div><h3 data-i18n="step1.title">Create a QR code on the Viewer</h3><p data-i18n="step1.text">Create a QR code on the device that will receive the video.</p></article>
@@ -575,11 +613,11 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
         </button>
       </div>
       <article class="case-card" id="case-panel-1" role="tabpanel" aria-labelledby="case-tab-1" tabindex="0">
-        <img src="./assets/info5.webp" loading="lazy" alt="운동 자세와 뒷모습을 확인하는 모습">
+        <img src="./assets/info5.webp" loading="lazy" alt="">
         <div class="case-caption"><div class="case-chip" data-i18n="case1.chip">Workout posture</div><h3 data-i18n="case1.title">Check workout posture <br>and your back view in real time</h3><p data-i18n="case1.text">Even when working out alone at home, you can check your back, shoulders, hip line, and movement balance right away.</p></div>
       </article>
       <article class="case-card" id="case-panel-2" role="tabpanel" aria-labelledby="case-tab-2" tabindex="0" hidden>
-        <img src="./assets/info9.webp" loading="lazy" alt="백더블 바이셉스 자세와 등 근육 라인을 촬영하는 모습">
+        <img src="./assets/info9.webp" loading="lazy" alt="">
         <div class="case-caption">
           <div class="case-chip" data-i18n="case2.chip">Back photo</div>
           <h3 data-i18n="case2.title">Capture a back double biceps pose <br>properly by yourself</h3>
@@ -587,7 +625,7 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
         </div>
       </article>
       <article class="case-card" id="case-panel-3" role="tabpanel" aria-labelledby="case-tab-3" tabindex="0" hidden>
-        <img src="./assets/info8.webp" loading="lazy" alt="등처럼 눈으로 보기 어려운 신체 부위를 실시간으로 확인하는 모습">
+        <img src="./assets/info8.webp" loading="lazy" alt="">
         <div class="case-caption">
           <div class="case-chip" data-i18n="case3.chip">Blind spot check</div>
           <h3 data-i18n="case3.title">Check your body’s blind spots <br>by yourself</h3>
@@ -595,23 +633,23 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
         </div>
       </article>
       <article class="case-card" id="case-panel-4" role="tabpanel" aria-labelledby="case-tab-4" tabindex="0" hidden>
-        <img src="./assets/info2.webp" loading="lazy" alt="옷 핏과 뒷모습을 실시간으로 확인하는 모습">
+        <img src="./assets/info2.webp" loading="lazy" alt="">
         <div class="case-caption"><div class="case-chip" data-i18n="case4.chip">Fit check</div><h3 data-i18n="case4.title">See your outfit fit <br>and back view at a glance</h3><p data-i18n="case4.text">Check details that are hard to see with one mirror, such as shoulder lines, your back view, and overall fit.</p></div>
       </article>
       <article class="case-card" id="case-panel-5" role="tabpanel" aria-labelledby="case-tab-5" tabindex="0" hidden>
-        <img src="./assets/info3.webp" loading="lazy" alt="차량 하부를 휴대폰 화면으로 확인하는 모습">
+        <img src="./assets/info3.webp" loading="lazy" alt="">
         <div class="case-caption"><div class="case-chip" data-i18n="case5.chip">Car check</div><h3 data-i18n="case5.title">Check under the car <br>and deep areas with ease</h3><p data-i18n="case5.text">Check hidden areas on screen without bending deeply or lying on the ground.</p></div>
       </article>
       <article class="case-card" id="case-panel-6" role="tabpanel" aria-labelledby="case-tab-6" tabindex="0" hidden>
-        <img src="./assets/info4.webp" loading="lazy" alt="가구 밑과 틈새 공간을 확인하는 모습">
+        <img src="./assets/info4.webp" loading="lazy" alt="">
         <div class="case-caption"><div class="case-chip" data-i18n="case6.chip">Narrow spaces</div><h3 data-i18n="case6.title">Check under furniture <br>and dark gaps easily</h3><p data-i18n="case6.text">Look into places your hands and eyes cannot easily reach, like under beds, sofas, and behind furniture.</p></div>
       </article>
       <article class="case-card" id="case-panel-7" role="tabpanel" aria-labelledby="case-tab-7" tabindex="0" hidden>
-        <img src="./assets/info6.webp" loading="lazy" alt="수염 라인과 옆모습을 확인하는 모습">
+        <img src="./assets/info6.webp" loading="lazy" alt="">
         <div class="case-caption"><div class="case-chip" data-i18n="case7.chip">Grooming</div><h3 data-i18n="case7.title">Check your beard line <br>and side profile more accurately</h3><p data-i18n="case7.text">Clearly check areas that are hard to see alone, such as the jawline, sideburns, and side lines.</p></div>
       </article>
       <article class="case-card" id="case-panel-8" role="tabpanel" aria-labelledby="case-tab-8" tabindex="0" hidden>
-        <img src="./assets/info1.webp" loading="lazy" alt="작은 글씨와 초소형 물체를 확대해서 확인하는 돋보기 모드">
+        <img src="./assets/info1.webp" loading="lazy" alt="">
         <div class="case-caption"><div class="case-chip" data-i18n="case8.chip">Magnifier mode</div><h3 data-i18n="case8.title">See small text and part numbers <br>large and clear</h3><p data-i18n="case8.text">Enlarge fine print, part numbers, and tiny objects on your phone screen.<br>Freeze the image, then select a block of text to extract it.</p></div>
       </article>
     </div>
@@ -619,15 +657,33 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
 
   <section class="section" id="features">
     <div class="section-title reveal-up">
-      <h2 data-i18n="features.title">Simple features that matter</h2>
+      <h2 data-i18n="features.title">A secure, easy and fast connection</h2>
     </div>
     <div class="features">
-      <article class="feature-card reveal-up"><b>📡</b><h3 data-i18n="feature1.title">Real-time camera sharing</h3><p data-i18n="feature1.text">View the Camera device’s screen in real time on the Viewer device.</p></article>
-      <article class="feature-card reveal-up"><b>▦</b><h3 data-i18n="feature2.title">Fast QR connection</h3><p data-i18n="feature2.text">Connect by scanning a QR code without typing long addresses or codes.</p></article>
-      <article class="feature-card reveal-up"><b>⚙</b><h3 data-i18n="feature3.title">Quality selection</h3><p data-i18n="feature3.text">Choose the right quality for the situation from 240p, 480p, 720p, and 1080p.</p></article>
-      <article class="feature-card reveal-up"><b>🔍</b><h3 data-i18n="feature4.title">Magnifier mode</h3><p data-i18n="feature4.text">Magnify small text and tiny objects even without connecting two devices.</p></article>
-      <article class="feature-card reveal-up"><b>📸</b><h3 data-i18n="feature5.title">Photo / video saving</h3><p data-i18n="feature5.text">Save the screen you are viewing whenever you need it.</p></article>
-      <article class="feature-card reveal-up"><b>📱</b><h3 data-i18n="feature6.title">Android · iPhone</h3><p data-i18n="feature6.text">Connect Android and iPhone devices with each other.</p></article>
+      <article class="feature-card reveal-up">
+        <h3 data-i18n="feature1.title">Live camera sharing</h3>
+        <p data-i18n="feature1.text">Watch one device’s camera feed live on another. Check your workout form from angles you can’t see on your own.</p>
+      </article>
+      <article class="feature-card reveal-up">
+        <h3 data-i18n="feature2.title">Quick QR pairing</h3>
+        <p data-i18n="feature2.text">Create a QR code on the device you’ll watch on, then scan it with the device you’ll use as a camera.</p>
+      </article>
+      <article class="feature-card reveal-up">
+        <h3 data-i18n="feature3.title">Save photos and videos</h3>
+        <p data-i18n="feature3.text">Take a photo or record a video of what you’re seeing in the viewer.</p>
+      </article>
+      <article class="feature-card reveal-up">
+        <h3 data-i18n="feature4.title">Send files by QR code</h3>
+        <p data-i18n="feature4.text">Choose the files and create a QR code. Scan it on the receiving device and accept the transfer.</p>
+      </article>
+      <article class="feature-card reveal-up">
+        <h3 data-i18n="feature5.title">Use your phone as a magnifier</h3>
+        <p data-i18n="feature5.text">Use your camera to enlarge small print or see the details on tiny objects.</p>
+      </article>
+      <article class="feature-card reveal-up">
+        <h3 data-i18n="feature6.title">Android, iPhone, iPad and Galaxy Tab</h3>
+        <p data-i18n="feature6.text">Connect Android phones, iPhones, iPads and Galaxy Tabs. Use one as the camera and another as the viewer.</p>
+      </article>
     </div>
   </section>
 
@@ -635,18 +691,18 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
     <div class="download reveal-up">
       <div class="download-copy">
         <h2 data-i18n="download.title">Start using<br>ViewSide Link today.</h2>
-        <p data-i18n="download.text">Connect with a QR code and view the camera screen on another device right away. Available on Android and iPhone.</p>
+        <p data-i18n="download.text">Connect with a QR code and view the camera screen on another device right away. Available on Android phones, iPhone, iPad and Galaxy Tab.</p>
       </div>
       <div class="download-platforms">
         <div class="platform-download">
-          <h3>iPhone</h3>
-          <img class="platform-qr" data-store-qr="apple" alt="App Store QR code" width="160" height="160">
-          <a class="store-badge" id="appStoreOpenButton" target="_blank" rel="noopener" href="https://apps.apple.com/app/id6787559105"><img src="./assets/app_store_badge.svg" alt="Download on the App Store"></a>
+          <h3>iPhone · iPad</h3>
+          <img class="platform-qr" data-store-qr="apple" alt="App Store QR code" data-i18n-alt="access.appStoreQR" width="160" height="160">
+          <a class="store-badge" id="appStoreOpenButton" target="_blank" rel="noopener" href="https://apps.apple.com/app/id6787559105"><img src="./assets/app_store_badge.svg" alt="Download on the App Store" data-i18n-alt="access.appStore"></a>
         </div>
         <div class="platform-download">
           <h3>Android</h3>
-          <img class="platform-qr" data-store-qr="google" alt="Google Play QR code" width="160" height="160">
-          <a class="store-badge" id="googlePlayOpenButton" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.natchrai.viewonlink"><img src="./assets/badge_google_play.png" alt="Get it on Google Play"></a>
+          <img class="platform-qr" data-store-qr="google" alt="Google Play QR code" data-i18n-alt="access.googlePlayQR" width="160" height="160">
+          <a class="store-badge" id="googlePlayOpenButton" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.natchrai.viewonlink"><img src="./assets/badge_google_play.png" alt="Get it on Google Play" data-i18n-alt="access.googlePlay"></a>
         </div>
       </div>
     </div>
@@ -664,7 +720,7 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
       <div class="faq-column">
         <details class="faq-item"><summary><h3 data-i18n="faq5.q">Can I send files as well as video?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq5.a">Yes. Select files on the sending device to create a QR code. Scan it on the receiving device and accept the transfer. File transfer is a basic feature.</p></div></details>
         <details class="faq-item"><summary><h3 data-i18n="faq6.q">Can I zoom in or freeze the screen?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq6.a">Yes. Zoom and freeze help you inspect details or a particular moment, and you can save a frozen frame as a photo. Tools such as a magnifier, crosshair and drawing are also available.</p></div></details>
-        <details class="faq-item"><summary><h3 data-i18n="faq7.q">Can Android and iPhone connect to each other?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq7.a">Yes. Install the app on each Android or iPhone device to connect them. Keep both apps up to date. Available settings and behavior may vary by device and operating system.</p></div></details>
+        <details class="faq-item"><summary><h3 data-i18n="faq7.q">Can I connect phones and tablets?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq7.a">Yes. Install the app on both devices to connect Android phones, iPhones, iPads or Galaxy Tabs. Keep both apps up to date. Available settings and behavior may vary by device and operating system.</p></div></details>
         <details class="faq-item"><summary><h3 data-i18n="faq8.q">What is included in basic and Pro features?</h3><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p data-i18n="faq8.a">Basic camera/viewer pairing, standard quality (720p) and file transfer are free. Pro offers FHD (1080p) and advanced settings for interval capture, capture delay, recording duration, watermarks and filenames. For connected capture, only the camera device needs Pro; a viewer-only device needs no separate purchase.<br><br>Pro is available as a monthly or yearly auto-renewing subscription or a one-time lifetime purchase. Subscriptions renew each selected billing period unless cancelled. The lifetime purchase provides ongoing access to the Pro features included in that product without recurring payments.<br><br>Product availability may vary by region, store and app version. Check actual prices and purchase conditions in the app and the App Store or Google Play payment screen.</p></div></details>
       </div>
     </div>
@@ -672,17 +728,17 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
 </main>
 
 <footer class="footer">
-  <a class="footer-brand" href="#top" aria-label="ViewSide Link 홈">
-    <img src="./assets/viewon-link-icon.webp" alt="ViewSide Link 아이콘">
+  <a class="footer-brand" href="#top" aria-label="ViewSide Link home" data-i18n-label="access.home">
+    <img src="./assets/viewon-link-icon.webp" alt="">
     <span>ViewSide <strong>Link</strong></span>
   </a>
 
   <div class="footer-slogan" data-i18n="footer.slogan">See what you couldn’t see before.</div>
 
-  <nav class="footer-links" aria-label="Footer links">
+  <nav class="footer-links" aria-label="Footer links" data-i18n-label="access.footer">
     <a href="#how" data-i18n="nav.how">How</a>
     <a href="#download" data-i18n="nav.download">Download</a>
-    <a href="https://www.youtube.com/watch?v=0BVvc_ClXAg" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a href="https://www.youtube.com/watch?v=hfHwbfnXCrY" target="_blank" rel="noopener noreferrer">YouTube</a>
     <a href="./privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
     <a href="./terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="./support.html" data-i18n="footer.support">Support</a>
@@ -702,8 +758,18 @@ html[dir="rtl"] .faq-answer{padding:0 0 20px 28px}
 <script>
 const I18N = {
   "en": {
+    "access.home": "ViewSide Link home",
+    "access.nav": "Main menu",
+    "access.language": "Language",
+    "access.steps": "ViewSide Link connection steps",
+    "access.footer": "Footer links",
+    "access.introImage": "Two phones connected through ViewSide Link",
+    "access.appStoreQR": "App Store QR code",
+    "access.googlePlayQR": "Google Play QR code",
+    "access.appStore": "Download on the App Store",
+    "access.googlePlay": "Get it on Google Play",
     "meta.title": "ViewSide Link - Real-time Camera Sharing",
-    "meta.description": "ViewSide Link connects two phones with a QR code so you can view one device’s camera in real time on another device.",
+    "meta.description": "ViewSide Link connects two devices with a QR code so you can view one device’s camera in real time on another device.",
     "nav.how": "How",
     "nav.cases": "Use cases",
     "nav.features": "Features",
@@ -712,7 +778,7 @@ const I18N = {
     "hero.bottomStrong": "View one device’s camera directly on another device.",
     "hero.bottomText": "Connect with a QR code, view in real time, and save what you need.",
     "intro.title": "View one device’s camera<br>on another device.",
-    "intro.text": "ViewSide Link connects two phones with a QR code, letting one work as the Camera and the other as the Viewer. Use it whenever you need a second screen for classes, work, assisted shooting, or close-up checking.",
+    "intro.text": "ViewSide Link connects two devices with a QR code, letting one work as the Camera and the other as the Viewer. Use it whenever you need a second screen for classes, work, assisted shooting, or close-up checking.",
     "how.title": "Connect in two taps, with no sign-up or complicated setup.",
     "step1.title": "Create a QR code on the Viewer",
     "step1.text": "Create a QR code on the device that will receive the video.",
@@ -755,22 +821,22 @@ const I18N = {
     "case8.chip": "Magnifier mode",
     "case8.title": "See small text and part numbers <br>large and clear",
     "case8.text": "Enlarge fine print, part numbers, and tiny objects on your phone screen.<br>Freeze the image, then select a block of text to extract it.",
-    "features.title": "Simple features that matter",
-    "feature1.title": "Real-time camera sharing",
-    "feature1.text": "View the Camera device’s screen in real time on the Viewer device.",
-    "feature2.title": "Fast QR connection",
-    "feature2.text": "Connect by scanning a QR code without typing long addresses or codes.",
-    "feature3.title": "Quality selection",
-    "feature3.text": "Choose the right quality for the situation from 240p, 480p, 720p, and 1080p.",
-    "feature4.title": "Magnifier mode",
-    "feature4.text": "Magnify small text and tiny objects even without connecting two devices.",
-    "feature5.title": "Photo / video saving",
-    "feature5.text": "Save the screen you are viewing whenever you need it.",
-    "feature6.title": "Android · iPhone",
-    "feature6.text": "Connect Android and iPhone devices with each other.",
+    "features.title": "A secure, easy and fast connection",
+    "feature1.title": "Live camera sharing",
+    "feature1.text": "Watch one device’s camera feed live on another. Check your workout form from angles you can’t see on your own.",
+    "feature2.title": "Quick QR pairing",
+    "feature2.text": "Create a QR code on the device you’ll watch on, then scan it with the device you’ll use as a camera.",
+    "feature3.title": "Save photos and videos",
+    "feature3.text": "Take a photo or record a video of what you’re seeing in the viewer.",
+    "feature4.title": "Send files by QR code",
+    "feature4.text": "Choose the files and create a QR code. Scan it on the receiving device and accept the transfer.",
+    "feature5.title": "Use your phone as a magnifier",
+    "feature5.text": "Use your camera to enlarge small print or see the details on tiny objects.",
+    "feature6.title": "Android, iPhone, iPad and Galaxy Tab",
+    "feature6.text": "Connect Android phones, iPhones, iPads and Galaxy Tabs. Use one as the camera and another as the viewer.",
     "download.eyebrow": "Download",
     "download.title": "Start using<br>ViewSide Link today.",
-    "download.text": "Connect with a QR code and view the camera screen on another device right away. Available on Android and iPhone.",
+    "download.text": "Connect with a QR code and view the camera screen on another device right away. Available on Android phones, iPhone, iPad and Galaxy Tab.",
     "download.google": "Google Play in preparation",
     "download.appstore": "App Store in preparation",
     "download.qrText": "Open this page on your phone<br>and install the app.",
@@ -790,8 +856,8 @@ const I18N = {
     "faq5.a": "Yes. Select files on the sending device to create a QR code. Scan it on the receiving device and accept the transfer. File transfer is a basic feature.",
     "faq6.q": "Can I zoom in or freeze the screen?",
     "faq6.a": "Yes. Zoom and freeze help you inspect details or a particular moment, and you can save a frozen frame as a photo. Tools such as a magnifier, crosshair and drawing are also available.",
-    "faq7.q": "Can Android and iPhone connect to each other?",
-    "faq7.a": "Yes. Install the app on each Android or iPhone device to connect them. Keep both apps up to date. Available settings and behavior may vary by device and operating system.",
+    "faq7.q": "Can I connect phones and tablets?",
+    "faq7.a": "Yes. Install the app on both devices to connect Android phones, iPhones, iPads or Galaxy Tabs. Keep both apps up to date. Available settings and behavior may vary by device and operating system.",
     "faq8.q": "What is included in basic and Pro features?",
     "faq8.a": "Basic camera/viewer pairing, standard quality (720p) and file transfer are free. Pro offers FHD (1080p) and advanced settings for interval capture, capture delay, recording duration, watermarks and filenames. For connected capture, only the camera device needs Pro; a viewer-only device needs no separate purchase.<br><br>Pro is available as a monthly or yearly auto-renewing subscription or a one-time lifetime purchase. Subscriptions renew each selected billing period unless cancelled. The lifetime purchase provides ongoing access to the Pro features included in that product without recurring payments.<br><br>Product availability may vary by region, store and app version. Check actual prices and purchase conditions in the app and the App Store or Google Play payment screen.",
     "footer.slogan": "See what you couldn’t see before.",
@@ -803,8 +869,18 @@ const I18N = {
     "footer.contact": "Contact"
   },
   "ko": {
+    "access.home": "ViewSide Link 홈",
+    "access.nav": "주요 메뉴",
+    "access.language": "언어",
+    "access.steps": "ViewSide Link 연결 단계",
+    "access.footer": "하단 링크",
+    "access.introImage": "ViewSide Link로 연결된 휴대폰 두 대",
+    "access.appStoreQR": "App Store QR 코드",
+    "access.googlePlayQR": "Google Play QR 코드",
+    "access.appStore": "App Store에서 다운로드",
+    "access.googlePlay": "Google Play에서 다운로드",
     "meta.title": "ViewSide Link - 실시간 카메라 공유",
-    "meta.description": "ViewSide Link는 QR 코드로 두 대의 휴대폰을 연결해 한 기기의 카메라 화면을 다른 기기에서 실시간으로 확인할 수 있는 앱입니다.",
+    "meta.description": "ViewSide Link는 QR 코드로 두 기기을 연결해 한 기기의 카메라 화면을 다른 기기에서 실시간으로 확인할 수 있는 앱입니다.",
     "nav.how": "사용법",
     "nav.cases": "활용 예시",
     "nav.features": "기능",
@@ -813,7 +889,7 @@ const I18N = {
     "hero.bottomStrong": "한 기기의 카메라 영상이나 파일을 다른 기기에서 확인하세요.",
     "hero.bottomText": "중간 서버를 거치지 않고 QR 코드로 기기와 기기를 연결합니다.",
     "intro.title": "QR 하나로 연결하고,<br>카메라 <span class='intro-title-accent'>영상</span>과 <span class='intro-title-accent'>파일</span>을 공유하세요.",
-    "intro.text": "버튼 하나로 QR 코드를 만들고, 다른 휴대폰으로 스캔하면 바로 연결됩니다. 카메라 영상을 실시간으로 보거나 파일을 간편하게 보내세요.<br><br>로그인도, 회원가입도 필요 없습니다. 중간 서버를 거치지 않고 두 기기가 직접 연결되어 영상과 파일을 주고받습니다.",
+    "intro.text": "버튼 하나로 QR 코드를 만들고, 다른 기기로 스캔하면 바로 연결됩니다. 카메라 영상을 실시간으로 보거나 파일을 간편하게 보내세요.<br><br>로그인도, 회원가입도 필요 없습니다. 중간 서버를 거치지 않고 두 기기가 직접 연결되어 영상과 파일을 주고받습니다.",
     "how.title": "계정 가입이나 복잡한 입력 없이<br>버튼 두번으로 바로 연결.",
     "step1.title": "뷰어에서 QR 생성",
     "step1.text": "화면을 공유받을 기기에서 QR 코드를 생성",
@@ -856,22 +932,22 @@ const I18N = {
     "case8.chip": "돋보기 모드",
     "case8.title": "작은 글씨와 부품 번호를 <br>크고 선명하게",
     "case8.text": "미세한 글씨, 부품 번호, 작은 물체를 휴대폰 화면으로 크게 확인할 수 있습니다.<br>화면을 정지한 뒤 글씨 영역을 블록으로 선택해서 텍스트를 추출해 보세요.",
-    "features.title": "쉽고 빠르고 안전한 연결",
+    "features.title": "안전하고 쉽고 빠른 연결",
     "feature1.title": "실시간 카메라 공유",
-    "feature1.text": "Camera 기기의 화면을 Viewer 기기에서 실시간으로 확인합니다.",
-    "feature2.title": "QR 빠른 연결",
-    "feature2.text": "긴 주소나 코드를 입력하지 않고 QR Scan으로 연결합니다.",
-    "feature3.title": "화질 선택",
-    "feature3.text": "240p, 480p, 720p, 1080p 중 상황에 맞는 품질을 선택할 수 있습니다.",
-    "feature4.title": "돋보기 모드",
-    "feature4.text": "연결 없이도 작은 글씨와 초소형 물체를 크게 확대해서 볼 수 있습니다.",
-    "feature5.title": "사진/영상 저장",
-    "feature5.text": "Viewer에서 보고 있는 화면을 필요한 순간 저장할 수 있습니다.",
-    "feature6.title": "Android · iPhone",
-    "feature6.text": "Android와 iPhone을 서로 연결해 사용할 수 있습니다.",
+    "feature1.text": "한 기기의 카메라 영상을 다른 기기에서 실시간으로 확인하세요. 운동할 때 혼자 보기 어려운 각도의 자세도 볼 수 있어요.",
+    "feature2.title": "QR 코드로 빠른 연결",
+    "feature2.text": "화면을 볼 기기에서 QR 코드를 만들고, 카메라로 쓸 기기에서 스캔하면 연결돼요.",
+    "feature3.title": "사진·동영상 저장",
+    "feature3.text": "뷰어에서 보고 있는 화면을 사진으로 남기거나 동영상으로 녹화할 수 있어요.",
+    "feature4.title": "QR 코드로 파일 전송",
+    "feature4.text": "보낼 파일을 선택해 QR 코드를 만들고, 받는 기기에서 스캔한 뒤 전송을 수락하세요.",
+    "feature5.title": "휴대폰 하나로 돋보기",
+    "feature5.text": "작은 글씨나 물건의 세부를 카메라로 확대해서 보세요.",
+    "feature6.title": "Android·iPhone·iPad·갤럭시 탭 지원",
+    "feature6.text": "Android 스마트폰, iPhone, iPad, 갤럭시 탭을 서로 연결해 한 기기는 카메라로, 다른 기기는 뷰어로 사용할 수 있어요.",
     "download.eyebrow": "Download",
     "download.title": "지금 ViewSide Link를<br>시작해보세요.",
-    "download.text": "QR 코드로 연결하고, 다른 기기에서 카메라 화면을 바로 확인하세요. Android와 iPhone에서 사용할 수 있습니다.",
+    "download.text": "QR 코드로 연결하고, 다른 기기에서 카메라 화면을 바로 확인하세요. Android 스마트폰, iPhone, iPad, 갤럭시 탭에서 사용할 수 있어요.",
     "download.google": "Google Play 준비중",
     "download.appstore": "App Store 준비중",
     "download.qrText": "스마트폰으로 페이지를 열고<br>앱을 설치하세요.",
@@ -891,8 +967,8 @@ const I18N = {
     "faq5.a": "네. 보내는 기기에서 파일을 선택해 QR 코드를 만들고, 받는 기기에서 스캔한 뒤 수락하면 전송됩니다. 파일 전송은 기본 기능으로 이용할 수 있습니다.",
     "faq6.q": "화면을 확대하거나 멈춰서 볼 수 있나요?",
     "faq6.a": "네. 확대와 화면 정지 기능으로 작은 부분이나 특정 순간을 자세히 확인할 수 있고, 정지한 화면도 사진으로 저장할 수 있습니다. 돋보기, 십자선, 그리기 등 화면 확인을 돕는 도구도 제공합니다.",
-    "faq7.q": "Android와 iPhone을 함께 사용할 수 있나요?",
-    "faq7.a": "네. Android와 iPhone에 각각 앱을 설치해 함께 연결할 수 있습니다. 두 기기 모두 최신 버전으로 업데이트해 사용해 주세요. 기기와 운영체제에 따라 제공되는 설정이나 동작은 다를 수 있습니다.",
+    "faq7.q": "스마트폰과 태블릿을 서로 연결할 수 있나요?",
+    "faq7.a": "네. Android 스마트폰, iPhone, iPad, 갤럭시 탭 중 사용할 두 기기에 앱을 설치하면 서로 연결할 수 있어요. 두 기기 모두 앱을 최신 버전으로 업데이트해 주세요. 설정과 동작은 기기 및 운영체제에 따라 다를 수 있어요.",
     "faq8.q": "무료 기능과 Pro 기능은 어떻게 다른가요?",
     "faq8.a": "기본 카메라·뷰어 연결, 기본 화질(720p), 파일 전송은 무료입니다. Pro는 FHD(1080p), 인터벌 촬영, 촬영 지연·녹화 시간, 워터마크·파일명 등 고급 설정을 제공합니다. 연결 촬영에서는 카메라로 사용하는 기기만 Pro가 필요하며, 뷰어로만 사용하는 기기는 별도 구매가 필요하지 않습니다.<br><br>Pro는 월간·연간 자동 갱신 구독 또는 일회성 평생 이용권으로 구매할 수 있습니다. 월간·연간 구독은 해지하지 않으면 선택한 주기마다 자동 갱신되며, 평생 이용권은 정기 결제 없이 해당 상품에 포함된 Pro 기능을 계속 이용하는 방식입니다.<br><br>상품 제공 여부는 지역·스토어·앱 버전에 따라 다를 수 있습니다. 실제 가격과 구매 조건은 앱의 구매 화면과 App Store 또는 Google Play 결제 화면에서 확인하세요.",
     "footer.slogan": "보이지 않던 것을, 이제 확인하세요.",
@@ -904,8 +980,18 @@ const I18N = {
     "footer.contact": "문의하기"
   },
   "de": {
+    "access.home": "ViewSide Link – Startseite",
+    "access.nav": "Hauptmenü",
+    "access.language": "Sprache",
+    "access.steps": "Verbindungsschritte für ViewSide Link",
+    "access.footer": "Links in der Fußzeile",
+    "access.introImage": "Zwei über ViewSide Link verbundene Smartphones",
+    "access.appStoreQR": "QR-Code für den App Store",
+    "access.googlePlayQR": "QR-Code für Google Play",
+    "access.appStore": "Im App Store laden",
+    "access.googlePlay": "Bei Google Play herunterladen",
     "meta.title": "ViewSide Link - Kamera in Echtzeit teilen",
-    "meta.description": "ViewSide Link verbindet zwei Smartphones per QR-Code, damit du die Kamera eines Geräts in Echtzeit auf einem anderen Gerät ansehen kannst.",
+    "meta.description": "ViewSide Link verbindet zwei Geräte per QR-Code, damit du die Kamera eines Geräts in Echtzeit auf einem anderen Gerät ansehen kannst.",
     "nav.how": "So geht’s",
     "nav.cases": "Beispiele",
     "nav.features": "Funktionen",
@@ -914,7 +1000,7 @@ const I18N = {
     "hero.bottomStrong": "Sieh die Kamera eines Geräts direkt auf einem anderen Gerät.",
     "hero.bottomText": "Per QR-Code verbinden, live ansehen und bei Bedarf speichern.",
     "intro.title": "Sieh die Kamera eines Geräts<br>auf einem anderen Gerät.",
-    "intro.text": "ViewSide Link verbindet zwei Smartphones per QR-Code. Ein Gerät wird zur Camera, das andere zum Viewer. Ideal, wenn du bei Unterricht, Arbeit, Aufnahmehilfe oder Detailprüfung einen zweiten Bildschirm brauchst.",
+    "intro.text": "ViewSide Link verbindet zwei Geräte per QR-Code. Ein Gerät wird zur Camera, das andere zum Viewer. Ideal, wenn du bei Unterricht, Arbeit, Aufnahmehilfe oder Detailprüfung einen zweiten Bildschirm brauchst.",
     "how.title": "Mit zweimal Tippen verbunden, ohne Anmeldung oder komplizierte Eingaben.",
     "step1.title": "QR-Code auf dem Viewer erstellen",
     "step1.text": "Erstelle einen QR-Code auf dem Gerät, das das Video empfängt.",
@@ -957,22 +1043,22 @@ const I18N = {
     "case8.chip": "Lupe",
     "case8.title": "Kleine Schrift und Teilenummern <br>groß und klar",
     "case8.text": "Vergrößere feine Schrift, Teilenummern und kleine Objekte auf dem Smartphone-Bildschirm.<br>Halte das Bild an und wähle einen Textbereich aus, um den Text zu extrahieren.",
-    "features.title": "Nur die Funktionen, die zählen",
-    "feature1.title": "Kamera in Echtzeit teilen",
-    "feature1.text": "Sieh den Bildschirm des Camera-Geräts in Echtzeit auf dem Viewer-Gerät.",
-    "feature2.title": "Schnelle QR-Verbindung",
-    "feature2.text": "Verbinde dich per QR-Scan, ohne lange Adressen oder Codes einzugeben.",
-    "feature3.title": "Qualität auswählen",
-    "feature3.text": "Wähle je nach Situation 240p, 480p, 720p oder 1080p.",
-    "feature4.title": "Lupenmodus",
-    "feature4.text": "Vergrößere kleine Schrift und winzige Objekte auch ohne Geräteverbindung.",
-    "feature5.title": "Foto / Video speichern",
-    "feature5.text": "Speichere den Bildschirm, den du gerade siehst, wenn du ihn brauchst.",
-    "feature6.title": "Android · iPhone",
-    "feature6.text": "Android und iPhone lassen sich miteinander verbinden.",
+    "features.title": "Sicher, einfach und schnell verbinden",
+    "feature1.title": "Kamerabild live teilen",
+    "feature1.text": "Sieh das Kamerabild eines Geräts live auf einem anderen. So kannst du deine Haltung beim Training aus ungewohnten Blickwinkeln prüfen.",
+    "feature2.title": "Schnell per QR-Code verbinden",
+    "feature2.text": "Erstelle den QR-Code auf dem Gerät, auf dem du zuschauen möchtest, und scanne ihn mit dem Gerät, das als Kamera dient.",
+    "feature3.title": "Fotos und Videos speichern",
+    "feature3.text": "Halte das Bild auf dem Anzeigegerät als Foto oder Video fest.",
+    "feature4.title": "Dateien per QR-Code senden",
+    "feature4.text": "Wähle die Dateien aus und erstelle einen QR-Code. Scanne ihn auf dem Empfängergerät und bestätige die Übertragung.",
+    "feature5.title": "Smartphone als Lupe nutzen",
+    "feature5.text": "Vergrößere Kleingedrucktes oder Details kleiner Gegenstände mit deiner Kamera.",
+    "feature6.title": "Android, iPhone, iPad und Galaxy Tab",
+    "feature6.text": "Verbinde Android-Smartphones, iPhones, iPads und Galaxy Tabs. Ein Gerät dient als Kamera, das andere zeigt das Bild.",
     "download.eyebrow": "Download",
     "download.title": "Starte jetzt mit<br>ViewSide Link.",
-    "download.text": "Verbinde dich per QR-Code und sieh die Kamera sofort auf einem anderen Gerät. Verfügbar für Android und iPhone.",
+    "download.text": "Verbinde dich per QR-Code und sieh die Kamera sofort auf einem anderen Gerät. Verfügbar für Android-Smartphones, iPhone, iPad und Galaxy Tab.",
     "download.google": "Google Play in Vorbereitung",
     "download.appstore": "App Store in Vorbereitung",
     "download.qrText": "Öffne diese Seite auf deinem Smartphone<br>und installiere die App.",
@@ -992,8 +1078,8 @@ const I18N = {
     "faq5.a": "Ja. Wähle auf dem sendenden Gerät Dateien aus, um einen QR-Code zu erstellen. Scanne ihn auf dem empfangenden Gerät und bestätige die Übertragung. Dateiübertragung ist eine Grundfunktion.",
     "faq6.q": "Kann ich das Bild vergrößern oder einfrieren?",
     "faq6.a": "Ja. Zoom und Standbild helfen beim Betrachten von Details. Eingefrorene Bilder lassen sich als Foto speichern. Auch Lupe, Fadenkreuz und Zeichenwerkzeuge sind verfügbar.",
-    "faq7.q": "Können Android und iPhone miteinander verbunden werden?",
-    "faq7.a": "Ja. Installiere die App auf beiden Geräten und halte sie aktuell. Einstellungen und Verhalten können je nach Gerät und Betriebssystem variieren.",
+    "faq7.q": "Kann ich Smartphones und Tablets miteinander verbinden?",
+    "faq7.a": "Ja. Installiere die App auf beiden Geräten, um Android-Smartphones, iPhones, iPads oder Galaxy Tabs zu verbinden. Halte die App auf beiden Geräten aktuell. Einstellungen und Verhalten können je nach Gerät und Betriebssystem variieren.",
     "faq8.q": "Was unterscheidet Grundfunktionen und Pro?",
     "faq8.a": "Grundlegende Kamera-/Viewer-Verbindung, Standardqualität (720p) und Dateiübertragung sind kostenlos. Pro bietet FHD (1080p) und erweiterte Einstellungen für Intervallaufnahmen, Verzögerung, Videodauer, Wasserzeichen und Dateinamen. Bei verbundenen Aufnahmen benötigt nur das Kameragerät Pro; reine Viewer brauchen keinen eigenen Kauf.<br><br>Pro ist als monatliches oder jährliches automatisch verlängerndes Abo oder einmaliger Lifetime-Kauf erhältlich. Abos verlängern sich im gewählten Rhythmus, sofern sie nicht gekündigt werden. Der Lifetime-Kauf ermöglicht die fortlaufende Nutzung der enthaltenen Pro-Funktionen ohne wiederkehrende Zahlungen.<br><br>Verfügbarkeit variiert nach Region, Store und App-Version. Prüfen Sie Preise und Kaufbedingungen in der App und im Zahlungsdialog von App Store oder Google Play.",
     "footer.slogan": "Sieh, was du vorher nicht sehen konntest.",
@@ -1005,8 +1091,18 @@ const I18N = {
     "footer.contact": "Kontakt"
   },
   "es": {
+    "access.home": "Inicio de ViewSide Link",
+    "access.nav": "Menú principal",
+    "access.language": "Idioma",
+    "access.steps": "Pasos para conectar con ViewSide Link",
+    "access.footer": "Enlaces del pie de página",
+    "access.introImage": "Dos teléfonos conectados con ViewSide Link",
+    "access.appStoreQR": "Código QR de App Store",
+    "access.googlePlayQR": "Código QR de Google Play",
+    "access.appStore": "Descargar en App Store",
+    "access.googlePlay": "Descargar en Google Play",
     "meta.title": "ViewSide Link - Cámara compartida en tiempo real",
-    "meta.description": "ViewSide Link conecta dos teléfonos con un código QR para ver la cámara de un dispositivo en tiempo real en otro.",
+    "meta.description": "ViewSide Link conecta dos dispositivos con un código QR para ver la cámara de un dispositivo en tiempo real en otro.",
     "nav.how": "Cómo funciona",
     "nav.cases": "Usos",
     "nav.features": "Funciones",
@@ -1015,7 +1111,7 @@ const I18N = {
     "hero.bottomStrong": "Ve la cámara de un dispositivo directamente en otro.",
     "hero.bottomText": "Conecta con un código QR, mira en tiempo real y guarda lo que necesites.",
     "intro.title": "Ve la cámara de un dispositivo<br>en otro dispositivo.",
-    "intro.text": "ViewSide Link conecta dos teléfonos con un código QR: uno funciona como Camera y el otro como Viewer. Úsalo cuando necesites una segunda pantalla para clases, trabajo, apoyo de grabación o revisar detalles.",
+    "intro.text": "ViewSide Link conecta dos dispositivos con un código QR: uno funciona como Camera y el otro como Viewer. Úsalo cuando necesites una segunda pantalla para clases, trabajo, apoyo de grabación o revisar detalles.",
     "how.title": "Conéctate con dos toques, sin registrarte ni rellenar formularios.",
     "step1.title": "Crea un código QR en el visor",
     "step1.text": "Crea un código QR en el dispositivo que recibirá el vídeo.",
@@ -1058,22 +1154,22 @@ const I18N = {
     "case8.chip": "Modo lupa",
     "case8.title": "Texto pequeño y números de pieza <br>grandes y claros",
     "case8.text": "Amplía letras pequeñas, números de pieza y objetos diminutos en la pantalla del teléfono.<br>Congela la imagen y selecciona un bloque de texto para extraerlo.",
-    "features.title": "Funciones simples y necesarias",
-    "feature1.title": "Cámara en tiempo real",
-    "feature1.text": "Ve la pantalla del dispositivo Camera en tiempo real en el dispositivo Viewer.",
-    "feature2.title": "Conexión QR rápida",
-    "feature2.text": "Conecta escaneando QR sin escribir direcciones o códigos largos.",
-    "feature3.title": "Selección de calidad",
-    "feature3.text": "Elige 240p, 480p, 720p o 1080p según la situación.",
-    "feature4.title": "Modo lupa",
-    "feature4.text": "Amplía texto pequeño y objetos diminutos incluso sin conectar dos dispositivos.",
-    "feature5.title": "Guardar foto / video",
-    "feature5.text": "Guarda la pantalla que estás viendo cuando la necesites.",
-    "feature6.title": "Android · iPhone",
-    "feature6.text": "Puedes conectar Android y iPhone entre sí.",
+    "features.title": "Conexión segura, fácil y rápida",
+    "feature1.title": "Comparte la cámara en directo",
+    "feature1.text": "Mira en un dispositivo lo que capta la cámara de otro. Comprueba tu postura al entrenar desde ángulos que no puedes ver por tu cuenta.",
+    "feature2.title": "Conexión rápida con un código QR",
+    "feature2.text": "Crea un código QR en el dispositivo donde verás la imagen y escanéalo con el que usarás como cámara.",
+    "feature3.title": "Guarda fotos y vídeos",
+    "feature3.text": "Haz una foto o graba en vídeo lo que estás viendo en el visor.",
+    "feature4.title": "Envía archivos con un código QR",
+    "feature4.text": "Elige los archivos y crea un código QR. Escanéalo en el dispositivo receptor y acepta la transferencia.",
+    "feature5.title": "Usa el móvil como lupa",
+    "feature5.text": "Amplía letras pequeñas o detalles de objetos con la cámara.",
+    "feature6.title": "Android, iPhone, iPad y Galaxy Tab",
+    "feature6.text": "Conecta teléfonos Android, iPhone, iPad y Galaxy Tab. Usa un dispositivo como cámara y otro como visor.",
     "download.eyebrow": "Download",
     "download.title": "Empieza hoy con<br>ViewSide Link.",
-    "download.text": "Conecta con QR y mira la cámara en otro dispositivo al instante. Disponible para Android y iPhone.",
+    "download.text": "Conecta con QR y mira la cámara en otro dispositivo al instante. Disponible para teléfonos Android, iPhone, iPad y Galaxy Tab.",
     "download.google": "Google Play en preparación",
     "download.appstore": "App Store en preparación",
     "download.qrText": "Abre esta página en tu teléfono<br>e instala la app.",
@@ -1093,8 +1189,8 @@ const I18N = {
     "faq5.a": "Sí. Selecciona archivos en el dispositivo emisor para crear un QR. Escanéalo en el receptor y acepta la transferencia. El envío de archivos es una función básica.",
     "faq6.q": "¿Puedo ampliar o congelar la imagen?",
     "faq6.a": "Sí. El zoom y la congelación permiten revisar detalles o un momento concreto y guardar la imagen congelada como foto. También hay lupa, retícula y herramientas de dibujo.",
-    "faq7.q": "¿Pueden conectarse Android y iPhone?",
-    "faq7.a": "Sí. Instala la app en ambos dispositivos y mantenla actualizada. Los ajustes y el funcionamiento pueden variar según el dispositivo y el sistema operativo.",
+    "faq7.q": "¿Puedo conectar teléfonos y tabletas entre sí?",
+    "faq7.a": "Sí. Instala la app en los dos dispositivos para conectar teléfonos Android, iPhone, iPad o Galaxy Tab. Mantén la app actualizada en ambos. Los ajustes y el funcionamiento pueden variar según el dispositivo y el sistema operativo.",
     "faq8.q": "¿Qué diferencia hay entre las funciones básicas y Pro?",
     "faq8.a": "El enlace básico cámara/visor, la calidad estándar (720p) y la transferencia de archivos son gratuitos. Pro ofrece FHD (1080p) y ajustes avanzados de capturas por intervalos, retardo, duración de grabación, marcas de agua y nombres de archivo. En captura conectada solo la cámara necesita Pro; el visor exclusivo no requiere otra compra.<br><br>Pro se compra como suscripción mensual o anual con renovación automática o compra única de por vida. Las suscripciones se renuevan cada período elegido salvo cancelación. La compra de por vida permite seguir usando las funciones Pro incluidas en ese producto sin pagos recurrentes.<br><br>La disponibilidad varía según región, tienda y versión. Consulta precios y condiciones en la app y la pantalla de pago de App Store o Google Play.",
     "footer.slogan": "Mira lo que antes no podías ver.",
@@ -1106,8 +1202,18 @@ const I18N = {
     "footer.contact": "Contacto"
   },
   "fr": {
+    "access.home": "Accueil de ViewSide Link",
+    "access.nav": "Menu principal",
+    "access.language": "Langue",
+    "access.steps": "Étapes de connexion à ViewSide Link",
+    "access.footer": "Liens de pied de page",
+    "access.introImage": "Deux téléphones connectés avec ViewSide Link",
+    "access.appStoreQR": "Code QR de l’App Store",
+    "access.googlePlayQR": "Code QR de Google Play",
+    "access.appStore": "Télécharger dans l’App Store",
+    "access.googlePlay": "Télécharger sur Google Play",
     "meta.title": "ViewSide Link - Partage de caméra en temps réel",
-    "meta.description": "ViewSide Link connecte deux téléphones avec un QR code pour voir la caméra d’un appareil en temps réel sur un autre.",
+    "meta.description": "ViewSide Link connecte deux appareils avec un QR code pour voir la caméra d’un appareil en temps réel sur un autre.",
     "nav.how": "Mode d’emploi",
     "nav.cases": "Usages",
     "nav.features": "Fonctions",
@@ -1116,7 +1222,7 @@ const I18N = {
     "hero.bottomStrong": "Regardez la caméra d’un appareil directement sur un autre.",
     "hero.bottomText": "Connectez par QR code, regardez en direct et enregistrez ce dont vous avez besoin.",
     "intro.title": "Regardez la caméra d’un appareil<br>sur un autre appareil.",
-    "intro.text": "ViewSide Link connecte deux téléphones par QR code : l’un devient Camera, l’autre Viewer. Utilisez-le quand vous avez besoin d’un second écran pour les cours, le travail, l’aide à la prise de vue ou les vérifications de détail.",
+    "intro.text": "ViewSide Link connecte deux appareils par QR code : l’un devient Camera, l’autre Viewer. Utilisez-le quand vous avez besoin d’un second écran pour les cours, le travail, l’aide à la prise de vue ou les vérifications de détail.",
     "how.title": "Connectez-vous en deux gestes, sans inscription ni saisie compliquée.",
     "step1.title": "Créez un code QR sur l’appareil de visualisation",
     "step1.text": "Créez un code QR sur l’appareil qui recevra la vidéo.",
@@ -1159,22 +1265,22 @@ const I18N = {
     "case8.chip": "Mode loupe",
     "case8.title": "Petits textes et numéros de pièce <br>grands et nets",
     "case8.text": "Agrandissez petits caractères, numéros de pièce et objets minuscules sur l’écran du téléphone.<br>Figez l’image puis sélectionnez un bloc de texte pour l’extraire.",
-    "features.title": "Des fonctions simples et utiles",
-    "feature1.title": "Partage de caméra en temps réel",
-    "feature1.text": "Affichez l’écran de l’appareil Camera en temps réel sur l’appareil Viewer.",
-    "feature2.title": "Connexion QR rapide",
-    "feature2.text": "Connectez-vous par scan QR sans saisir de longues adresses ou codes.",
-    "feature3.title": "Choix de qualité",
-    "feature3.text": "Choisissez 240p, 480p, 720p ou 1080p selon la situation.",
-    "feature4.title": "Mode loupe",
-    "feature4.text": "Agrandissez petits textes et objets minuscules même sans connecter deux appareils.",
-    "feature5.title": "Enregistrer photo / vidéo",
-    "feature5.text": "Enregistrez l’écran que vous regardez quand vous en avez besoin.",
-    "feature6.title": "Android · iPhone",
-    "feature6.text": "Android et iPhone peuvent être connectés l’un à l’autre.",
+    "features.title": "Une connexion sécurisée, simple et rapide",
+    "feature1.title": "Partagez la caméra en direct",
+    "feature1.text": "Regardez en direct sur un appareil ce que filme un autre. Vérifiez votre posture pendant vos exercices sous des angles difficiles à voir seul.",
+    "feature2.title": "Connexion rapide par code QR",
+    "feature2.text": "Créez un code QR sur l’appareil qui affichera l’image, puis scannez-le avec celui qui servira de caméra.",
+    "feature3.title": "Enregistrez des photos et des vidéos",
+    "feature3.text": "Prenez une photo ou enregistrez une vidéo de ce que vous voyez sur l’appareil de visualisation.",
+    "feature4.title": "Envoyez des fichiers par code QR",
+    "feature4.text": "Choisissez les fichiers et créez un code QR. Scannez-le sur l’appareil destinataire et acceptez le transfert.",
+    "feature5.title": "Utilisez votre téléphone comme loupe",
+    "feature5.text": "Agrandissez les petits caractères ou les détails d’un objet avec la caméra.",
+    "feature6.title": "Android, iPhone, iPad et Galaxy Tab",
+    "feature6.text": "Connectez des smartphones Android, des iPhone, des iPad et des Galaxy Tab. Un appareil sert de caméra, l’autre affiche l’image.",
     "download.eyebrow": "Download",
     "download.title": "Commencez avec<br>ViewSide Link dès aujourd’hui.",
-    "download.text": "Connectez par QR code et voyez immédiatement la caméra sur un autre appareil. Disponible sur Android et iPhone.",
+    "download.text": "Connectez par QR code et voyez immédiatement la caméra sur un autre appareil. Disponible sur les smartphones Android, iPhone, iPad et Galaxy Tab.",
     "download.google": "Google Play en préparation",
     "download.appstore": "App Store en préparation",
     "download.qrText": "Ouvrez cette page sur votre téléphone<br>et installez l’app.",
@@ -1194,8 +1300,8 @@ const I18N = {
     "faq5.a": "Oui. Sélectionnez les fichiers sur l’appareil émetteur pour créer un QR. Scannez-le sur l’appareil récepteur et acceptez le transfert. Le transfert de fichiers est une fonctionnalité de base.",
     "faq6.q": "Puis-je agrandir ou figer l’image ?",
     "faq6.a": "Oui. Le zoom et l’arrêt sur image permettent d’examiner les détails et de sauvegarder une image figée comme photo. Une loupe, un réticule et des outils de dessin sont aussi disponibles.",
-    "faq7.q": "Android et iPhone peuvent-ils se connecter ?",
-    "faq7.a": "Oui. Installez l’app sur chaque appareil et gardez les deux versions à jour. Les réglages et le fonctionnement peuvent varier selon l’appareil et le système.",
+    "faq7.q": "Puis-je connecter des smartphones et des tablettes entre eux ?",
+    "faq7.a": "Oui. Installez l’app sur les deux appareils pour connecter des smartphones Android, des iPhone, des iPad ou des Galaxy Tab. Gardez l’app à jour sur les deux appareils. Les réglages et le fonctionnement peuvent varier selon l’appareil et le système.",
     "faq8.q": "Quelle différence entre les fonctions de base et Pro ?",
     "faq8.a": "L’association caméra/écran de base, la qualité standard (720p) et le transfert de fichiers sont gratuits. Pro propose le FHD (1080p) et des réglages avancés de prises à intervalles, délai, durée d’enregistrement, filigranes et noms de fichiers. Pour la capture connectée, seule la caméra nécessite Pro ; un appareil uniquement récepteur n’a pas besoin d’achat distinct.<br><br>Pro est proposé en abonnement mensuel ou annuel à renouvellement automatique ou en achat unique à vie. Les abonnements se renouvellent selon la période choisie sauf résiliation. L’achat à vie permet l’utilisation continue des fonctions Pro incluses dans ce produit sans paiement récurrent.<br><br>La disponibilité varie selon région, boutique et version. Vérifiez prix et conditions dans l’app et l’écran de paiement App Store ou Google Play.",
     "footer.slogan": "Voyez ce que vous ne pouviez pas voir auparavant.",
@@ -1207,8 +1313,18 @@ const I18N = {
     "footer.contact": "Contact"
   },
   "ja": {
+    "access.home": "ViewSide Link ホーム",
+    "access.nav": "メインメニュー",
+    "access.language": "言語",
+    "access.steps": "ViewSide Linkの接続手順",
+    "access.footer": "フッターリンク",
+    "access.introImage": "ViewSide Linkで接続した2台のスマートフォン",
+    "access.appStoreQR": "App StoreのQRコード",
+    "access.googlePlayQR": "Google PlayのQRコード",
+    "access.appStore": "App Storeからダウンロード",
+    "access.googlePlay": "Google Playからダウンロード",
     "meta.title": "ViewSide Link - リアルタイムカメラ共有",
-    "meta.description": "ViewSide LinkはQRコードで2台のスマートフォンを接続し、片方のカメラ映像をもう片方でリアルタイムに確認できるアプリです。",
+    "meta.description": "ViewSide LinkはQRコードで2台の端末を接続し、片方のカメラ映像をもう片方でリアルタイムに確認できるアプリです。",
     "nav.how": "使い方",
     "nav.cases": "活用例",
     "nav.features": "機能",
@@ -1217,7 +1333,7 @@ const I18N = {
     "hero.bottomStrong": "1台のカメラを、別の端末ですぐに確認できます。",
     "hero.bottomText": "QRコードで接続し、必要な瞬間をリアルタイムで見て保存できます。",
     "intro.title": "1台のカメラを<br>別の端末で確認できます。",
-    "intro.text": "ViewSide Linkは2台のスマートフォンをQRコードで接続し、片方をCamera、もう片方をViewerとして使えるようにします。授業、作業、撮影補助、拡大確認など、第二の画面が必要な場面で簡単に使えます。",
+    "intro.text": "ViewSide Linkは2台の端末をQRコードで接続し、片方をCamera、もう片方をViewerとして使えるようにします。授業、作業、撮影補助、拡大確認など、第二の画面が必要な場面で簡単に使えます。",
     "how.title": "アカウント登録や複雑な入力は不要。2回タップするだけで接続。",
     "step1.title": "ビューアーでQRコードを作成",
     "step1.text": "映像を受け取る端末でQRコードを作成します。",
@@ -1260,22 +1376,22 @@ const I18N = {
     "case8.chip": "拡大モード",
     "case8.title": "小さな文字や部品番号を <br>大きく鮮明に",
     "case8.text": "細かな文字、部品番号、小さな物をスマートフォン画面で大きく確認できます。<br>画面を停止して文字の範囲をブロックで選択し、文字を抽出してみてください。",
-    "features.title": "必要な機能だけをシンプルに",
-    "feature1.title": "リアルタイムカメラ共有",
-    "feature1.text": "Camera端末の映像をViewer端末でリアルタイムに確認できます。",
-    "feature2.title": "QRですばやく接続",
-    "feature2.text": "長いURLやコードを入力せず、QRスキャンで接続します。",
-    "feature3.title": "画質選択",
-    "feature3.text": "240p、480p、720p、1080pから状況に合わせて選べます。",
-    "feature4.title": "拡大モード",
-    "feature4.text": "接続なしでも小さな文字や極小の物を大きく拡大できます。",
-    "feature5.title": "写真 / 動画保存",
-    "feature5.text": "Viewerで見ている画面を必要な瞬間に保存できます。",
-    "feature6.title": "Android · iPhone",
-    "feature6.text": "AndroidとiPhoneを相互に接続して使用できます。",
+    "features.title": "安全・かんたん・すばやく接続",
+    "feature1.title": "カメラ映像をリアルタイムで共有",
+    "feature1.text": "別の端末でカメラ映像をライブ表示。トレーニング中、自分では見えにくい角度からフォームを確認できます。",
+    "feature2.title": "QRコードですばやく接続",
+    "feature2.text": "映像を見る端末でQRコードを作成し、カメラとして使う端末で読み取ります。",
+    "feature3.title": "写真・動画を保存",
+    "feature3.text": "ビューアに映っている映像を写真として保存したり、動画として録画したりできます。",
+    "feature4.title": "QRコードでファイルを送信",
+    "feature4.text": "送るファイルを選んでQRコードを作成し、受信側の端末で読み取って転送を承認します。",
+    "feature5.title": "スマホ1台で拡大表示",
+    "feature5.text": "小さな文字や物の細部をスマートフォンのカメラで拡大できます。",
+    "feature6.title": "Android・iPhone・iPad・Galaxy Tabに対応",
+    "feature6.text": "Androidスマートフォン、iPhone、iPad、Galaxy Tabを接続して、片方をカメラ、もう片方をビューアとして使えます。",
     "download.eyebrow": "Download",
     "download.title": "今すぐViewSide Linkを<br>始めましょう。",
-    "download.text": "QRコードで接続し、別の端末でカメラ映像をすぐ確認できます。AndroidとiPhoneで利用できます。",
+    "download.text": "QRコードで接続し、別の端末でカメラ映像をすぐ確認できます。Androidスマートフォン、iPhone、iPad、Galaxy Tabで使えます。",
     "download.google": "Google Play 準備中",
     "download.appstore": "App Store 準備中",
     "download.qrText": "スマートフォンでこのページを開き<br>アプリをインストールしてください。",
@@ -1295,8 +1411,8 @@ const I18N = {
     "faq5.a": "はい。送信側でファイルを選んでQRコードを作成し、受信側でスキャンして承認すると転送できます。ファイル転送は基本機能です。",
     "faq6.q": "画面を拡大したり静止したりできますか？",
     "faq6.a": "はい。拡大や画面静止で細部や特定の瞬間を確認でき、静止画面を写真として保存できます。拡大鏡、十字線、描画などのツールもあります。",
-    "faq7.q": "AndroidとiPhoneを一緒に使えますか？",
-    "faq7.a": "はい。それぞれにアプリをインストールして接続できます。両方とも最新バージョンをご利用ください。設定や動作は端末とOSによって異なる場合があります。",
+    "faq7.q": "スマートフォンとタブレットを接続できますか？",
+    "faq7.a": "はい。Androidスマートフォン、iPhone、iPad、Galaxy Tabのうち、使用する2台にアプリをインストールすれば接続できます。両方とも最新版をご利用ください。設定や動作は端末とOSによって異なる場合があります。",
     "faq8.q": "基本機能とPro機能の違いは？",
     "faq8.a": "基本のカメラ・ビューアー接続、標準画質（720p）、ファイル転送は無料です。ProではFHD（1080p）、インターバル撮影、撮影遅延・録画時間、ウォーターマーク・ファイル名等の詳細設定を利用できます。接続撮影ではカメラ側だけにProが必要で、ビューアー専用端末での別途購入は不要です。<br><br>Proは月額・年額の自動更新サブスクリプション、または買い切りの無期限利用権で購入できます。購読は解約しない限り選択した周期で自動更新されます。買い切りは定期課金なしで、その商品に含まれるPro機能を継続利用する方式です。<br><br>販売状況は地域・ストア・バージョンによって異なります。実際の価格と購入条件はアプリおよびApp Store・Google Playの決済画面で確認してください。",
     "footer.slogan": "これまで見えなかったものを、見えるように。",
@@ -1308,8 +1424,18 @@ const I18N = {
     "footer.contact": "お問い合わせ"
   },
   "ar": {
+    "access.home": "الصفحة الرئيسية لـ ViewSide Link",
+    "access.nav": "القائمة الرئيسية",
+    "access.language": "اللغة",
+    "access.steps": "خطوات الاتصال في ViewSide Link",
+    "access.footer": "روابط التذييل",
+    "access.introImage": "هاتفان متصلان عبر ViewSide Link",
+    "access.appStoreQR": "رمز QR لمتجر App Store",
+    "access.googlePlayQR": "رمز QR لمتجر Google Play",
+    "access.appStore": "تنزيل من App Store",
+    "access.googlePlay": "تنزيل من Google Play",
     "meta.title": "ViewSide Link - مشاركة الكاميرا في الوقت الفعلي",
-    "meta.description": "يربط ViewSide Link هاتفين عبر رمز QR لتتمكن من مشاهدة كاميرا جهاز على جهاز آخر في الوقت الفعلي.",
+    "meta.description": "يربط ViewSide Link جهازين عبر رمز QR لتتمكن من مشاهدة كاميرا جهاز على جهاز آخر في الوقت الفعلي.",
     "nav.how": "طريقة الاستخدام",
     "nav.cases": "الاستخدامات",
     "nav.features": "الميزات",
@@ -1318,7 +1444,7 @@ const I18N = {
     "hero.bottomStrong": "شاهد كاميرا جهاز مباشرة على جهاز آخر.",
     "hero.bottomText": "اتصل عبر رمز QR، شاهد مباشرة، واحفظ ما تحتاج إليه.",
     "intro.title": "شاهد كاميرا جهاز<br>على جهاز آخر.",
-    "intro.text": "يربط ViewSide Link هاتفين عبر رمز QR، ليعمل أحدهما كـ Camera والآخر كـ Viewer. استخدمه عندما تحتاج إلى شاشة ثانية للدراسة أو العمل أو المساعدة في التصوير أو فحص التفاصيل.",
+    "intro.text": "يربط ViewSide Link جهازين عبر رمز QR، ليعمل أحدهما كـ Camera والآخر كـ Viewer. استخدمه عندما تحتاج إلى شاشة ثانية للدراسة أو العمل أو المساعدة في التصوير أو فحص التفاصيل.",
     "how.title": "اتصل بلمستين، دون تسجيل حساب أو إدخال بيانات معقدة.",
     "step1.title": "أنشئ رمز QR على جهاز العرض",
     "step1.text": "أنشئ رمز QR على الجهاز الذي سيستقبل الفيديو.",
@@ -1361,22 +1487,22 @@ const I18N = {
     "case8.chip": "وضع المكبر",
     "case8.title": "النصوص الصغيرة وأرقام القطع <br>كبيرة وواضحة",
     "case8.text": "كبّر النصوص الدقيقة وأرقام القطع والأشياء الصغيرة على شاشة الهاتف.<br>جمّد الصورة ثم حدّد كتلة نصية لاستخراج النص.",
-    "features.title": "ميزات بسيطة ومفيدة",
-    "feature1.title": "مشاركة الكاميرا مباشرة",
-    "feature1.text": "شاهد شاشة جهاز Camera مباشرة على جهاز Viewer.",
-    "feature2.title": "اتصال QR سريع",
-    "feature2.text": "اتصل بمسح رمز QR دون كتابة عناوين أو رموز طويلة.",
-    "feature3.title": "اختيار الجودة",
-    "feature3.text": "اختر الجودة المناسبة من 240p و480p و720p و1080p.",
-    "feature4.title": "وضع المكبر",
-    "feature4.text": "كبّر النصوص الصغيرة والأشياء الدقيقة حتى دون توصيل جهازين.",
-    "feature5.title": "حفظ الصور / الفيديو",
-    "feature5.text": "احفظ الشاشة التي تشاهدها عندما تحتاج إليها.",
-    "feature6.title": "Android · iPhone",
-    "feature6.text": "يمكن توصيل أجهزة Android وiPhone ببعضها البعض.",
+    "features.title": "اتصال آمن وسهل وسريع",
+    "feature1.title": "مشاركة بث الكاميرا مباشرة",
+    "feature1.text": "شاهد بث كاميرا جهاز على جهاز آخر. راجع وضعيتك أثناء التمرين من زوايا يصعب عليك رؤيتها بنفسك.",
+    "feature2.title": "اتصال سريع برمز QR",
+    "feature2.text": "أنشئ رمز QR على جهاز العرض، ثم امسحه بالجهاز الذي ستستخدمه كاميرا.",
+    "feature3.title": "حفظ الصور ومقاطع الفيديو",
+    "feature3.text": "التقط صورة أو سجّل مقطع فيديو لما تشاهده على جهاز العرض.",
+    "feature4.title": "إرسال الملفات برمز QR",
+    "feature4.text": "اختر الملفات وأنشئ رمز QR. امسحه على الجهاز المستلِم ثم وافق على عملية النقل.",
+    "feature5.title": "استخدم هاتفك عدسة مكبّرة",
+    "feature5.text": "كبّر النصوص الصغيرة أو تفاصيل الأشياء باستخدام كاميرا هاتفك.",
+    "feature6.title": "دعم أندرويد وآيفون وآيباد وجالاكسي تاب",
+    "feature6.text": "صِل هواتف أندرويد وأجهزة آيفون وآيباد وجالاكسي تاب ببعضها. استخدم أحد الأجهزة كاميرا والآخر لعرض البث.",
     "download.eyebrow": "Download",
     "download.title": "ابدأ استخدام<br>ViewSide Link اليوم.",
-    "download.text": "اتصل عبر رمز QR وشاهد الكاميرا فوراً على جهاز آخر. متاح على Android و iPhone.",
+    "download.text": "اتصل عبر رمز QR وشاهد الكاميرا فوراً على جهاز آخر. متاح على هواتف أندرويد وأجهزة آيفون وآيباد وجالاكسي تاب.",
     "download.google": "Google Play قيد التحضير",
     "download.appstore": "App Store قيد التحضير",
     "download.qrText": "افتح هذه الصفحة على هاتفك<br>وثبّت التطبيق.",
@@ -1396,8 +1522,8 @@ const I18N = {
     "faq5.a": "نعم. حدد الملفات على الجهاز المرسل لإنشاء رمز QR، ثم امسحه بالجهاز المستقبل واقبل النقل. نقل الملفات ميزة أساسية.",
     "faq6.q": "هل يمكن تكبير الصورة أو تجميدها؟",
     "faq6.a": "نعم. يساعد التكبير وتجميد الصورة على فحص التفاصيل أو لحظة محددة، ويمكن حفظ الصورة المجمدة كصورة. تتوفر أيضًا العدسة المكبرة وخطوط التصويب وأدوات الرسم.",
-    "faq7.q": "هل يمكن توصيل Android وiPhone معًا؟",
-    "faq7.a": "نعم. ثبّت التطبيق على الجهازين وحدّثهما إلى أحدث إصدار. قد تختلف الإعدادات وطريقة العمل حسب الجهاز ونظام التشغيل.",
+    "faq7.q": "هل يمكن ربط الهواتف والأجهزة اللوحية ببعضها؟",
+    "faq7.a": "نعم. ثبّت التطبيق على الجهازين لربط هواتف أندرويد أو أجهزة آيفون أو آيباد أو جالاكسي تاب. احرص على تحديث التطبيق على الجهازين. قد تختلف الإعدادات وطريقة العمل حسب الجهاز ونظام التشغيل.",
     "faq8.q": "ما الفرق بين الميزات الأساسية وPro؟",
     "faq8.a": "اقتران الكاميرا والعرض الأساسي وجودة 720p ونقل الملفات مجانية. يوفر Pro جودة FHD ‏(1080p) وإعدادات متقدمة للتصوير بفواصل زمنية والتأخير ومدة التسجيل والعلامات المائية وأسماء الملفات. في التصوير المتصل تحتاج الكاميرا فقط إلى Pro ولا يحتاج جهاز العرض وحده إلى شراء منفصل.<br><br>يمكن شراء Pro باشتراك شهري أو سنوي يتجدد تلقائياً أو بشراء واحد مدى الحياة. تتجدد الاشتراكات حسب الفترة المختارة ما لم تُلغَ. يتيح الشراء مدى الحياة استخدام ميزات Pro المشمولة في المنتج باستمرار دون دفعات دورية.<br><br>قد يختلف التوفر حسب المنطقة والمتجر وإصدار التطبيق. تحقق من الأسعار والشروط الفعلية في التطبيق وشاشة دفع App Store أو Google Play.",
     "footer.slogan": "شاهد ما لم يكن بإمكانك رؤيته من قبل.",
@@ -1459,16 +1585,12 @@ function applyLanguage(lang) {
     if (value !== undefined) el.innerHTML = value;
   });
 
-  const googleStore = document.querySelector('[data-i18n="download.google"]');
-  const appStore = document.querySelector('[data-i18n="download.appstore"]');
-  if (googleStore) {
-    const pill = googleStore.closest('.store-pill');
-    if (pill) pill.setAttribute('aria-label', googleStore.textContent.trim());
-  }
-  if (appStore) {
-    const pill = appStore.closest('.store-pill');
-    if (pill) pill.setAttribute('aria-label', appStore.textContent.trim());
-  }
+  document.querySelectorAll("[data-i18n-label]").forEach(el => {
+    el.setAttribute("aria-label", dict[el.dataset.i18nLabel]);
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    el.alt = dict[el.dataset.i18nAlt];
+  });
 
   updateLanguageDropdown(selected);
   localStorage.setItem("viewon_link_site_lang", selected);
@@ -1596,6 +1718,23 @@ const observer=new IntersectionObserver((entries)=>{
  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});
 },{threshold:.16});
 document.querySelectorAll('.reveal-up').forEach(el=>observer.observe(el));
+
+const featureSpotlight = window.matchMedia(
+  '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+);
+document.querySelectorAll('#features .feature-card').forEach(card => {
+  card.addEventListener('pointermove', event => {
+    if (!featureSpotlight.matches || event.pointerType === 'touch') return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+    card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.removeProperty('--spot-x');
+    card.style.removeProperty('--spot-y');
+  });
+});
+
 updateParallax();showViewerOnce();
 window.addEventListener('scroll',requestParallax,{passive:true});
 window.addEventListener('resize',requestParallax);
